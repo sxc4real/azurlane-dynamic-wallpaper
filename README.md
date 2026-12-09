@@ -1,111 +1,61 @@
-# AzurLane Dynamic Wallpaper
+# 碧蓝航线动态壁纸工坊（azurlane-dynamic-wallpaper）
 
-碧蓝航线（Azur Lane）动态壁纸工具：从官方资源通道下载并提取 **Spine 动态立绘** 与 **Live2D 皮肤**，在 Web 界面中预览，然后导出为 Wallpaper Engine 壁纸项目。
+《碧蓝航线》（Azur Lane）立绘提取与 Wallpaper Engine 动态壁纸工具。从官方 CDN 下载并提取 Spine 动态立绘、Live2D 皮肤、静态拼合立绘与互动语音，在本地界面预览调校后导出为 Wallpaper Engine 网页壁纸。
 
-## 功能特性
+## 基本功能
 
-- **Spine 动态立绘**（`spinepainting`，支持 `_T` 人物 / `_B` 背景 / `_M` 舰装等多骨架分层合并，自动选附件最多的完整 skin）
-- **Spine 深度互动支持**：完整支持官方拖拽反应链（`drag1/2/3` → `ex` 循环 → `drag_ex` → `normal`）、多部位触摸轮换（摸头/身体/特殊触摸），以及纯表情皮肤点击切换表情
-- **Live2D 皮肤**（`live2d`，Cubism 3/4 完整动作、物理与视线追踪）
-- **静态立绘**（`painting` 碎片重组，基于 azur-paint 自动图层合成）
-- 官方 CDN 握手抓取 + AssetBundle 本地解包提取（支持断点续传与差分更新）
-- 图鉴式 Web 预览（Spine / Live2D 双引擎，自由平移取景，缩放范围支持 **20% ~ 800%**）
-- **互动语音**：官方 CriWare cue 语音包抓取 + vgmstream 无窗高速解码，点击角色播放原声台词与字幕气泡
-- **Wiki 图鉴自动同步**：自动增量同步 B 站 Wiki 角色与换装中文名，支持单页换装增量补录与新船别名映射，告别代码代号
-- 导出 Wallpaper Engine 壁纸项目（含 project.json 原生属性、一键应用；右侧面板可实时调节 **20%~800% 缩放**，并随时切换**语音 / 开场动画 / 互动**开关）
-- **四套主题**：水彩画风（默认）/ 少女漫画风 / 赛博朋克 / 太阳朋克，设置里一键切换
+- **图鉴管理**：已随库预置基础图鉴与角色头像，支持在设置中同步官方 CDN 清单与 BWIKI 角色/换装中文名，支持拼音与首字母检索。
+- **三类立绘提取**：支持 Spine 动态立绘（含多骨架分层合并）、Live2D Cubism 3/4 皮肤（动作、物理与视线追踪）、静态拼合立绘以及 CriWare 语音包下载解包。
+- **预览与互动**：支持 Spine / Live2D 双引擎渲染、20%~800% 缩放与自由平移、触摸部位互动与拖拽反应链、台词字幕与原声语音播放。
+- **壁纸样式**：内置四套界面主题，支持根据立绘主色调自动提取并生成多种背景样式。
+- **壁纸导出**：一键生成并应用到 Wallpaper Engine，支持侧边栏实时调节缩放、位置及语音/开场/互动开关。
 
-## 技术栈
+## 快速开始
 
-- 外壳：pywebview + WebView2
-- 后端：Python 3.12，插件化模块设计（sources / extractors / exporters + 注册表）
-- 前端：Vue 3 + Vite + Naive UI；Spine 用 spine-ts 3.8 WebGL 运行时，Live2D 用 Cubism Web SDK（pixi-live2d-display）
-- 导出：Wallpaper Engine web 壁纸项目（模板 + project.json + preview）
+### 环境要求
 
-## 目录结构
-
-```
-azurlane-dynamic-wallpaper/
-├── backend_server.py        # 本地后端 API（下载/提取/导出/取色）
-├── app_pack.py              # 打包版入口（内置后端 + 静态前端 + pywebview）
-├── web_main.py              # 源码版桌面入口（加载 Vite dev server）
-├── core/                    # 服务层：注册表 / 元数据 / 资源库 / 取色 / 语音 / WE 集成
-├── plugins/                 # sources / extractors / exporters 插件
-├── templates/               # 导出壁纸模板 + 共享布局模块 wallpaper-layout.js
-├── tools/                   # 元数据同步、索引重建、语音词表、打包验收等脚本
-├── frontend/                # Vue 3 + Vite SPA
-├── scripts/start_dev.py     # 一键启动脚本（关闭窗口后自动清理进程）
-├── start_dev.bat            # 双击启动源码版
-├── azurlane.spec            # PyInstaller 打包配置
-└── docs/                    # 设计文档
-```
-
-## 环境要求
-
-- Windows 10 / 11（需要 WebView2 运行时）
-- Python 3.12
+- Windows 10 / 11（需要 WebView2 运行时，Win11 通常自带）
+- Python 3.12（或 3.10+）
 - Node.js 18+
 
-## 快速开始（源码版）
+### 启动（源码版）
 
-```bash
-# 1. 安装 Python 依赖
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
+```bat
+:: 1. 安装 Python 依赖
+pip install -r requirements.txt
 
-# 2. 安装前端依赖
-cd frontend
-npm install
-cd ..
+:: 2. 安装前端依赖（start_dev.bat 也会在缺失时自动执行）
+cd frontend && npm install && cd ..
 
-# 3. 一键启动（后端 8766 + Vite 5173 + 桌面窗口）
+:: 3. 一键启动（默认后端 8766 / 前端 5173 / 桌面窗口）
 start_dev.bat
-
-# 关闭窗口后，脚本会自动终止后端与 Vite；
-# 也可随时用 start_dev.bat --stop 一键关闭整个开发栈。
 ```
 
-首次使用请在「设置」里运行**更新元数据**（联网抓取官方 CDN 清单与 bwiki 图鉴数据），之后即可在图鉴中下载、预览皮肤。
+- 关闭应用窗口后启动器会自动清理后端与 Vite 进程；也可执行 `start_dev.bat --stop` 手动关闭。
+- 语音解码需要自备 [vgmstream](https://github.com/vgmstream/vgmstream) 放入 `tools/vgmstream/`；完整 Live2D 转换与静态碎片合成依赖可选放入 `references/`。
+- 打包桌面版可执行 `python scripts/build_pack.py`（产物位于 `dist/azurlane-wallpaper/`，内置后端 8770 / 静态前端 5174）。
 
-## 语音（可选）
+## 第三方开源代码与协议
 
-- 语音解码依赖 [vgmstream](https://github.com/vgmstream/vgmstream)：把 `vgmstream-cli.exe` 及同目录 DLL 放到 `tools/vgmstream/`（本机工具，不入库）；缺失时语音功能降级为仅显示台词文本
-- 首次使用：在「设置」→ 语音中下载对应舰船语音包（官方 CriWare cue，本地解码为 wav），之后预览点击角色即可播放
+### 参考项目与集成工具
 
-## 打包发布
+| 项目 / 工具 | 用途 | 开源协议 |
+|---|---|---|
+| [nobbyfix/AzurLane-AssetDownloader](https://github.com/nobbyfix/AzurLane-AssetDownloader) | 碧蓝航线官方 CDN 协议与下载逻辑参考 | MIT |
+| [azurlaneDoujin/AzurLanePaintingExtract](https://github.com/azurlaneDoujin/AzurLanePaintingExtract) | 静态立绘提取思路参考 | MIT |
+| [Fernando2603/azurpaint](https://github.com/Fernando2603/azurpaint) | 静态立绘 Mesh/Texture 碎片重组参考（`references/azur-paint`） | MIT |
+| [mos9527/UnityPyLive2DExtractor](https://github.com/mos9527/UnityPyLive2DExtractor) | Live2D 模型提取转换（`references/UnityPyLive2DExtractor`） | Apache-2.0 |
+| [Guan/simple-live2d-wallpaper](https://github.com/Guan/simple-live2d-wallpaper) | Wallpaper Engine Live2D 壁纸模板参考 | MIT |
+| [vgmstream](https://github.com/vgmstream/vgmstream) | CriWare 语音包解码（需自备放入 `tools/vgmstream/`） | 宽松自定义开源协议（Permissive，ISC-like） |
+| [EsotericSoftware/spine-runtimes](https://github.com/EsotericSoftware/spine-runtimes) | Spine 3.8 WebGL 渲染运行时（`spine-webgl`） | Spine Runtimes License Agreement |
+| Live2D Cubism SDK Core | Live2D 网页渲染核心（`live2dcubismcore.min.js`） | Live2D Proprietary License |
 
-```bash
-# 一键打包：强制 packaged 前端构建（API 指向 8770）→ 校验 → PyInstaller → 产物自检
-python scripts/build_pack.py
+### 核心依赖库
 
-# 发布前全链路验收（真实下载三类皮肤并校验提取/导出产物）
-python tools/verify_package.py --clean
-```
+- **Python**：`pywebview`（BSD-3-Clause）、`UnityPy`（MIT）、`Pillow`（MIT-CMU）、`requests`（Apache-2.0）、`protobuf`（BSD-3-Clause）、`sssekai`（MIT）、`fmod_toolkit` / `pyfmodex`（MIT）、`coloredlogs`（MIT）、`pypinyin`（MIT）
+- **前端**：`Vue` / `Vue Router` / `Naive UI` / `PixiJS` / `pixi-live2d-display-lipsyncpatch`（MIT）
 
-产物位于 `dist/azurlane-wallpaper/`，入口为 `azurlane-wallpaper.exe`（内置后端 8770 + 静态前端 5174）。
+## 免责声明
 
-> 注意：`frontend/dist` 一旦被普通 `npm run build`（无 `--mode packaged`）覆盖，
-> 打包版就会去连开发版后端 8766，表现为「后端服务未启动 / 下载失败 / 显示开发机数据」。
-> `build_pack.py` 每次都会重新构建并校验产物里只有 8770，从根上避免这个问题。
-
-端口约定：开发版后端 8766 / Vite 5173；打包版后端 8770 / 静态前端 5174。
-
-## 第三方提取器（references/）
-
-Live2D 完整转换与静态立绘合成依赖以下第三方实现，仓库未随附，请自行按需获取后放入 `references/`：
-
-- `references/UnityPyLive2DExtractor/` — Live2D 完整模型转换（moc3 / model3.json / 动作）
-- `references/azur-paint/`（`main2.py`）— 静态立绘图层合成引擎
-
-缺失时相关类型会退化为兜底提取（Live2D 仅导出原始贴图、静态仅简单拼接），打包自检 `tools/verify_package.py` 会校验完整产物。
-
-## 合规说明
-
-- 仅从游戏官方通道拉取资源并在本地处理；不内置、不上传、不传播游戏素材
-- 元数据来自官方数据与 bwiki 图鉴（仅文本数据）
-- 请遵守游戏服务条款；本工具定位为个人学习与壁纸创作用途
-
-## 致谢
-
-- [nobbyfix/AzurLane-AssetDownloader](https://github.com/nobbyfix/AzurLane-AssetDownloader) — CDN 协议参考
-- UnityPy / spine-ts / pixi-live2d-display / azur-paint / vgmstream 等开源项目
+- 本工具仅作为个人学习、桌面预览与 Wallpaper Engine 壁纸制作用途，仓库不内置、不传播任何游戏版权素材。
+- 所有提取的立绘、模型与语音版权均归《碧蓝航线》版权方与发行商所有，请遵守游戏服务条款，勿用于商业用途。
