@@ -1040,8 +1040,10 @@ function render() {
 }
 
 // 每帧的实际绘制（独立成函数便于隔离 overlay/背景等辅助逻辑的异常）
-function clearRenderFrame() {
-  try { updateInteractiveOverlay() } catch (e) { console.warn('[spine-render] overlay 异常:', e.message || e) }
+function clearRenderFrame(skipOverlay = false) {
+  if (!skipOverlay) {
+    try { updateInteractiveOverlay() } catch (e) { console.warn('[spine-render] overlay 异常:', e.message || e) }
+  }
   gl.clearColor(0, 0, 0, 0)
   gl.clear(gl.COLOR_BUFFER_BIT)
   renderer.begin()
@@ -1467,6 +1469,49 @@ defineExpose({
       return canvasRef.value ? canvasRef.value.toDataURL('image/png') : null
     } catch (e) {
       return null
+    }
+  },
+  // 导出壁纸封面：按取景框把完整立绘（含背景层）装进 1280×720 透明 PNG，不跟随当前缩放/偏移。
+  captureCover: () => {
+    const canvas = canvasRef.value
+    if (disposed || !canvas || !gl || !renderer || !layers.length) return null
+    const bounds = computeBounds()
+    const bw = bounds.maxX - bounds.minX
+    const bh = bounds.maxY - bounds.minY
+    if (!Number.isFinite(bw) || !Number.isFinite(bh) || bw <= 0 || bh <= 0) return null
+    const width = 1280
+    const height = 720
+    const saved = {
+      width: canvas.width,
+      height: canvas.height,
+      zoom: renderer.camera.zoom,
+      x: renderer.camera.position.x,
+      y: renderer.camera.position.y,
+      z: renderer.camera.position.z,
+    }
+    try {
+      canvas.width = width
+      canvas.height = height
+      gl.viewport(0, 0, width, height)
+      renderer.camera.setViewport(width, height)
+      renderer.camera.zoom = Math.max(bw / (width * 0.96), bh / (height * 0.96))
+      renderer.camera.position.x = (bounds.minX + bounds.maxX) / 2
+      renderer.camera.position.y = (bounds.minY + bounds.maxY) / 2
+      renderer.camera.position.z = 0
+      clearRenderFrame(true)
+      return canvas.toDataURL('image/png')
+    } catch (e) {
+      return null
+    } finally {
+      canvas.width = saved.width
+      canvas.height = saved.height
+      gl.viewport(0, 0, saved.width, saved.height)
+      renderer.camera.setViewport(saved.width, saved.height)
+      renderer.camera.zoom = saved.zoom
+      renderer.camera.position.x = saved.x
+      renderer.camera.position.y = saved.y
+      renderer.camera.position.z = saved.z
+      clearRenderFrame(true)
     }
   },
 })

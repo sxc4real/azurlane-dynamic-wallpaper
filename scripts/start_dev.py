@@ -39,6 +39,25 @@ FRONTEND = ROOT / "frontend"
 VENV_PY = ROOT / ".venv" / "Scripts" / "pythonw.exe"
 VITE_JS = FRONTEND / "node_modules" / "vite" / "bin" / "vite.js"
 
+
+def _resolve_pythonw() -> Path:
+    """优先使用 pyvenv.cfg 指向的宿主 pythonw.exe，避开工作区 Low Mandatory Level 继承降权。"""
+    cfg = ROOT / ".venv" / "pyvenv.cfg"
+    if cfg.is_file():
+        try:
+            for line in cfg.read_text(encoding="utf-8", errors="ignore").splitlines():
+                k, sep, v = line.partition("=")
+                if sep and k.strip().lower() == "home":
+                    cand = Path(v.strip()) / "pythonw.exe"
+                    if cand.is_file():
+                        return cand
+        except OSError:
+            pass
+    return VENV_PY
+
+
+RUN_PYW = _resolve_pythonw()
+
 BACKEND_PORT = 8766
 VITE_PORT = 5173
 BACKEND_HEALTH_URL = f"http://127.0.0.1:{BACKEND_PORT}/api/health"
@@ -50,6 +69,7 @@ STATE_DIR = Path(tempfile.gettempdir()) / (
 STATE_FILE = STATE_DIR / "state.json"
 BACKEND_LOG = STATE_DIR / "backend.log"
 VITE_LOG = STATE_DIR / "vite.log"
+WINDOW_LOG = STATE_DIR / "window.log"
 
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -59,11 +79,12 @@ CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 #  - Vite：node 命令行里包含本项目 frontend 目录下的 vite.js 绝对路径
 DEV_PATTERNS = [
     re.compile(re.escape(str(VENV_PY)) + r'.*backend_server\.py\s*$', re.I),
+    re.compile(re.escape(str(RUN_PYW)) + r'.*backend_server\.py\s*$', re.I),
     re.compile(r'backend_server\.py\s+8766\s*$', re.I),
-    re.compile(r'web_main\.py\s*$', re.I),
+    re.compile(r'web_main\.py(?:\s+http://127\.0\.0\.1:(?:5173|151\d\d)/?)?\s*$', re.I),
     re.compile(re.escape(str(FRONTEND)) + r'.*vite.*?\.js', re.I),
 ]
-WINDOW_RE = re.compile(r'web_main\.py\s*$', re.I)
+WINDOW_RE = re.compile(r'web_main\.py(?:\s+http://127\.0\.0\.1:(?:5173|151\d\d)/?)?\s*$', re.I)
 
 
 def log(msg: str) -> None:
@@ -127,17 +148,22 @@ def find_dev_pids() -> set[int]:
     return found
 
 
-def window_alive() -> bool:
+def window_alive(vite_url: str | None = None) -> bool:
     """判断源码版窗口是否真的存活。
 
     注意：.venv 的 pythonw 是壳进程，可能先于运行时子进程退出，
     用 Popen.poll() 等壳进程会误判“窗口已关闭”而把整个栈清掉/重复开窗。
     这里按命令行匹配 web_main.py 进程（壳 + 运行时子进程都算）。"""
+    pat = (
+        re.compile(r'web_main\.py(?:\s+' + re.escape(vite_url) + r')?\s*$', re.I)
+        if vite_url
+        else WINDOW_RE
+    )
     for p in all_processes():
         cmd = p.get("CommandLine") or ""
         pid = p.get("ProcessId")
         try:
-            if int(pid) > 0 and WINDOW_RE.search(cmd):
+            if int(pid) > 0 and pat.search(cmd):
                 return True
         except (TypeError, ValueError):
             continue
@@ -209,11 +235,40 @@ def clear_state() -> None:
         pass
 
 
-def wait_http(url: str, timeout: float = 45.0) -> bool:
+_DIRECT_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def _can_listen_local(port: int) -> bool:
+    """尝试以独占方式绑定 127.0.0.1:port，提前避开 Windows 动态端口/EACCES 占用。"""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        s.bind(("127.0.0.1", port))
+        s.listen(1)
+        return True
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
+def _pick_vite_port(preferred: int = VITE_PORT) -> int:
+    # 15173-15199 避开本机 Windows 1024-15000 动态端口池，防止浏览器等客户端临时端口抢占导致 EACCES
+    candidates = (preferred, *range(15173, 15200)) if preferred == VITE_PORT else range(preferred, 15200)
+    for port in candidates:
+        if _can_listen_local(port):
+            return port
+    return preferred
+
+
+def wait_http(url: str, timeout: float = 45.0, proc: subprocess.Popen | None = None) -> bool:
     deadline = time.time() + timeout
     while time.time() < deadline:
+        if proc is not None and proc.poll() is not None:
+            return False
         try:
-            with urllib.request.urlopen(url, timeout=1.5) as r:
+            with _DIRECT_OPENER.open(url, timeout=1.5) as r:
                 if r.status == 200:
                     return True
         except Exception:  # noqa: BLE001
@@ -297,7 +352,7 @@ def main() -> int:
     if args.stop:
         return stop_stack()
 
-    if not VENV_PY.exists():
+    if not RUN_PYW.exists():
         log(f"未找到 venv Python：{VENV_PY}")
         return 1
     if not VITE_JS.exists():
@@ -311,14 +366,16 @@ def main() -> int:
         log(f"已有启动器在运行（PID {launcher}），如需重启先执行 --stop")
         return 1
 
-    # 启动前清理：属于本项目的遗留进程直接杀掉；占用端口但不属于本项目则中止
+    # 启动前清理：属于本项目的遗留进程直接杀掉；后端端口被外部占用则中止
     leftovers = find_dev_pids()
     for port in (BACKEND_PORT, VITE_PORT):
         owner = port_owner(port)
         if owner and owner > 0 and owner not in leftovers:
-            log(f"端口 {port} 被非本项目进程占用（PID {owner}），为避免误杀已中止启动")
-            return 1
-        if owner and owner > 0:
+            if port == BACKEND_PORT:
+                log(f"端口 {port} 被非本项目进程占用（PID {owner}），为避免误杀已中止启动")
+                return 1
+            log(f"端口 {port} 被其它进程占用（PID {owner}），稍后自动切换备用 Vite 端口")
+        elif owner and owner > 0:
             leftovers.add(owner)
     if leftovers:
         for pid in sorted(leftovers):
@@ -328,7 +385,7 @@ def main() -> int:
 
     # 1) 后端
     log(f"启动后端 {BACKEND_HEALTH_URL} ...")
-    backend = spawn([str(VENV_PY), "backend_server.py", str(BACKEND_PORT)], ROOT, BACKEND_LOG)
+    backend = spawn([str(RUN_PYW), "backend_server.py", str(BACKEND_PORT)], ROOT, BACKEND_LOG)
     write_state({"launcher": os.getpid(), "backend": backend.pid, "started": time.time()})
     if not wait_http(BACKEND_HEALTH_URL):
         log("后端启动失败，日志尾部：\n" + _log_tail(BACKEND_LOG))
@@ -336,22 +393,43 @@ def main() -> int:
         return 1
     log("后端就绪")
 
-    # 2) Vite
+    # 2) Vite（若 5173 被临时端口/权限占用导致 EACCES，自动切到 15173+）
     node = ensure_node()
-    log(f"启动 Vite {VITE_URL} ...")
-    vite = spawn([node, str(VITE_JS)], FRONTEND, VITE_LOG)
+    vite_port = _pick_vite_port(VITE_PORT)
+    vite_url = f"http://127.0.0.1:{vite_port}/"
+    if vite_port != VITE_PORT:
+        log(f"端口 {VITE_PORT} 当前不可绑定，自动改用 {vite_port}")
+    log(f"启动 Vite {vite_url} ...")
+    vite = spawn([node, str(VITE_JS), "--port", str(vite_port)], FRONTEND, VITE_LOG)
     state = read_state()
     state["vite"] = vite.pid
+    state["vite_url"] = vite_url
     write_state(state)
-    if not wait_http(VITE_URL):
-        log("Vite 启动失败，日志尾部：\n" + _log_tail(VITE_LOG))
-        cleanup("Vite 启动失败")
-        return 1
+    if not wait_http(vite_url, proc=vite):
+        if vite_port == VITE_PORT and vite.poll() is not None:
+            fallback_port = _pick_vite_port(15173)
+            vite_port = fallback_port
+            vite_url = f"http://127.0.0.1:{vite_port}/"
+            log(f"Vite 在 {VITE_PORT} 启动失败（{_log_tail(VITE_LOG, 3).strip()}），改用 {vite_url} ...")
+            vite = spawn([node, str(VITE_JS), "--port", str(vite_port)], FRONTEND, VITE_LOG)
+            state = read_state()
+            state["vite"] = vite.pid
+            state["vite_url"] = vite_url
+            write_state(state)
+            if not wait_http(vite_url, proc=vite):
+                log("Vite 启动失败，日志尾部：\n" + _log_tail(VITE_LOG))
+                cleanup("Vite 启动失败")
+                return 1
+        else:
+            log("Vite 启动失败，日志尾部：\n" + _log_tail(VITE_LOG))
+            cleanup("Vite 启动失败")
+            return 1
     log("Vite 就绪")
 
     # 3) 窗口
     log("启动桌面窗口（web_main.py）...")
-    window = spawn([str(VENV_PY), "web_main.py"], ROOT)
+    window_cmd = [str(RUN_PYW), "web_main.py", vite_url]
+    window = spawn(window_cmd, ROOT, WINDOW_LOG)
     state = read_state()
     state["window"] = window.pid
     write_state(state)
@@ -361,12 +439,12 @@ def main() -> int:
     restarts = 0
     try:
         while True:
-            if not window_alive():
+            if not window_alive(vite_url):
                 uptime = time.time() - spawn_time
                 if uptime < 20 and restarts < 3:
                     restarts += 1
-                    log(f"窗口异常退出（运行 {uptime:.0f}s），第 {restarts} 次自动重启 ...")
-                    window = spawn([str(VENV_PY), "web_main.py"], ROOT)
+                    log(f"窗口异常退出（运行 {uptime:.0f}s），第 {restarts} 次自动重启；日志尾部：\n" + _log_tail(WINDOW_LOG))
+                    window = spawn(window_cmd, ROOT, WINDOW_LOG)
                     state = read_state()
                     state["window"] = window.pid
                     write_state(state)

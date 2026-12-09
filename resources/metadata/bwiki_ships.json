@@ -1,0 +1,6122 @@
+[
+ {
+  "name": "Z1",
+  "display": "Z1 莱伯勒希特·马斯",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "233",
+  "en": "KMS Leberecht Maass"
+ },
+ {
+  "name": "Z11",
+  "display": "Z11 贝恩德·冯·阿尼姆",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "673",
+  "en": "KMS Bernd von Arnim"
+ },
+ {
+  "name": "Z13",
+  "display": "Z13 埃里希·科尔纳",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "696",
+  "en": "KMS Erich Koellner"
+ },
+ {
+  "name": "Z14",
+  "display": "Z14 弗里德里希·伊恩",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "738",
+  "en": "KMS Friedrich Ihn"
+ },
+ {
+  "name": "Z15",
+  "display": "Z15 埃里希·施泰因布林克",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "739",
+  "en": "KMS Erich Steinbrinck"
+ },
+ {
+  "name": "Z16",
+  "display": "Z16 弗里德里希·埃科尔特",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "564",
+  "en": "KMS Friedrich Eckoldt"
+ },
+ {
+  "name": "Z18",
+  "display": "Z18 汉斯·吕德曼",
+  "faction": "铁血",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "346",
+  "en": "KMS Hans Lüdemann"
+ },
+ {
+  "name": "Z19",
+  "display": "Z19 赫尔曼·库纳",
+  "faction": "铁血",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "264",
+  "en": "KMS Hermann Künne"
+ },
+ {
+  "name": "Z2",
+  "display": "Z2 格奥尔格·蒂勒",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "379",
+  "en": "KMS Georg Thiele"
+ },
+ {
+  "name": "Z20",
+  "display": "Z20 卡尔·加尔斯特",
+  "faction": "铁血",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "265",
+  "en": "KMS Karl Galster"
+ },
+ {
+  "name": "Z21",
+  "display": "Z21 威廉·海德坎姆",
+  "faction": "铁血",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "266",
+  "en": "KMS Wilhelm Heidkamp"
+ },
+ {
+  "name": "Z9",
+  "display": "Z9 沃尔夫冈·岑克尔",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "672",
+  "en": "KMS Wolfgang Zenker"
+ },
+ {
+  "name": "樫野",
+  "display": "㭴",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "运输",
+  "no": "472",
+  "en": "IJN Kashino"
+ },
+ {
+  "name": "由良",
+  "display": "㹨",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "185",
+  "en": "IJN Yura"
+ },
+ {
+  "name": "土佐",
+  "display": "䲠",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "215",
+  "en": "IJN Tosa"
+ },
+ {
+  "name": "白凤",
+  "display": "䳆",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "航母",
+  "no": "703",
+  "en": "IJN Hakuhō"
+ },
+ {
+  "name": "七省",
+  "display": "七省",
+  "faction": "郁金王国",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "686",
+  "en": "HNLMS De Zeven Provinciën"
+ },
+ {
+  "name": "不屈",
+  "display": "不屈",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "556",
+  "en": "MNF L'Indomptable"
+ },
+ {
+  "name": "不挠",
+  "display": "不挠",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "553",
+  "en": "HMS Indomitable"
+ },
+ {
+  "name": "丘比特",
+  "display": "丘比特",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "306",
+  "en": "HMS Jupiter"
+ },
+ {
+  "name": "丹佛",
+  "display": "丹佛",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "330",
+  "en": "USS Denver"
+ },
+ {
+  "name": "乌尔里希·冯·胡滕",
+  "display": "乌尔里克·冯·胡贝尔",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "529",
+  "en": "KMS Ulrich von Hutten"
+ },
+ {
+  "name": "乌戈里诺·维瓦尔迪",
+  "display": "乌戈里诺·维瓦尔迪",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "722",
+  "en": "RN Ugolino Vivaldi"
+ },
+ {
+  "name": "五十铃",
+  "display": "五十铃(重樱)（貉）",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "183",
+  "en": "IJN Isuzu"
+ },
+ {
+  "name": "亚利桑那",
+  "display": "亚利桑那",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "055",
+  "en": "USS Arizona"
+ },
+ {
+  "name": "德意志",
+  "display": "亚勒玛妮亚",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "245",
+  "en": "KMS Deutschland"
+ },
+ {
+  "name": "亚尔薇特",
+  "display": "亚尔薇特",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "648",
+  "en": "KMS Alvitr"
+ },
+ {
+  "name": "亚特兰大",
+  "display": "亚特兰大",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "034",
+  "en": "USS Atlanta"
+ },
+ {
+  "name": "什罗普郡",
+  "display": "什罗普郡",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "120",
+  "en": "HMS Shropshire"
+ },
+ {
+  "name": "企业",
+  "display": "企业",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "077",
+  "en": "USS Enterprise"
+ },
+ {
+  "name": "伊丽莎白女王",
+  "display": "伊丽莎白女王",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "130",
+  "en": "HMS Queen Elizabeth"
+ },
+ {
+  "name": "伊卡洛斯",
+  "display": "伊卡洛斯",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "465",
+  "en": "HMS Icarus"
+ },
+ {
+  "name": "伊168",
+  "display": "伊吕波",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "398",
+  "en": "IJN I168"
+ },
+ {
+  "name": "伏尔加",
+  "display": "伏尔加",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "538",
+  "en": "SN Volga"
+ },
+ {
+  "name": "伏波",
+  "display": "伏波",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "677",
+  "en": "ROC Fu Po"
+ },
+ {
+  "name": "伏罗希洛夫",
+  "display": "伏罗希洛夫",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "588",
+  "en": "SN Voroshilov"
+ },
+ {
+  "name": "休斯敦",
+  "display": "休斯敦",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "043",
+  "en": "USS Houston"
+ },
+ {
+  "name": "休斯敦II",
+  "display": "休斯敦II",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "609",
+  "en": "USS Houston II"
+ },
+ {
+  "name": "斯佩伯爵海军上将",
+  "display": "休贝塔伯爵",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "246",
+  "en": "KMS Admiral Graf.Spee"
+ },
+ {
+  "name": "U-110",
+  "display": "优伊伊丽",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "416",
+  "en": "KMS U-110"
+ },
+ {
+  "name": "U-1206",
+  "display": "优伊妮欧露",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "528",
+  "en": "KMS U-1206"
+ },
+ {
+  "name": "U-101",
+  "display": "优伊欧伊",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "399",
+  "en": "KMS U-101"
+ },
+ {
+  "name": "U-552",
+  "display": "优可可妮",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "695",
+  "en": "KMS U-552"
+ },
+ {
+  "name": "U-557",
+  "display": "优可可娜",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "344",
+  "en": "KMS U-557"
+ },
+ {
+  "name": "U-556",
+  "display": "优可可洛",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "386",
+  "en": "KMS U-556"
+ },
+ {
+  "name": "U-31",
+  "display": "优咪伊",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "650",
+  "en": "KMS U-31"
+ },
+ {
+  "name": "U-81",
+  "display": "优哈依",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "341",
+  "en": "KMS U-81"
+ },
+ {
+  "name": "U-2501",
+  "display": "优妮可欧伊",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "潜艇",
+  "no": "736",
+  "en": "KMS U-2501"
+ },
+ {
+  "name": "U-73",
+  "display": "优娜米",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "387",
+  "en": "KMS U-73"
+ },
+ {
+  "name": "U-47",
+  "display": "优希娜",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "343",
+  "en": "KMS U-47"
+ },
+ {
+  "name": "U-410",
+  "display": "优斯伊丽",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "492",
+  "en": "KMS U-410"
+ },
+ {
+  "name": "U-522",
+  "display": "优柯妮妮",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "400",
+  "en": "KMS U-522"
+ },
+ {
+  "name": "U-96",
+  "display": "优玖露",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "467",
+  "en": "KMS U-96"
+ },
+ {
+  "name": "U-37",
+  "display": "优米娜",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "484",
+  "en": "KMS U-37"
+ },
+ {
+  "name": "伦敦",
+  "display": "伦敦",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "119",
+  "en": "HMS London"
+ },
+ {
+  "name": "伯明翰",
+  "display": "伯明翰",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "405",
+  "en": "USS Birmingham"
+ },
+ {
+  "name": "伴尔维",
+  "display": "伴尔维",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "599",
+  "en": "FFNF Painlevé"
+ },
+ {
+  "name": "佩内洛珀",
+  "display": "佩内洛珀",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "495",
+  "en": "HMS Penelope"
+ },
+ {
+  "name": "彼得·史特拉塞",
+  "display": "佩特菈·斯坦贝瑟",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "482",
+  "en": "KMS Peter Strasser"
+ },
+ {
+  "name": "俄克拉荷马",
+  "display": "俄克拉荷马",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "战列",
+  "no": "053",
+  "en": "USS Oklahoma"
+ },
+ {
+  "name": "倔强",
+  "display": "倔强",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "395",
+  "en": "FFNF L'Opiniâtre"
+ },
+ {
+  "name": "光荣",
+  "display": "光荣",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "148",
+  "en": "HMS Glorious"
+ },
+ {
+  "name": "光辉",
+  "display": "光辉",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "145",
+  "en": "HMS Illustrious"
+ },
+ {
+  "name": "光辉(μ兵装)",
+  "display": "光辉(μ兵装)",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "480",
+  "en": "HMS Illustrious"
+ },
+ {
+  "name": "克利夫兰",
+  "display": "克利夫兰",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "037",
+  "en": "USS Cleveland"
+ },
+ {
+  "name": "克利夫兰(μ兵装)",
+  "display": "克利夫兰(μ兵装)",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "420",
+  "en": "USS Cleveland"
+ },
+ {
+  "name": "克利奥佩特拉",
+  "display": "克利奥佩特拉",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "690",
+  "en": "HMS Cleopatra"
+ },
+ {
+  "name": "科隆",
+  "display": "克劳迪亚",
+  "faction": "铁血",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "240",
+  "en": "KMS Köln"
+ },
+ {
+  "name": "克拉伦斯·K·布朗森",
+  "display": "克拉伦斯·K·布朗森",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "718",
+  "en": "USS Clarence K. Bronson"
+ },
+ {
+  "name": "克莱蒙梭",
+  "display": "克莱蒙梭",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "604",
+  "en": "MNF Clemenceau"
+ },
+ {
+  "name": "克雷文",
+  "display": "克雷文",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "008",
+  "en": "USS Craven"
+ },
+ {
+  "name": "兰利",
+  "display": "兰利",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "轻航",
+  "no": "072",
+  "en": "USS Langley"
+ },
+ {
+  "name": "兰利II",
+  "display": "兰利II",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "573",
+  "en": "USS Langley II"
+ },
+ {
+  "name": "关岛",
+  "display": "关岛",
+  "faction": "白鹰",
+  "rarity": "海上传奇",
+  "hull": "超巡",
+  "no": "616",
+  "en": "USS Guam"
+ },
+ {
+  "name": "内华达",
+  "display": "内华达",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "战列",
+  "no": "052",
+  "en": "USS Nevada"
+ },
+ {
+  "name": "冈依沙瓦号",
+  "display": "冈依沙瓦号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆M",
+  "no": "664",
+  "en": "MOT Ganj-i-Sawai"
+ },
+ {
+  "name": "冒险号",
+  "display": "冒险号",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆S",
+  "no": "713",
+  "en": "MOT Adventure"
+ },
+ {
+  "name": "伊56",
+  "display": "冴梦",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "397",
+  "en": "IJN I56"
+ },
+ {
+  "name": "伊58",
+  "display": "冴矢",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "340",
+  "en": "IJN I58"
+ },
+ {
+  "name": "凉波",
+  "display": "凉波",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "663",
+  "en": "IJN Suzunami"
+ },
+ {
+  "name": "凤翔",
+  "display": "凤",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "220",
+  "en": "IJN Hōshō"
+ },
+ {
+  "name": "凯尔圣",
+  "display": "凯尔圣",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "601",
+  "en": "MNF Kersaint"
+ },
+ {
+  "name": "凯旋",
+  "display": "凯旋",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "347",
+  "en": "FFNF Le Triomphant"
+ },
+ {
+  "name": "赤城",
+  "display": "凰",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "224",
+  "en": "IJN Akagi"
+ },
+ {
+  "name": "赤城(μ兵装)",
+  "display": "凰(μ兵装)",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "419",
+  "en": "IJN Akagi"
+ },
+ {
+  "name": "凶猛",
+  "display": "凶猛",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "627",
+  "en": "SN Svirepy"
+ },
+ {
+  "name": "列克星敦",
+  "display": "列克星敦",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "073",
+  "en": "USS Lexington"
+ },
+ {
+  "name": "列克星敦II",
+  "display": "列克星敦II",
+  "faction": "白鹰",
+  "rarity": "海上传奇",
+  "hull": "航母",
+  "no": "715",
+  "en": "USS Lexington II"
+ },
+ {
+  "name": "利安得",
+  "display": "利安得",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "104",
+  "en": "HMS Leander"
+ },
+ {
+  "name": "利托里奥",
+  "display": "利托里奥",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "410",
+  "en": "RN Littorio"
+ },
+ {
+  "name": "利物浦",
+  "display": "利物浦",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "631",
+  "en": "HMS Liverpool"
+ },
+ {
+  "name": "前卫",
+  "display": "前卫",
+  "faction": "皇家",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "137",
+  "en": "HMS Vanguard"
+ },
+ {
+  "name": "加利福尼亚",
+  "display": "加利福尼亚",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "059",
+  "en": "USS California"
+ },
+ {
+  "name": "加富尔伯爵",
+  "display": "加富尔伯爵",
+  "faction": "撒丁帝国",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "411",
+  "en": "RN Conte di Cavour"
+ },
+ {
+  "name": "加拉蒂亚",
+  "display": "加拉蒂亚",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "117",
+  "en": "HMS Galatea"
+ },
+ {
+  "name": "加斯科涅(μ兵装)",
+  "display": "加斯科涅(μ兵装)",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "418",
+  "en": "MNF Gascogne"
+ },
+ {
+  "name": "加贺BB",
+  "display": "加贺（战列）（鸾）",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "368",
+  "en": "IJN Kaga"
+ },
+ {
+  "name": "加贺",
+  "display": "加贺（航母）（鸾）",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "225",
+  "en": "IJN Kaga"
+ },
+ {
+  "name": "加里冒险号",
+  "display": "加里冒险号",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆V",
+  "no": "612",
+  "en": "MOT Adventure Galley"
+ },
+ {
+  "name": "努比亚人",
+  "display": "努比亚人",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "630",
+  "en": "HMS Nubian"
+ },
+ {
+  "name": "勇敢",
+  "display": "勇敢",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "096",
+  "en": "HMS Hardy"
+ },
+ {
+  "name": "勇气",
+  "display": "勇气",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "691",
+  "en": "HMS Gallant"
+ },
+ {
+  "name": "勒马尔",
+  "display": "勒马尔",
+  "faction": "维希教廷",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "351",
+  "en": "MNF Le Mars"
+ },
+ {
+  "name": "北卡罗来纳",
+  "display": "北卡罗来纳",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "063",
+  "en": "USS North Carolina"
+ },
+ {
+  "name": "北安普敦",
+  "display": "北安普敦",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "041",
+  "en": "USS Northampton"
+ },
+ {
+  "name": "北安普敦II",
+  "display": "北安普敦II",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "575",
+  "en": "USS Northampton II"
+ },
+ {
+  "name": "匹兹堡",
+  "display": "匹兹堡",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "655",
+  "en": "USS Pittsburgh"
+ },
+ {
+  "name": "伊13",
+  "display": "十纱",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "潜母",
+  "no": "381",
+  "en": "IJN I13"
+ },
+ {
+  "name": "半人马",
+  "display": "半人马",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "356",
+  "en": "HMS Centaur"
+ },
+ {
+  "name": "华丽",
+  "display": "华丽",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "746",
+  "en": "HMS Superb"
+ },
+ {
+  "name": "华甲",
+  "display": "华甲",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "579",
+  "en": "ROC Hwah Jah"
+ },
+ {
+  "name": "华盛顿",
+  "display": "华盛顿",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "064",
+  "en": "USS Washington"
+ },
+ {
+  "name": "南安普顿",
+  "display": "南安普顿",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "110",
+  "en": "HMS Southampton"
+ },
+ {
+  "name": "南达科他",
+  "display": "南达科他",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "065",
+  "en": "USS South Dakota"
+ },
+ {
+  "name": "博加特里",
+  "display": "博加特里",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "730",
+  "en": "SN Bogatyr"
+ },
+ {
+  "name": "博尔扎诺",
+  "display": "博尔扎诺",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "560",
+  "en": "RN Bolzano"
+ },
+ {
+  "name": "博格",
+  "display": "博格",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "轻航",
+  "no": "071",
+  "en": "USS Bogue"
+ },
+ {
+  "name": "卡律布狄斯",
+  "display": "卡律布狄斯",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "530",
+  "en": "HMS Charybdis"
+ },
+ {
+  "name": "提康德罗加",
+  "display": "卡莉永",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "511",
+  "en": "USS Ticonderoga"
+ },
+ {
+  "name": "卡萨布兰卡",
+  "display": "卡萨布兰卡",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻航",
+  "no": "447",
+  "en": "USS Casablanca"
+ },
+ {
+  "name": "卡辛",
+  "display": "卡辛",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "005",
+  "en": "USS Cassin"
+ },
+ {
+  "name": "印第安纳",
+  "display": "印第安纳",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "066",
+  "en": "USS Indiana"
+ },
+ {
+  "name": "印第安纳波利斯",
+  "display": "印第安纳波利斯",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "045",
+  "en": "USS Indianapolis"
+ },
+ {
+  "name": "厌战",
+  "display": "厌战",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "131",
+  "en": "HMS Warspite"
+ },
+ {
+  "name": "伊26",
+  "display": "双叶梦",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "339",
+  "en": "IJN I26"
+ },
+ {
+  "name": "伊25",
+  "display": "双叶檎",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "396",
+  "en": "IJN I25"
+ },
+ {
+  "name": "反击",
+  "display": "反击",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "战巡",
+  "no": "128",
+  "en": "HMS Repulse"
+ },
+ {
+  "name": "古比雪夫",
+  "display": "古比雪夫",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "577",
+  "en": "SN Kuybyshev"
+ },
+ {
+  "name": "可怖",
+  "display": "可怖",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "522",
+  "en": "FFNF Le Terrible"
+ },
+ {
+  "name": "可畏",
+  "display": "可畏",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "147",
+  "en": "HMS Formidable"
+ },
+ {
+  "name": "可畏(μ兵装)",
+  "display": "可畏(μ兵装)",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "633",
+  "en": "HMS Formidable"
+ },
+ {
+  "name": "史蒂芬·波特",
+  "display": "史蒂芬·波特",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "509",
+  "en": "USS Stephen Potter"
+ },
+ {
+  "name": "司战女神",
+  "display": "司战女神",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "551",
+  "en": "HMS Bellona"
+ },
+ {
+  "name": "吉尚",
+  "display": "吉尚",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "603",
+  "en": "FFNF Guichen"
+ },
+ {
+  "name": "吸血鬼",
+  "display": "吸血鬼",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "103",
+  "en": "HMS Vampire"
+ },
+ {
+  "name": "命运女神",
+  "display": "命运女神",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "092",
+  "en": "HMS Fortune"
+ },
+ {
+  "name": "和睦号",
+  "display": "和睦号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆S",
+  "no": "666",
+  "en": "MOT Amity"
+ },
+ {
+  "name": "Z35",
+  "display": "咪菓",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "345",
+  "en": "KMS Z35"
+ },
+ {
+  "name": "Z36",
+  "display": "咪露",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "388",
+  "en": "KMS Z36"
+ },
+ {
+  "name": "哈尔西·鲍威尔",
+  "display": "哈尔西·鲍威尔",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "427",
+  "en": "USS Halsey Powell"
+ },
+ {
+  "name": "哈曼",
+  "display": "哈曼",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "027",
+  "en": "USS Hammann"
+ },
+ {
+  "name": "哈曼II",
+  "display": "哈曼II",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "576",
+  "en": "USS Hammann II"
+ },
+ {
+  "name": "哥伦比亚",
+  "display": "哥伦比亚",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "038",
+  "en": "USS Columbia"
+ },
+ {
+  "name": "唐斯",
+  "display": "唐斯",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "006",
+  "en": "USS Downes"
+ },
+ {
+  "name": "喀山",
+  "display": "喀山",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "685",
+  "en": "SN Kazan"
+ },
+ {
+  "name": "喀琅施塔得",
+  "display": "喀琅施塔得",
+  "faction": "北方联合",
+  "rarity": "海上传奇",
+  "hull": "超巡",
+  "no": "539",
+  "en": "SN Kronshtadt"
+ },
+ {
+  "name": "射水鱼",
+  "display": "喷水鱼",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "513",
+  "en": "USS Archerfish"
+ },
+ {
+  "name": "回声",
+  "display": "回声",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "389",
+  "en": "HMS Echo"
+ },
+ {
+  "name": "圣哈辛托",
+  "display": "圣哈辛托",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "618",
+  "en": "USS San Jacinto"
+ },
+ {
+  "name": "圣塔菲",
+  "display": "圣塔菲",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "683",
+  "en": "USS Santa Fe"
+ },
+ {
+  "name": "圣女贞德",
+  "display": "圣女贞德",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "454",
+  "en": "FFNF Jeanne d'Arc"
+ },
+ {
+  "name": "圣地亚哥",
+  "display": "圣戴安娜",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "036",
+  "en": "USS San Diego"
+ },
+ {
+  "name": "圣胡安",
+  "display": "圣胡安",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "404",
+  "en": "USS San Juan"
+ },
+ {
+  "name": "圣路易斯",
+  "display": "圣路易斯",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "305",
+  "en": "USS St. Louis"
+ },
+ {
+  "name": "圣马丁号",
+  "display": "圣马丁号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆M",
+  "no": "613",
+  "en": "MOT São Martinho"
+ },
+ {
+  "name": "埃佛森",
+  "display": "埃佛森",
+  "faction": "郁金王国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "687",
+  "en": "HNLMS Evertsen"
+ },
+ {
+  "name": "埃克塞特",
+  "display": "埃克塞特",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "126",
+  "en": "HMS Exeter"
+ },
+ {
+  "name": "埃塞克斯",
+  "display": "埃塞克斯",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "357",
+  "en": "USS Essex"
+ },
+ {
+  "name": "埃尔德里奇",
+  "display": "埃尔德里奇",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "028",
+  "en": "USS Eldridge"
+ },
+ {
+  "name": "易北",
+  "display": "埃尔斯贝特",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "526",
+  "en": "KMS Elbe"
+ },
+ {
+  "name": "埃尔宾",
+  "display": "埃尔薇菈",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "548",
+  "en": "SMS Elbing"
+ },
+ {
+  "name": "埃曼努埃尔·佩萨格诺",
+  "display": "埃曼努埃尔·佩萨格诺",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "563",
+  "en": "RN Emanuele Pessagno"
+ },
+ {
+  "name": "埃姆登",
+  "display": "埃玛",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "547",
+  "en": "SMS Emden"
+ },
+ {
+  "name": "埃米尔·贝尔汀",
+  "display": "埃米尔·贝尔汀",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "349",
+  "en": "FFNF Émile Bertin"
+ },
+ {
+  "name": "基洛夫",
+  "display": "基洛夫",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "435",
+  "en": "SN Kirov"
+ },
+ {
+  "name": "基辅",
+  "display": "基辅",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "535",
+  "en": "SN Kiev"
+ },
+ {
+  "name": "塔什干",
+  "display": "塔什干",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "433",
+  "en": "SN Tashkent"
+ },
+ {
+  "name": "塔什干(μ兵装)",
+  "display": "塔什干(μ兵装)",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "475",
+  "en": "SN Tashkent"
+ },
+ {
+  "name": "塔尔图",
+  "display": "塔尔图",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "452",
+  "en": "MNF Tartu"
+ },
+ {
+  "name": "塔林",
+  "display": "塔林",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "496",
+  "en": "SN Tallinn"
+ },
+ {
+  "name": "莫里森",
+  "display": "塞普拉斯",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "515",
+  "en": "USS Morrison"
+ },
+ {
+  "name": "塞瓦斯托波尔",
+  "display": "塞瓦斯托波尔",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "587",
+  "en": "SN Sevastopol"
+ },
+ {
+  "name": "声望",
+  "display": "声望",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "127",
+  "en": "HMS Renown"
+ },
+ {
+  "name": "复仇",
+  "display": "复仇",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "554",
+  "en": "HMS Revenge"
+ },
+ {
+  "name": "卡尔斯鲁厄",
+  "display": "夏璐尔",
+  "faction": "铁血",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "239",
+  "en": "KMS Karlsruhe"
+ },
+ {
+  "name": "多塞特郡",
+  "display": "多塞特郡",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "124",
+  "en": "HMS Dorsetshire"
+ },
+ {
+  "name": "杜伊斯堡",
+  "display": "多琳妮娅",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "671",
+  "en": "KMS Duisburg"
+ },
+ {
+  "name": "大斗犬",
+  "display": "大斗犬",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "087",
+  "en": "HMS Bulldog"
+ },
+ {
+  "name": "大胆",
+  "display": "大胆",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "701",
+  "en": "FFNF Le Hardi"
+ },
+ {
+  "name": "大青花鱼",
+  "display": "大青花鱼",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "358",
+  "en": "USS Albacore"
+ },
+ {
+  "name": "大青花鱼(μ兵装)",
+  "display": "大青花鱼(μ兵装)",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "477",
+  "en": "USS Albacore"
+ },
+ {
+  "name": "大黄蜂",
+  "display": "大黄蜂",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "078",
+  "en": "USS Hornet"
+ },
+ {
+  "name": "大黄蜂II",
+  "display": "大黄蜂II",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "572",
+  "en": "USS Hornet II"
+ },
+ {
+  "name": "天后",
+  "display": "天后",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "102",
+  "en": "HMS Juno"
+ },
+ {
+  "name": "天城",
+  "display": "天城（战巡）（鳐）",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "367",
+  "en": "IJN Amagi"
+ },
+ {
+  "name": "天城CV",
+  "display": "天城（航母）（鳐）",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "航母",
+  "no": "660",
+  "en": "IJN Amagi"
+ },
+ {
+  "name": "天狼星",
+  "display": "天狼星",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "371",
+  "en": "HMS Sirius"
+ },
+ {
+  "name": "天鹰",
+  "display": "天鹰",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "502",
+  "en": "RN Aquila"
+ },
+ {
+  "name": "太原",
+  "display": "太原",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "256",
+  "en": "PRAN Tai Yuan"
+ },
+ {
+  "name": "奥列格",
+  "display": "奥列格",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "688",
+  "en": "SN Oleg"
+ },
+ {
+  "name": "奥利克",
+  "display": "奥利克",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "015",
+  "en": "USS Aulick"
+ },
+ {
+  "name": "格奈森瑙",
+  "display": "奥古斯塔",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "249",
+  "en": "KMS Gneisenau"
+ },
+ {
+  "name": "俾斯麦",
+  "display": "奥德莉亚",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "250",
+  "en": "KMS Bismarck"
+ },
+ {
+  "name": "俾斯麦Zwei",
+  "display": "奥德莉亚Zwei",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "593",
+  "en": "KMS Bismarck Zwei"
+ },
+ {
+  "name": "奥托·冯·阿尔文斯莱本",
+  "display": "奥莉薇娅·冯·阿诺德",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "590",
+  "en": "KMS Otto von Alvensleben"
+ },
+ {
+  "name": "奥马哈",
+  "display": "奥马哈",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "029",
+  "en": "USS Omaha"
+ },
+ {
+  "name": "女将",
+  "display": "女将",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "081",
+  "en": "HMS Amazon"
+ },
+ {
+  "name": "女灶神",
+  "display": "女灶神",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "维修",
+  "no": "080",
+  "en": "USS Vestal"
+ },
+ {
+  "name": "Z24",
+  "display": "妮丝",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "487",
+  "en": "KMS Z24"
+ },
+ {
+  "name": "Z25",
+  "display": "妮可",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "237",
+  "en": "KMS Z25"
+ },
+ {
+  "name": "Z28",
+  "display": "妮娅",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "488",
+  "en": "KMS Z28"
+ },
+ {
+  "name": "Z23",
+  "display": "妮米",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "236",
+  "en": "KMS Z23"
+ },
+ {
+  "name": "Z26",
+  "display": "妮露",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "466",
+  "en": "KMS Z26"
+ },
+ {
+  "name": "威严",
+  "display": "威严",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "431",
+  "en": "SN Grozny"
+ },
+ {
+  "name": "威奇塔",
+  "display": "威奇塔",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "049",
+  "en": "USS Wichita"
+ },
+ {
+  "name": "威尔士亲王",
+  "display": "威尔士亲王",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "135",
+  "en": "HMS Prince of Wales"
+ },
+ {
+  "name": "威悉",
+  "display": "威尔玛",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "485",
+  "en": "KMS Weser"
+ },
+ {
+  "name": "威廉·D·波特",
+  "display": "威廉·D·波特",
+  "faction": "白鹰",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "012",
+  "en": "USS William D. Porter"
+ },
+ {
+  "name": "孟菲斯",
+  "display": "孟菲斯",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "360",
+  "en": "USS Memphis"
+ },
+ {
+  "name": "宁海",
+  "display": "宁海",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "258",
+  "en": "ROC Ning Hai"
+ },
+ {
+  "name": "安妮女王复仇号",
+  "display": "安妮女王复仇号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆M",
+  "no": "709",
+  "en": "MOT Queen Anne's Revenge"
+ },
+ {
+  "name": "安德烈亚·多利亚",
+  "display": "安德烈亚·多利亚",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "595",
+  "en": "RN Andrea Doria"
+ },
+ {
+  "name": "定安",
+  "display": "定安",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "运输",
+  "no": "580",
+  "en": "ROC Ting An"
+ },
+ {
+  "name": "宾夕法尼亚",
+  "display": "宾夕法尼亚",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "054",
+  "en": "USS Pennsylvania"
+ },
+ {
+  "name": "富兰克林",
+  "display": "富兰克林",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "682",
+  "en": "USS Franklin"
+ },
+ {
+  "name": "富特",
+  "display": "富特",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "016",
+  "en": "USS Foote"
+ },
+ {
+  "name": "寰昌",
+  "display": "寰昌",
+  "faction": "东煌",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "621",
+  "en": "ROC Huan Ch'ang"
+ },
+ {
+  "name": "小企业",
+  "display": "小企业",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "516",
+  "en": "USS Little Enterprise"
+ },
+ {
+  "name": "小斯佩",
+  "display": "小休贝塔",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "568",
+  "en": "KMS Little Spee"
+ },
+ {
+  "name": "小光辉",
+  "display": "小光辉",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "459",
+  "en": "HMS Little Illustrious"
+ },
+ {
+  "name": "小克利夫兰",
+  "display": "小克利夫兰",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "391",
+  "en": "USS Clevelad<!-- 没错，就是Clevelad-->"
+ },
+ {
+  "name": "小赤城",
+  "display": "小凰",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "384",
+  "en": "IJN Akagi-chan"
+ },
+ {
+  "name": "小可畏",
+  "display": "小可畏",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "589",
+  "en": "HMS Little Formidable"
+ },
+ {
+  "name": "小圣地亚哥",
+  "display": "小圣戴安娜",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "392",
+  "en": "USS Li'l Sandy"
+ },
+ {
+  "name": "小埃吉尔",
+  "display": "小埃格妮丝",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "超巡",
+  "no": "697",
+  "en": "Little Ägir"
+ },
+ {
+  "name": "小声望",
+  "display": "小声望",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "451",
+  "en": "HMS Little Renown"
+ },
+ {
+  "name": "小天鹅",
+  "display": "小天鹅",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "090",
+  "en": "HMS Cygnet"
+ },
+ {
+  "name": "小安克雷奇",
+  "display": "小安克雷奇",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "693",
+  "en": "USS Little Anchorage"
+ },
+ {
+  "name": "小柴郡",
+  "display": "小柴郡",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "552",
+  "en": "HMS Little Cheshire"
+ },
+ {
+  "name": "小海伦娜",
+  "display": "小海伦娜",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "390",
+  "en": "USS Lena"
+ },
+ {
+  "name": "小齐柏林",
+  "display": "小海拉",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "385",
+  "en": "KMS Zeppy"
+ },
+ {
+  "name": "小云仙",
+  "display": "小猃",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "740",
+  "en": "IJN Unzen-chan"
+ },
+ {
+  "name": "小猎兔犬",
+  "display": "小猎兔犬",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "086",
+  "en": "HMS Beagle"
+ },
+ {
+  "name": "小腓特烈",
+  "display": "小腓德雷卡",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "647",
+  "en": "KMS Little Friedrich"
+ },
+ {
+  "name": "小欧根",
+  "display": "小萨沃伊",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "549",
+  "en": "KMS Little Prinz Eugen"
+ },
+ {
+  "name": "小贝法",
+  "display": "小贝法",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "335",
+  "en": "HMS Little Bel"
+ },
+ {
+  "name": "小比叡",
+  "display": "小鲟",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "383",
+  "en": "IJN Hiei-chan"
+ },
+ {
+  "name": "小武藏",
+  "display": "小鳄",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "734",
+  "en": "IJN Musashi-chan"
+ },
+ {
+  "name": "小天城",
+  "display": "小鳐",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "510",
+  "en": "IJN Amagi-chan"
+ },
+ {
+  "name": "小信浓",
+  "display": "小鵗",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "639",
+  "en": "IJN Shinano-chan"
+ },
+ {
+  "name": "小大凤",
+  "display": "小鹩",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "594",
+  "en": "IJN TAIHOU-CHAN"
+ },
+ {
+  "name": "尼古拉斯",
+  "display": "尼古拉斯",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "301",
+  "en": "USS Nicholas"
+ },
+ {
+  "name": "尼科洛索·达雷科",
+  "display": "尼科洛索·达雷科",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "506",
+  "en": "RN Nicoloso da Recco"
+ },
+ {
+  "name": "巴丹",
+  "display": "巴丹",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "403",
+  "en": "USS Bataan"
+ },
+ {
+  "name": "巴尔的摩",
+  "display": "巴尔的摩",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "050",
+  "en": "USS Baltimore"
+ },
+ {
+  "name": "巴尔的摩(μ兵装)",
+  "display": "巴尔的摩(μ兵装)",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "478",
+  "en": "USS Baltimore"
+ },
+ {
+  "name": "巴托洛梅奥·科莱奥尼",
+  "display": "巴托洛梅奥·科莱奥尼",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "681",
+  "en": "RN Bartolomeo Colleoni"
+ },
+ {
+  "name": "巴拉卡少校",
+  "display": "巴拉卡少校",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "679",
+  "en": "RN Maggiore Baracca"
+ },
+ {
+  "name": "布吕歇尔",
+  "display": "布丽吉特",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "243",
+  "en": "KMS Blücher"
+ },
+ {
+  "name": "布什",
+  "display": "布什",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "355",
+  "en": "USS Bush"
+ },
+ {
+  "name": "布伦努斯",
+  "display": "布伦努斯",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "643",
+  "en": "FFNF Brennus"
+ },
+ {
+  "name": "布莱默顿",
+  "display": "布莱默顿",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "443",
+  "en": "USS Bremerton"
+ },
+ {
+  "name": "布里斯托尔",
+  "display": "布里斯托尔",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "533",
+  "en": "USS Bristol"
+ },
+ {
+  "name": "布鲁克林",
+  "display": "布鲁克林",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "031",
+  "en": "USS Brooklyn"
+ },
+ {
+  "name": "Z43",
+  "display": "希咪",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "651",
+  "en": "KMS Z43"
+ },
+ {
+  "name": "Z47",
+  "display": "希娜",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "649",
+  "en": "KMS Z47"
+ },
+ {
+  "name": "Z46",
+  "display": "希露",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "267",
+  "en": "KMS Z46"
+ },
+ {
+  "name": "帕萨迪纳",
+  "display": "帕萨迪纳",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "719",
+  "en": "USS Pasadena"
+ },
+ {
+  "name": "帝国",
+  "display": "帝国",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "540",
+  "en": "RN Impero"
+ },
+ {
+  "name": "平海",
+  "display": "平海",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "259",
+  "en": "ROC Ping Hai"
+ },
+ {
+  "name": "幻想号",
+  "display": "幻想号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆V",
+  "no": "665",
+  "en": "MOT Fancy"
+ },
+ {
+  "name": "库尔斯克",
+  "display": "库尔斯克",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "586",
+  "en": "SN Kursk"
+ },
+ {
+  "name": "库拉索",
+  "display": "库拉索",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "372",
+  "en": "HMS Curacoa"
+ },
+ {
+  "name": "库珀",
+  "display": "库珀",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "444",
+  "en": "USS Cooper"
+ },
+ {
+  "name": "应瑞",
+  "display": "应瑞",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "493",
+  "en": "ROC Ying Swei"
+ },
+ {
+  "name": "庞培·马格诺",
+  "display": "庞培·马格诺",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "541",
+  "en": "RN Pompeo Magno"
+ },
+ {
+  "name": "康克德",
+  "display": "康克德",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "366",
+  "en": "USS Concord"
+ },
+ {
+  "name": "建武",
+  "display": "建武",
+  "faction": "东煌",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "674",
+  "en": "Chien Wu"
+ },
+ {
+  "name": "弗朗西斯科·卡拉乔洛",
+  "display": "弗朗西斯科·卡拉乔洛",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "720",
+  "en": "RN Francesco Caracciolo"
+ },
+ {
+  "name": "弗莱彻",
+  "display": "弗莱彻",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "011",
+  "en": "USS Fletcher"
+ },
+ {
+  "name": "彗星",
+  "display": "彗星",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "088",
+  "en": "HMS Comet"
+ },
+ {
+  "name": "彭萨科拉",
+  "display": "彭萨科拉",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "重巡",
+  "no": "039",
+  "en": "USS Pensacola"
+ },
+ {
+  "name": "彰武",
+  "display": "彰武",
+  "faction": "东煌",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "725",
+  "en": "Chang Wu"
+ },
+ {
+  "name": "德文郡",
+  "display": "德文郡",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "632",
+  "en": "HMS Devonshire"
+ },
+ {
+  "name": "忒修斯",
+  "display": "忒修斯",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "578",
+  "en": "HMS Theseus"
+ },
+ {
+  "name": "怨仇",
+  "display": "怨仇",
+  "faction": "皇家",
+  "rarity": "海上传奇",
+  "hull": "航母",
+  "no": "581",
+  "en": "HMS Implacable"
+ },
+ {
+  "name": "恐怖",
+  "display": "恐怖",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重炮",
+  "no": "150",
+  "en": "HMS Terror"
+ },
+ {
+  "name": "恰巴耶夫",
+  "display": "恰巴耶夫",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "436",
+  "en": "SN Chapayev"
+ },
+ {
+  "name": "恶毒",
+  "display": "恶毒",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "394",
+  "en": "MNF Le Malin"
+ },
+ {
+  "name": "恶毒(μ兵装)",
+  "display": "恶毒(μ兵装)",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "481",
+  "en": "MNF Le Malin"
+ },
+ {
+  "name": "葛兹·冯·伯利欣根",
+  "display": "戈达·冯·贝格海姆",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "735",
+  "en": "KMS Götz von Berlichingen"
+ },
+ {
+  "name": "戈里齐亚",
+  "display": "戈里齐亚",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "597",
+  "en": "RN Gorizia"
+ },
+ {
+  "name": "扎拉",
+  "display": "扎达尔",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "413",
+  "en": "RN Zara"
+ },
+ {
+  "name": "托里拆利",
+  "display": "托里拆利",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "503",
+  "en": "RN Torricelli"
+ },
+ {
+  "name": "抚顺",
+  "display": "抚顺",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "254",
+  "en": "PRAN Fu Shun"
+ },
+ {
+  "name": "拉·加利索尼埃",
+  "display": "拉·加利索尼埃",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "456",
+  "en": "MNF La Galissonnière"
+ },
+ {
+  "name": "拉德福特",
+  "display": "拉德福特",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "299",
+  "en": "USS Radford"
+ },
+ {
+  "name": "拉斐尔",
+  "display": "拉斐尔",
+  "faction": "撒丁帝国",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "678",
+  "en": "RN Raffaello"
+ },
+ {
+  "name": "拉菲",
+  "display": "拉菲",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "019",
+  "en": "USS Laffey"
+ },
+ {
+  "name": "拉菲II",
+  "display": "拉菲II",
+  "faction": "白鹰",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "615",
+  "en": "USS Laffey II"
+ },
+ {
+  "name": "摩尔曼斯克",
+  "display": "摩尔曼斯克",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "498",
+  "en": "SN Murmansk"
+ },
+ {
+  "name": "撒切尔",
+  "display": "撒切尔",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "014",
+  "en": "USS Thatcher"
+ },
+ {
+  "name": "敦刻尔克",
+  "display": "敦刻尔克",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "352",
+  "en": "MNF Dunkerque"
+ },
+ {
+  "name": "文森斯",
+  "display": "文森斯",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "048",
+  "en": "USS Vincennes"
+ },
+ {
+  "name": "文琴佐·焦贝蒂",
+  "display": "文琴佐·焦贝蒂",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "490",
+  "en": "RN Vincenzo Gioberti"
+ },
+ {
+  "name": "斐济",
+  "display": "斐济",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "327",
+  "en": "HMS Fiji"
+ },
+ {
+  "name": "斯坦利",
+  "display": "斯坦利",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "409",
+  "en": "USS Stanly"
+ },
+ {
+  "name": "斯库拉",
+  "display": "斯库拉",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "584",
+  "en": "HMS Scylla"
+ },
+ {
+  "name": "斯彭斯",
+  "display": "斯彭斯",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "017",
+  "en": "USS Spence"
+ },
+ {
+  "name": "斯特拉斯堡",
+  "display": "斯特拉斯堡",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "652",
+  "en": "MNF Strasbourg"
+ },
+ {
+  "name": "斯莫利",
+  "display": "斯莫利",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "417",
+  "en": "USS Smalley"
+ },
+ {
+  "name": "新奥尔良",
+  "display": "新奥尔良",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "521",
+  "en": "USS New Orleans"
+ },
+ {
+  "name": "新月",
+  "display": "新月(皇家)",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "089",
+  "en": "HMS Crescent"
+ },
+ {
+  "name": "新月JP",
+  "display": "新月(重樱)（枥）",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "295",
+  "en": "IJN Niizuki"
+ },
+ {
+  "name": "无惧",
+  "display": "无惧",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "745",
+  "en": "FFNF L'Intrépide"
+ },
+ {
+  "name": "无敌",
+  "display": "无敌",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "325",
+  "en": "HMS Matchless"
+ },
+ {
+  "name": "无畏",
+  "display": "无畏",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "442",
+  "en": "USS Intrepid"
+ },
+ {
+  "name": "昆西",
+  "display": "昆西",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "047",
+  "en": "USS Quincy"
+ },
+ {
+  "name": "明尼阿波利斯",
+  "display": "明尼阿波利斯",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "364",
+  "en": "USS Minneapolis"
+ },
+ {
+  "name": "明斯克",
+  "display": "明斯克",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "432",
+  "en": "SN Minsk"
+ },
+ {
+  "name": "星座",
+  "display": "星座",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "617",
+  "en": "Constellation"
+ },
+ {
+  "name": "普林斯顿",
+  "display": "普林斯顿",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "473",
+  "en": "USS Princeton"
+ },
+ {
+  "name": "曼彻斯特",
+  "display": "曼彻斯特",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "112",
+  "en": "HMS Manchester"
+ },
+ {
+  "name": "本森",
+  "display": "本森",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "018",
+  "en": "USS Benson"
+ },
+ {
+  "name": "朱利奥·凯撒",
+  "display": "朱利奥·凯撒",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "412",
+  "en": "RN Giulio Cesare"
+ },
+ {
+  "name": "朱塞佩·加里波第",
+  "display": "朱塞佩·加里波第",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "559",
+  "en": "RN Giuseppe Garibaldi"
+ },
+ {
+  "name": "朱诺",
+  "display": "朱诺",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "035",
+  "en": "USS Juneau"
+ },
+ {
+  "name": "浦波",
+  "display": "朴",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "429",
+  "en": "IJN Uranami"
+ },
+ {
+  "name": "朴茨茅斯冒险号",
+  "display": "朴茨茅斯冒险号",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆V",
+  "no": "667",
+  "en": "MOT Portsmouth Adventure"
+ },
+ {
+  "name": "白雪",
+  "display": "杉",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "152",
+  "en": "IJN Shirayuki"
+ },
+ {
+  "name": "水无月",
+  "display": "杌",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "276",
+  "en": "IJN Minazuki"
+ },
+ {
+  "name": "杓鹬",
+  "display": "杓鹬",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "373",
+  "en": "HMS Curlew"
+ },
+ {
+  "name": "杜威",
+  "display": "杜威",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "004",
+  "en": "USS Dewey"
+ },
+ {
+  "name": "山风",
+  "display": "杣",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "287",
+  "en": "IJN Yamakaze"
+ },
+ {
+  "name": "妙风",
+  "display": "杪",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "704",
+  "en": "IJN Taekaze"
+ },
+ {
+  "name": "杰金斯",
+  "display": "杰金斯",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "300",
+  "en": "USS Jenkins"
+ },
+ {
+  "name": "睦月",
+  "display": "松",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "271",
+  "en": "IJN Mutsuki"
+ },
+ {
+  "name": "松鲷",
+  "display": "松鲷",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "620",
+  "en": "USS Flasher"
+ },
+ {
+  "name": "果敢",
+  "display": "果敢",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "653",
+  "en": "MNF L'Audacieux"
+ },
+ {
+  "name": "风云",
+  "display": "枟",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "517",
+  "en": "IJN Kazagumo"
+ },
+ {
+  "name": "长月",
+  "display": "枨",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "278",
+  "en": "IJN Nagatsuki"
+ },
+ {
+  "name": "晓",
+  "display": "枫",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "159",
+  "en": "IJN Akatsuki"
+ },
+ {
+  "name": "龙骧",
+  "display": "枭",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "223",
+  "en": "IJN Ryūjō"
+ },
+ {
+  "name": "矶风",
+  "display": "柉",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "317",
+  "en": "IJN Isokaze"
+ },
+ {
+  "name": "电",
+  "display": "柏",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "162",
+  "en": "IJN Inazuma"
+ },
+ {
+  "name": "绫波",
+  "display": "柚",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "155",
+  "en": "IJN Ayanami"
+ },
+ {
+  "name": "查尔斯·奥斯本",
+  "display": "查尔斯·奥斯本",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "013",
+  "en": "USS Charles Ausburne"
+ },
+ {
+  "name": "Z52",
+  "display": "柯妮",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "670",
+  "en": "KMS Z52"
+ },
+ {
+  "name": "响",
+  "display": "栀",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "160",
+  "en": "IJN Hibiki"
+ },
+ {
+  "name": "标枪",
+  "display": "标枪",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "101",
+  "en": "HMS Javelin"
+ },
+ {
+  "name": "凉月",
+  "display": "栎",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "468",
+  "en": "IJN Suzutsuki"
+ },
+ {
+  "name": "博伊西",
+  "display": "树城",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "514",
+  "en": "USS Boise"
+ },
+ {
+  "name": "博伊西(μ兵装)",
+  "display": "树城(μ兵装)",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "638",
+  "en": "USS Boise"
+ },
+ {
+  "name": "荒潮",
+  "display": "栘",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "334",
+  "en": "IJN Arashio"
+ },
+ {
+  "name": "谷风",
+  "display": "栭",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "319",
+  "en": "IJN Tanikaze"
+ },
+ {
+  "name": "时雨",
+  "display": "栴",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "165",
+  "en": "IJN Shigure"
+ },
+ {
+  "name": "格伦维尔",
+  "display": "格伦维尔",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "093",
+  "en": "HMS Grenville"
+ },
+ {
+  "name": "沙恩霍斯特",
+  "display": "格尔林德",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "248",
+  "en": "KMS Scharnhorst"
+ },
+ {
+  "name": "英格拉罕",
+  "display": "格拉哈姆",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "518",
+  "en": "USS Ingraham"
+ },
+ {
+  "name": "格拉斯哥",
+  "display": "格拉斯哥",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "423",
+  "en": "HMS Glasgow"
+ },
+ {
+  "name": "格罗斯特",
+  "display": "格罗斯特",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "113",
+  "en": "HMS Gloucester"
+ },
+ {
+  "name": "格里德利",
+  "display": "格里德利",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "007",
+  "en": "USS Gridley"
+ },
+ {
+  "name": "格里芬",
+  "display": "格里芬",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "748",
+  "en": "HMS Griffin"
+ },
+ {
+  "name": "朝凪",
+  "display": "桎",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "608",
+  "en": "IJN Asanagi"
+ },
+ {
+  "name": "吹雪",
+  "display": "桐",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "151",
+  "en": "IJN Fubuki"
+ },
+ {
+  "name": "塞德利茨",
+  "display": "桑德菈",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "543",
+  "en": "SMS Seydlitz"
+ },
+ {
+  "name": "春月",
+  "display": "桸",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "296",
+  "en": "IJN Harutsuki"
+ },
+ {
+  "name": "初春",
+  "display": "梅",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "171",
+  "en": "IJN Hatsuharu"
+ },
+ {
+  "name": "雷",
+  "display": "梓",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "161",
+  "en": "IJN Ikazuchi"
+ },
+ {
+  "name": "深雪",
+  "display": "梧",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "154",
+  "en": "IJN Miyuki"
+ },
+ {
+  "name": "白露",
+  "display": "梿",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "163",
+  "en": "IJN Shiratsuyu"
+ },
+ {
+  "name": "清波",
+  "display": "棈",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "293",
+  "en": "IJN Kiyonami"
+ },
+ {
+  "name": "棘鳍",
+  "display": "棘鳍",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "402",
+  "en": "USS Cavalla"
+ },
+ {
+  "name": "松风",
+  "display": "棡",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "270",
+  "en": "IJN Matsukaze"
+ },
+ {
+  "name": "卷波",
+  "display": "棬",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "370",
+  "en": "IJN Makinami"
+ },
+ {
+  "name": "夕暮",
+  "display": "棭",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "176",
+  "en": "IJN Yūgure"
+ },
+ {
+  "name": "朝潮",
+  "display": "棹",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "331",
+  "en": "IJN Asashio"
+ },
+ {
+  "name": "追风",
+  "display": "椎",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "507",
+  "en": "IJN Oite"
+ },
+ {
+  "name": "夕立",
+  "display": "椿",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "164",
+  "en": "IJN Yūdachi"
+ },
+ {
+  "name": "若叶",
+  "display": "楉",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "173",
+  "en": "IJN Wakaba"
+ },
+ {
+  "name": "卯月",
+  "display": "楙",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "274",
+  "en": "IJN Uzuki"
+ },
+ {
+  "name": "宵月",
+  "display": "楛",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "297",
+  "en": "IJN Yoizuki"
+ },
+ {
+  "name": "神风",
+  "display": "榊",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "269",
+  "en": "IJN Kamikaze"
+ },
+ {
+  "name": "有明",
+  "display": "榎",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "175",
+  "en": "IJN Ariake"
+ },
+ {
+  "name": "花月",
+  "display": "榵",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "449",
+  "en": "IJN Hanazuki"
+ },
+ {
+  "name": "浦风",
+  "display": "槆",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "316",
+  "en": "IJN Urakaze"
+ },
+ {
+  "name": "滨风",
+  "display": "樇",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "318",
+  "en": "IJN Hamakaze"
+ },
+ {
+  "name": "旗风",
+  "display": "樋",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "369",
+  "en": "IJN Hatakaze"
+ },
+ {
+  "name": "如月",
+  "display": "樟",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "272",
+  "en": "IJN Kisaragi"
+ },
+ {
+  "name": "满潮",
+  "display": "樠",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "333",
+  "en": "IJN Michishio"
+ },
+ {
+  "name": "文月",
+  "display": "橗",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "277",
+  "en": "IJN Fumizuki"
+ },
+ {
+  "name": "初月",
+  "display": "檚",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "607",
+  "en": "IJN Hatsuzuki"
+ },
+ {
+  "name": "三日月",
+  "display": "檧",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "280",
+  "en": "IJN Mikazuki"
+ },
+ {
+  "name": "初霜",
+  "display": "檨",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "174",
+  "en": "IJN Hatsushimo"
+ },
+ {
+  "name": "欧若拉",
+  "display": "欧若拉",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "118",
+  "en": "HMS Aurora"
+ },
+ {
+  "name": "比洛克西",
+  "display": "比洛克西",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "428",
+  "en": "USS Biloxi"
+ },
+ {
+  "name": "水星纪念",
+  "display": "水星纪念",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "434",
+  "en": "SN Pamiat' Merkuria"
+ },
+ {
+  "name": "沃克兰",
+  "display": "沃克兰",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "457",
+  "en": "MNF Vauquelin"
+ },
+ {
+  "name": "法戈",
+  "display": "法戈",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "657",
+  "en": "USS Fargo"
+ },
+ {
+  "name": "泛用型布里",
+  "display": "泛用型布里",
+  "faction": "其他",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "001",
+  "en": "UNIV Universal Bulin"
+ },
+ {
+  "name": "波尔塔瓦",
+  "display": "波尔塔瓦",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "628",
+  "en": "SN Poltava"
+ },
+ {
+  "name": "波拉",
+  "display": "波拉",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "489",
+  "en": "RN Pola"
+ },
+ {
+  "name": "波特兰",
+  "display": "波特兰",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "044",
+  "en": "USS Portland"
+ },
+ {
+  "name": "曾克海军上将",
+  "display": "泽特",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "694",
+  "en": "KMS Admiral Zenker"
+ },
+ {
+  "name": "泽西",
+  "display": "泽西",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "307",
+  "en": "HMS Jersey"
+ },
+ {
+  "name": "洪亮",
+  "display": "洪亮",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "499",
+  "en": "SN Gromky"
+ },
+ {
+  "name": "济安",
+  "display": "济安",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "622",
+  "en": "ROC Chi An"
+ },
+ {
+  "name": "海伦娜",
+  "display": "海伦娜",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "033",
+  "en": "USS Helena"
+ },
+ {
+  "name": "海圻",
+  "display": "海圻",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "532",
+  "en": "ROC Hai Chi"
+ },
+ {
+  "name": "海天",
+  "display": "海天",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "531",
+  "en": "ICN Hai Tien"
+ },
+ {
+  "name": "海容",
+  "display": "海容",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "675",
+  "en": "ICN Hai Yung"
+ },
+ {
+  "name": "齐柏林伯爵",
+  "display": "海拉伯爵",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "252",
+  "en": "KMS Graf Zeppelin"
+ },
+ {
+  "name": "海筹",
+  "display": "海筹",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "726",
+  "en": "Hai Chou"
+ },
+ {
+  "name": "海豚号",
+  "display": "海豚号",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆S",
+  "no": "668",
+  "en": "MOT Dolphin"
+ },
+ {
+  "name": "渡良濑",
+  "display": "渡良濑",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "661",
+  "en": "IJN Watarase"
+ },
+ {
+  "name": "火力",
+  "display": "火力",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "626",
+  "en": "SN Ognevoy"
+ },
+ {
+  "name": "火奴鲁鲁",
+  "display": "火奴鲁鲁",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "304",
+  "en": "USS Honolulu"
+ },
+ {
+  "name": "火枪手",
+  "display": "火枪手",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "326",
+  "en": "HMS Musketeer"
+ },
+ {
+  "name": "灵敏",
+  "display": "灵敏",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "537",
+  "en": "SN Soobrazitelny"
+ },
+ {
+  "name": "热心",
+  "display": "热心",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "083",
+  "en": "HMS Ardent"
+ },
+ {
+  "name": "焦苏埃·卡尔杜齐",
+  "display": "焦苏埃·卡尔杜齐",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "680",
+  "en": "RN Giosuè Carducci"
+ },
+ {
+  "name": "爱丁堡",
+  "display": "爱丁堡",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "114",
+  "en": "HMS Edinburgh"
+ },
+ {
+  "name": "爱斯基摩人",
+  "display": "爱斯基摩人",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "460",
+  "en": "HMS Eskimo"
+ },
+ {
+  "name": "牙买加",
+  "display": "牙买加",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "328",
+  "en": "HMS Jamaica"
+ },
+ {
+  "name": "特伦托",
+  "display": "特伦托",
+  "faction": "撒丁帝国",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "414",
+  "en": "RN Trento"
+ },
+ {
+  "name": "特拉法尔加",
+  "display": "特拉法尔加",
+  "faction": "皇家",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "689",
+  "en": "HMS Trafalgar"
+ },
+ {
+  "name": "特立尼达",
+  "display": "特立尼达",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "692",
+  "en": "HMS Trinidad"
+ },
+ {
+  "name": "特装型布里MKIII",
+  "display": "特装型布里MKIII",
+  "faction": "其他",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "003",
+  "en": "UNIV Specialized Bulin MKIII"
+ },
+ {
+  "name": "图林根",
+  "display": "特鲁德",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "545",
+  "en": "SMS Thüringen"
+ },
+ {
+  "name": "爱宕",
+  "display": "犬",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "201",
+  "en": "IJN Atago"
+ },
+ {
+  "name": "摩耶",
+  "display": "犮",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "202",
+  "en": "IJN Maya"
+ },
+ {
+  "name": "羽黑",
+  "display": "犰",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "199",
+  "en": "IJN Haguro"
+ },
+ {
+  "name": "青叶",
+  "display": "犹",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "重巡",
+  "no": "192",
+  "en": "IJN Aoba"
+ },
+ {
+  "name": "加古",
+  "display": "狌",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "重巡",
+  "no": "191",
+  "en": "IJN Kako"
+ },
+ {
+  "name": "那智",
+  "display": "狏",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "197",
+  "en": "IJN Nachi"
+ },
+ {
+  "name": "夕张",
+  "display": "狐",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "179",
+  "en": "IJN Yūbari"
+ },
+ {
+  "name": "狐提",
+  "display": "狐提",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "091",
+  "en": "HMS Foxhound"
+ },
+ {
+  "name": "筑摩",
+  "display": "狘",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "195",
+  "en": "IJN Chikuma"
+ },
+ {
+  "name": "独立",
+  "display": "独立",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "377",
+  "en": "USS Independence"
+ },
+ {
+  "name": "独角兽",
+  "display": "独角兽",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "142",
+  "en": "HMS Unicorn"
+ },
+ {
+  "name": "狮",
+  "display": "狮",
+  "faction": "皇家",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "138",
+  "en": "HMS Lion"
+ },
+ {
+  "name": "足柄",
+  "display": "狳",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "198",
+  "en": "IJN Ashigara"
+ },
+ {
+  "name": "铃谷",
+  "display": "狺",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "382",
+  "en": "IJN Suzuya"
+ },
+ {
+  "name": "三隈",
+  "display": "狻",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "189",
+  "en": "IJN Mikuma"
+ },
+ {
+  "name": "古鹰",
+  "display": "狼",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "重巡",
+  "no": "190",
+  "en": "IJN Furutaka"
+ },
+ {
+  "name": "熊野",
+  "display": "猁",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "469",
+  "en": "IJN Kumano"
+ },
+ {
+  "name": "云仙",
+  "display": "猃",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "重巡",
+  "no": "605",
+  "en": "IJN Unzen"
+ },
+ {
+  "name": "衣笠",
+  "display": "猅",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "重巡",
+  "no": "193",
+  "en": "IJN Kinugasa"
+ },
+ {
+  "name": "鸟海",
+  "display": "猋",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "203",
+  "en": "IJN Chōkai"
+ },
+ {
+  "name": "猎人",
+  "display": "猎人",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "100",
+  "en": "HMS Hunter"
+ },
+ {
+  "name": "浅间",
+  "display": "猏",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "707",
+  "en": "IJN Asama"
+ },
+ {
+  "name": "鬼怒",
+  "display": "猤",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "186",
+  "en": "IJN Kinu"
+ },
+ {
+  "name": "最上",
+  "display": "猨",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "188",
+  "en": "IJN Mogami"
+ },
+ {
+  "name": "名取",
+  "display": "猽",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "184",
+  "en": "IJN Natori"
+ },
+ {
+  "name": "妙高",
+  "display": "獌",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "196",
+  "en": "IJN Myōkō"
+ },
+ {
+  "name": "高雄",
+  "display": "獒",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "200",
+  "en": "IJN Takao"
+ },
+ {
+  "name": "玛丽·西莱斯特号",
+  "display": "玛丽·西莱斯特号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆S",
+  "no": "611",
+  "en": "MOT Mary Celeste"
+ },
+ {
+  "name": "珍珠号",
+  "display": "珍珠号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆M",
+  "no": "711",
+  "en": "MOT Pearl"
+ },
+ {
+  "name": "雷根斯堡",
+  "display": "瑞吉娜",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "592",
+  "en": "KMS Regensburg"
+ },
+ {
+  "name": "瑟堡",
+  "display": "瑟堡",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "超巡",
+  "no": "743",
+  "en": "FFNF Cherbourg"
+ },
+ {
+  "name": "甘古特",
+  "display": "甘古特",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "437",
+  "en": "SN Gangut"
+ },
+ {
+  "name": "田纳西",
+  "display": "田纳西",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "058",
+  "en": "USS Tennessee"
+ },
+ {
+  "name": "百眼巨人",
+  "display": "百眼巨人",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "583",
+  "en": "HMS Argus"
+ },
+ {
+  "name": "的里雅斯特",
+  "display": "的里雅斯特",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "542",
+  "en": "RN Trieste"
+ },
+ {
+  "name": "皇家方舟",
+  "display": "皇家方舟",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "144",
+  "en": "HMS Ark Royal"
+ },
+ {
+  "name": "皇家橡树",
+  "display": "皇家橡树",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "582",
+  "en": "HMS Royal Oak"
+ },
+ {
+  "name": "皇家詹姆斯号",
+  "display": "皇家詹姆斯号",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆V",
+  "no": "712",
+  "en": "MOT Royal James"
+ },
+ {
+  "name": "皇家财富号",
+  "display": "皇家财富号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆S",
+  "no": "571",
+  "en": "MOT Royal Fortune"
+ },
+ {
+  "name": "盐湖城",
+  "display": "盐湖城",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "重巡",
+  "no": "040",
+  "en": "USS Salt Lake City"
+ },
+ {
+  "name": "确捷",
+  "display": "确捷",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "393",
+  "en": "HMS Swiftsure"
+ },
+ {
+  "name": "神速",
+  "display": "神速",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "491",
+  "en": "SN Stremitelny"
+ },
+ {
+  "name": "福尔班",
+  "display": "福尔班",
+  "faction": "自由鸢尾",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "348",
+  "en": "FFNF Forbin"
+ },
+ {
+  "name": "福煦",
+  "display": "福煦",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "524",
+  "en": "MNF Foch"
+ },
+ {
+  "name": "科尔克",
+  "display": "科尔克",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "363",
+  "en": "USS Kalk"
+ },
+ {
+  "name": "科本斯",
+  "display": "科本斯",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "716",
+  "en": "USS Cowpens"
+ },
+ {
+  "name": "科罗拉多",
+  "display": "科罗拉多",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "060",
+  "en": "USS Colorado"
+ },
+ {
+  "name": "突击者",
+  "display": "突击者",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "轻航",
+  "no": "075",
+  "en": "USS Ranger"
+ },
+ {
+  "name": "竞技神",
+  "display": "竞技神",
+  "faction": "皇家",
+  "rarity": "普通",
+  "hull": "轻航",
+  "no": "140",
+  "en": "HMS Hermes"
+ },
+ {
+  "name": "让·巴尔",
+  "display": "简·布罗伊",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "353",
+  "en": "MNF Jean Bart"
+ },
+ {
+  "name": "米勒",
+  "display": "米勒",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "684",
+  "en": "USS Miller"
+ },
+ {
+  "name": "絮库夫",
+  "display": "絮库夫",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "350",
+  "en": "FFNF Surcouf"
+ },
+ {
+  "name": "絮弗伦",
+  "display": "絮弗伦",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "600",
+  "en": "FFNF Suffren"
+ },
+ {
+  "name": "红色山脉",
+  "display": "红色山脉",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "729",
+  "en": "SN Krasny Kavkaz"
+ },
+ {
+  "name": "约克",
+  "display": "约克(皇家)",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "125",
+  "en": "HMS York"
+ },
+ {
+  "name": "约克DE",
+  "display": "约克(铁血)",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "546",
+  "en": "SMS Yorck"
+ },
+ {
+  "name": "约克公爵",
+  "display": "约克公爵",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "136",
+  "en": "HMS Duke of York"
+ },
+ {
+  "name": "约克城",
+  "display": "约克城",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "076",
+  "en": "USS Yorktown"
+ },
+ {
+  "name": "约克城II",
+  "display": "约克城II",
+  "faction": "白鹰",
+  "rarity": "海上传奇",
+  "hull": "航母",
+  "no": "574",
+  "en": "USS Yorktown II"
+ },
+ {
+  "name": "纳尔逊",
+  "display": "纳尔逊",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "132",
+  "en": "HMS Nelson"
+ },
+ {
+  "name": "纽卡斯尔",
+  "display": "纽卡斯尔",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "361",
+  "en": "HMS Newcastle"
+ },
+ {
+  "name": "绫濑",
+  "display": "绫濑",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "662",
+  "en": "IJN Ayase"
+ },
+ {
+  "name": "维托里奥·维内托",
+  "display": "维托里奥·维内托",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "500",
+  "en": "RN Vittorio Veneto"
+ },
+ {
+  "name": "维达号",
+  "display": "维达号",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆S",
+  "no": "614",
+  "en": "MOT Whydah"
+ },
+ {
+  "name": "罗利",
+  "display": "罗利",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "030",
+  "en": "USS Raleigh"
+ },
+ {
+  "name": "罗德尼",
+  "display": "罗德尼",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "133",
+  "en": "HMS Rodney"
+ },
+ {
+  "name": "罗马",
+  "display": "罗马",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "561",
+  "en": "RN Roma"
+ },
+ {
+  "name": "肇和",
+  "display": "肇和",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "494",
+  "en": "ROC Chao Ho"
+ },
+ {
+  "name": "肯特",
+  "display": "肯特",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "121",
+  "en": "HMS Kent"
+ },
+ {
+  "name": "胜利",
+  "display": "胜利",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "146",
+  "en": "HMS Victorious"
+ },
+ {
+  "name": "胡德",
+  "display": "胡德",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "129",
+  "en": "HMS Hood"
+ },
+ {
+  "name": "胡蜂",
+  "display": "胡蜂",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "航母",
+  "no": "079",
+  "en": "USS Wasp"
+ },
+ {
+  "name": "腓特烈·卡尔",
+  "display": "腓德雷卡·卡尔",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "640",
+  "en": "KMS Friedrich Carl"
+ },
+ {
+  "name": "艾伦·萨姆纳",
+  "display": "艾伦·萨姆纳",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "508",
+  "en": "USS Allen M. Sumner"
+ },
+ {
+  "name": "罗恩(μ兵装)",
+  "display": "艾伯塔(μ兵装)",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "479",
+  "en": "KMS Roon"
+ },
+ {
+  "name": "艾尔温",
+  "display": "艾尔温",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "406",
+  "en": "USS Aylwin"
+ },
+ {
+  "name": "岛风",
+  "display": "芒",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "268",
+  "en": "IJN Shimakaze"
+ },
+ {
+  "name": "希佩尔海军上将",
+  "display": "芙兰希卡",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "242",
+  "en": "KMS Admiral Hipper"
+ },
+ {
+  "name": "希佩尔海军上将(μ兵装)",
+  "display": "芙兰希卡(μ兵装)",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "422",
+  "en": "KMS Admiral Hipper"
+ },
+ {
+  "name": "芝加哥",
+  "display": "芝加哥",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "042",
+  "en": "USS Chicago"
+ },
+ {
+  "name": "花剑",
+  "display": "花剑",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "645",
+  "en": "MNF Fleuret"
+ },
+ {
+  "name": "新泽西",
+  "display": "花园",
+  "faction": "白鹰",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "068",
+  "en": "USS New Jersey"
+ },
+ {
+  "name": "长波",
+  "display": "苌",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "450",
+  "en": "IJN Naganami"
+ },
+ {
+  "name": "苏塞克斯",
+  "display": "苏塞克斯",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "337",
+  "en": "HMS Sussex"
+ },
+ {
+  "name": "苏维埃罗西亚",
+  "display": "苏维埃罗西亚",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "441",
+  "en": "SN Sovetskaya Rossiya"
+ },
+ {
+  "name": "苏维埃同盟",
+  "display": "苏维埃萨尤斯",
+  "faction": "北方联合",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "438",
+  "en": "SN Sovetsky Soyuz"
+ },
+ {
+  "name": "苏维埃贝拉罗斯",
+  "display": "苏维埃贝拉罗斯",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "440",
+  "en": "SN Sovetskaya Belorussiya"
+ },
+ {
+  "name": "野分",
+  "display": "苓",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "170",
+  "en": "IJN Nowaki"
+ },
+ {
+  "name": "若月",
+  "display": "若",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "567",
+  "en": "IJN Wakatsuki"
+ },
+ {
+  "name": "英仙座",
+  "display": "英仙座",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "462",
+  "en": "HMS Perseus"
+ },
+ {
+  "name": "英勇",
+  "display": "英勇",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "464",
+  "en": "HMS Valiant"
+ },
+ {
+  "name": "英王乔治五世",
+  "display": "英王乔治五世",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "134",
+  "en": "HMS King George V"
+ },
+ {
+  "name": "英雄",
+  "display": "英雄",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "585",
+  "en": "HMS Hero"
+ },
+ {
+  "name": "明石",
+  "display": "茗",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "维修",
+  "no": "232",
+  "en": "IJN Akashi"
+ },
+ {
+  "name": "江风",
+  "display": "茳",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "288",
+  "en": "IJN Kawakaze"
+ },
+ {
+  "name": "大潮",
+  "display": "荙",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "332",
+  "en": "IJN Ōshio"
+ },
+ {
+  "name": "莱比锡",
+  "display": "莉普莎",
+  "faction": "铁血",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "241",
+  "en": "KMS Leipzig"
+ },
+ {
+  "name": "莫加多尔",
+  "display": "莫加多尔",
+  "faction": "维希教廷",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "642",
+  "en": "MNF Mogador"
+ },
+ {
+  "name": "莫斯科",
+  "display": "莫斯科",
+  "faction": "北方联合",
+  "rarity": "海上传奇",
+  "hull": "重巡",
+  "no": "727",
+  "en": "SN Moskva"
+ },
+ {
+  "name": "莫里茨亲王",
+  "display": "莫琳亲王",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "737",
+  "en": "KMS Prinz Maurice"
+ },
+ {
+  "name": "莫里",
+  "display": "莫里",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "010",
+  "en": "USS Maury"
+ },
+ {
+  "name": "莱姆号",
+  "display": "莱姆号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆V",
+  "no": "710",
+  "en": "MOT Lyme"
+ },
+ {
+  "name": "莱昂纳多·达·芬奇",
+  "display": "莱昂纳多·达·芬奇",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "558",
+  "en": "RN Leonardo Da Vinci"
+ },
+ {
+  "name": "海风",
+  "display": "菪",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "286",
+  "en": "IJN Umikaze"
+ },
+ {
+  "name": "菲尼克斯",
+  "display": "菲尼克斯",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "032",
+  "en": "USS Phoenix"
+ },
+ {
+  "name": "弗里茨·鲁梅",
+  "display": "菲莉西娅·鲁梅",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "航母",
+  "no": "669",
+  "en": "KMS Fritz Rumey"
+ },
+ {
+  "name": "萤火虫",
+  "display": "萤火虫",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "094",
+  "en": "HMS Glowworm"
+ },
+ {
+  "name": "萨拉托加",
+  "display": "萨拉托加",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "074",
+  "en": "USS Saratoga"
+ },
+ {
+  "name": "欧根亲王",
+  "display": "萨沃伊亲王",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "244",
+  "en": "KMS Prinz Eugen"
+ },
+ {
+  "name": "欧根亲王(μ兵装)",
+  "display": "萨沃伊亲王(μ兵装)",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "634",
+  "en": "KMS Prinz Eugen"
+ },
+ {
+  "name": "萨福克",
+  "display": "萨福克",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "122",
+  "en": "HMS Suffolk"
+ },
+ {
+  "name": "萨里",
+  "display": "萨里",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "747",
+  "en": "HMS Surrey"
+ },
+ {
+  "name": "阳炎",
+  "display": "萩",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "167",
+  "en": "IJN Kagerō"
+ },
+ {
+  "name": "蒙彼利埃",
+  "display": "蒙彼利埃",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "329",
+  "en": "USS Montpelier"
+ },
+ {
+  "name": "不知火",
+  "display": "蒲",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "168",
+  "en": "IJN Shiranui"
+ },
+ {
+  "name": "黑潮",
+  "display": "蓉",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "177",
+  "en": "IJN Kuroshio"
+ },
+ {
+  "name": "蓝鳃鱼",
+  "display": "蓝鳃鱼",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "446",
+  "en": "USS Bluegill"
+ },
+ {
+  "name": "藤波",
+  "display": "藤",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "723",
+  "en": "IJN Fujinami"
+ },
+ {
+  "name": "亲潮",
+  "display": "藮",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "178",
+  "en": "IJN Oyashio"
+ },
+ {
+  "name": "虎贲",
+  "display": "虎贲",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "624",
+  "en": "ROC Hu Pen"
+ },
+ {
+  "name": "苍龙",
+  "display": "蛟",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "226",
+  "en": "IJN Sōryū"
+ },
+ {
+  "name": "日向",
+  "display": "螯",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "211",
+  "en": "IJN Hyūga"
+ },
+ {
+  "name": "伊19",
+  "display": "衣玖",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "潜艇",
+  "no": "338",
+  "en": "IJN I19"
+ },
+ {
+  "name": "西北风",
+  "display": "西北风",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "504",
+  "en": "RN Maestrale"
+ },
+ {
+  "name": "西南风",
+  "display": "西南风",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "505",
+  "en": "RN Libeccio"
+ },
+ {
+  "name": "西姆斯",
+  "display": "西姆斯",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "026",
+  "en": "USS Sims"
+ },
+ {
+  "name": "西弗吉尼亚",
+  "display": "西弗吉尼亚",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "062",
+  "en": "USS West Virginia"
+ },
+ {
+  "name": "试作型布里MKII",
+  "display": "试作型布里MKII",
+  "faction": "其他",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "002",
+  "en": "UNIV Trial Bulin MKII"
+ },
+ {
+  "name": "伊404",
+  "display": "诗玲寺",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "潜母",
+  "no": "705",
+  "en": "IJN I404"
+ },
+ {
+  "name": "诺福克",
+  "display": "诺福克",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "重巡",
+  "no": "123",
+  "en": "HMS Norfolk"
+ },
+ {
+  "name": "纽伦堡",
+  "display": "诺菈",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "486",
+  "en": "KMS Nürnberg"
+ },
+ {
+  "name": "谢菲尔德",
+  "display": "谢菲尔德",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "111",
+  "en": "HMS Sheffield"
+ },
+ {
+  "name": "谢菲尔德(μ兵装)",
+  "display": "谢菲尔德(μ兵装)",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "421",
+  "en": "HMS Sheffield"
+ },
+ {
+  "name": "豪",
+  "display": "豪",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "461",
+  "en": "HMS Howe"
+ },
+ {
+  "name": "那珂",
+  "display": "豻",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "310",
+  "en": "IJN Naka"
+ },
+ {
+  "name": "阿贺野",
+  "display": "豼",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "321",
+  "en": "IJN Agano"
+ },
+ {
+  "name": "名寄",
+  "display": "貀",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "733",
+  "en": "IJN Nayoro"
+ },
+ {
+  "name": "阿武隈",
+  "display": "貃",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "187",
+  "en": "IJN Abukuma"
+ },
+ {
+  "name": "酒匂",
+  "display": "貄",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "324",
+  "en": "IJN Sakawa"
+ },
+ {
+  "name": "能代",
+  "display": "貅",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "322",
+  "en": "IJN Noshiro"
+ },
+ {
+  "name": "能代(μ兵装)",
+  "display": "貅(μ兵装)",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "635",
+  "en": "IJN Noshiro"
+ },
+ {
+  "name": "川内",
+  "display": "貆",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "308",
+  "en": "IJN Sendai"
+ },
+ {
+  "name": "长良",
+  "display": "貊",
+  "faction": "重樱",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "182",
+  "en": "IJN Nagara"
+ },
+ {
+  "name": "神通",
+  "display": "貎",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "309",
+  "en": "IJN Jintsū"
+ },
+ {
+  "name": "木津",
+  "display": "貘",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "732",
+  "en": "IJN Kizu"
+ },
+ {
+  "name": "贝亚恩",
+  "display": "贝亚恩",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "458",
+  "en": "FFNF Béarn"
+ },
+ {
+  "name": "贝利",
+  "display": "贝利",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "263",
+  "en": "USS Bailey"
+ },
+ {
+  "name": "贝劳森林",
+  "display": "贝劳森林",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "699",
+  "en": "FFNF Bois Belleau"
+ },
+ {
+  "name": "贝奇",
+  "display": "贝奇",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "407",
+  "en": "USS Bache"
+ },
+ {
+  "name": "贝尔",
+  "display": "贝尔",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "659",
+  "en": "USS Bell"
+ },
+ {
+  "name": "贝尔法斯特",
+  "display": "贝尔法斯特",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "115",
+  "en": "HMS Belfast"
+ },
+ {
+  "name": "布伦希尔德",
+  "display": "贝尔莎",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "566",
+  "en": "KMS Brünhilde"
+ },
+ {
+  "name": "贾维斯",
+  "display": "贾维斯",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "550",
+  "en": "HMS Jervis"
+ },
+ {
+  "name": "赫敏",
+  "display": "赫敏",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "463",
+  "en": "HMS Hermione"
+ },
+ {
+  "name": "海因里希亲王",
+  "display": "赫莉米娜亲王",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "483",
+  "en": "KMS Prinz Heinrich"
+ },
+ {
+  "name": "路易斯维尔",
+  "display": "路易斯维尔",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "619",
+  "en": "USS Louisville"
+ },
+ {
+  "name": "进取",
+  "display": "进取",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "557",
+  "en": "HMS Enterprise"
+ },
+ {
+  "name": "迪凯纳",
+  "display": "迪凯纳",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "700",
+  "en": "FFNF Duquesne"
+ },
+ {
+  "name": "迪普莱克斯",
+  "display": "迪普莱克斯",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "654",
+  "en": "MNF Dupleix"
+ },
+ {
+  "name": "迪盖·特鲁因",
+  "display": "迪盖·特鲁因",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "702",
+  "en": "FFNF Duguay-Trouin"
+ },
+ {
+  "name": "追赶者",
+  "display": "追赶者",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "376",
+  "en": "HMS Chaser"
+ },
+ {
+  "name": "逸仙",
+  "display": "逸仙",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "257",
+  "en": "ROC Yat Sen"
+ },
+ {
+  "name": "邦克山",
+  "display": "邦克山",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "380",
+  "en": "USS Bunker Hill"
+ },
+ {
+  "name": "里士满",
+  "display": "里士满",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "303",
+  "en": "USS Richmond"
+ },
+ {
+  "name": "里昂",
+  "display": "里昂",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "602",
+  "en": "FFNF Lyon"
+ },
+ {
+  "name": "里诺",
+  "display": "里诺",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "445",
+  "en": "USS Reno"
+ },
+ {
+  "name": "重剑",
+  "display": "重剑",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "646",
+  "en": "MNF Épée"
+ },
+ {
+  "name": "金伯利",
+  "display": "金伯利",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "374",
+  "en": "USS Kimberly"
+ },
+ {
+  "name": "金鹿号",
+  "display": "金鹿号",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆V",
+  "no": "610",
+  "en": "MOT Golden Hind"
+ },
+ {
+  "name": "镇海",
+  "display": "镇海",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "534",
+  "en": "ROC Chen Hai"
+ },
+ {
+  "name": "长岛",
+  "display": "长岛",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻航",
+  "no": "070",
+  "en": "USS Long Island"
+ },
+ {
+  "name": "长春",
+  "display": "长春",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "255",
+  "en": "PRAN Chang Chun"
+ },
+ {
+  "name": "长风",
+  "display": "长风",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "676",
+  "en": "ROC Ch'ang Feng"
+ },
+ {
+  "name": "阿卡司塔",
+  "display": "阿卡司塔",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "082",
+  "en": "HMS Acasta"
+ },
+ {
+  "name": "阿基里斯",
+  "display": "阿基里斯",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "105",
+  "en": "HMS Achilles"
+ },
+ {
+  "name": "柯尼斯堡",
+  "display": "阿尔伯缇娜",
+  "faction": "铁血",
+  "rarity": "普通",
+  "hull": "轻巡",
+  "no": "238",
+  "en": "KMS Königsberg"
+ },
+ {
+  "name": "阿尔及利亚",
+  "display": "阿尔及利亚",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "455",
+  "en": "MNF Algérie"
+ },
+ {
+  "name": "阿尔弗雷多·奥里亚尼",
+  "display": "阿尔弗雷多·奥里亚尼",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "562",
+  "en": "RN Alfredo Oriani"
+ },
+ {
+  "name": "阿尔比恩",
+  "display": "阿尔比恩",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "570",
+  "en": "HMS Albion"
+ },
+ {
+  "name": "阿尔汉格尔斯克",
+  "display": "阿尔汉格尔斯克",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "536",
+  "en": "SN Arkhangelsk"
+ },
+ {
+  "name": "提尔比茨",
+  "display": "阿尔芙莉达",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "251",
+  "en": "KMS Tirpitz"
+ },
+ {
+  "name": "阿尔萨斯",
+  "display": "阿尔萨斯",
+  "faction": "自由鸢尾",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "641",
+  "en": "FFNF Alsace"
+ },
+ {
+  "name": "阿尔贝托·迪·朱塞诺",
+  "display": "阿尔贝托·迪·朱塞诺",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "721",
+  "en": "RN Alberto di Giussano"
+ },
+ {
+  "name": "阿布鲁齐公爵",
+  "display": "阿布鲁齐公爵",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "501",
+  "en": "RN Duca degli Abruzzi"
+ },
+ {
+  "name": "阿达尔伯特亲王",
+  "display": "阿德莉娅亲王",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "527",
+  "en": "KMS Prinz Adalbert"
+ },
+ {
+  "name": "阿拉巴马",
+  "display": "阿拉巴马",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "401",
+  "en": "USS Alabama"
+ },
+ {
+  "name": "阿斯托利亚",
+  "display": "阿斯托利亚",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "重巡",
+  "no": "046",
+  "en": "USS Astoria"
+ },
+ {
+  "name": "阿瑞托莎",
+  "display": "阿瑞托莎",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "116",
+  "en": "HMS Arethusa"
+ },
+ {
+  "name": "阿罗芒什",
+  "display": "阿罗芒什",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "744",
+  "en": "FFNF Arromanches"
+ },
+ {
+  "name": "阿芙乐尔",
+  "display": "阿芙乐尔",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "262",
+  "en": "SN Avrora"
+ },
+ {
+  "name": "阿蒂利奥·雷戈洛",
+  "display": "阿蒂利奥·雷戈洛",
+  "faction": "撒丁帝国",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "596",
+  "en": "RN Attilio Regolo"
+ },
+ {
+  "name": "阿贝克隆比",
+  "display": "阿贝克隆比",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重炮",
+  "no": "336",
+  "en": "HMS Abercrombie"
+ },
+ {
+  "name": "阿贾克斯",
+  "display": "阿贾克斯",
+  "faction": "皇家",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "106",
+  "en": "HMS Ajax"
+ },
+ {
+  "name": "亚德",
+  "display": "阿黛尔",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "591",
+  "en": "KMS Jade"
+ },
+ {
+  "name": "雅努斯",
+  "display": "雅努斯",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "569",
+  "en": "HMS Janus"
+ },
+ {
+  "name": "雪风",
+  "display": "雪风(重樱)（莲）",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "166",
+  "en": "IJN Yukikaze"
+ },
+ {
+  "name": "雷鸣",
+  "display": "雷鸣",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "497",
+  "en": "SN Gremyashchy"
+ },
+ {
+  "name": "旧金山",
+  "display": "雾城",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "512",
+  "en": "USS San Francisco"
+ },
+ {
+  "name": "霍比",
+  "display": "霍比",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "362",
+  "en": "USS Hobby"
+ },
+ {
+  "name": "霞",
+  "display": "霞(重樱)（蕸）",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "424",
+  "en": "IJN Kasumi"
+ },
+ {
+  "name": "霞飞",
+  "display": "霞飞",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "555",
+  "en": "MNF Joffre"
+ },
+ {
+  "name": "吕佐夫",
+  "display": "露西",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "544",
+  "en": "SMS Lützow"
+ },
+ {
+  "name": "云龙",
+  "display": "靇",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "731",
+  "en": "IJN Unryuu"
+ },
+ {
+  "name": "鞍山",
+  "display": "鞍山",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "253",
+  "en": "PRAN An Shan"
+ },
+ {
+  "name": "顽皮",
+  "display": "顽皮",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "728",
+  "en": "SN Ozornoy"
+ },
+ {
+  "name": "飞云",
+  "display": "飞云",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "625",
+  "en": "ROC Fei Yuen"
+ },
+ {
+  "name": "香格里拉",
+  "display": "香格里拉",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "378",
+  "en": "USS Shangri-La"
+ },
+ {
+  "name": "马塞纳",
+  "display": "马塞纳",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "战巡",
+  "no": "698",
+  "en": "FFNF Masséna"
+ },
+ {
+  "name": "马布尔黑德",
+  "display": "马布尔黑德",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "轻巡",
+  "no": "448",
+  "en": "USS Marblehead"
+ },
+ {
+  "name": "马拉尼",
+  "display": "马拉尼",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "375",
+  "en": "USS Mullany"
+ },
+ {
+  "name": "马格德堡",
+  "display": "马格达莱娜",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "525",
+  "en": "KMS Magdeburg"
+ },
+ {
+  "name": "马耶·布雷泽",
+  "display": "马耶·布雷泽",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "523",
+  "en": "FFNF Maillé Brézé"
+ },
+ {
+  "name": "马萨诸塞",
+  "display": "马萨诸塞",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "354",
+  "en": "USS Massachusetts"
+ },
+ {
+  "name": "马赛曲",
+  "display": "马赛曲",
+  "faction": "维希教廷",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "598",
+  "en": "MNF Marseillaise"
+ },
+ {
+  "name": "马里兰",
+  "display": "马里兰",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "061",
+  "en": "USS Maryland"
+ },
+ {
+  "name": "扶桑",
+  "display": "魟",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "208",
+  "en": "IJN Fusō"
+ },
+ {
+  "name": "鲁莽",
+  "display": "鲁莽",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "359",
+  "en": "FFNF Le Téméraire"
+ },
+ {
+  "name": "鲁莽(μ兵装)",
+  "display": "鲁莽(μ兵装)",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "637",
+  "en": "FFNF Le Téméraire"
+ },
+ {
+  "name": "三笠",
+  "display": "鲐",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "320",
+  "en": "IJN Mikasa"
+ },
+ {
+  "name": "榛名",
+  "display": "鲑",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "206",
+  "en": "IJN Haruna"
+ },
+ {
+  "name": "陆奥",
+  "display": "鲛",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "213",
+  "en": "IJN Mutsu"
+ },
+ {
+  "name": "比叡",
+  "display": "鲟",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "205",
+  "en": "IJN Hiei"
+ },
+ {
+  "name": "纪伊",
+  "display": "鲣",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "214",
+  "en": "IJN Kii"
+ },
+ {
+  "name": "金刚",
+  "display": "鲤",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "204",
+  "en": "IJN Kongō"
+ },
+ {
+  "name": "金刚(μ兵装)",
+  "display": "鲤(μ兵装)",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "636",
+  "en": "IJN Kongō"
+ },
+ {
+  "name": "鲦鱼",
+  "display": "鲦鱼",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "342",
+  "en": "USS Dace"
+ },
+ {
+  "name": "长门",
+  "display": "鲨",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "212",
+  "en": "IJN Nagato"
+ },
+ {
+  "name": "骏河",
+  "display": "鲪",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "425",
+  "en": "IJN Suruga"
+ },
+ {
+  "name": "鲱鱼",
+  "display": "鲱鱼",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "658",
+  "en": "USS Herring"
+ },
+ {
+  "name": "山城",
+  "display": "鲼",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "209",
+  "en": "IJN Yamashiro"
+ },
+ {
+  "name": "尾张",
+  "display": "鳂",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "606",
+  "en": "IJN Owari"
+ },
+ {
+  "name": "武藏",
+  "display": "鳄",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "217",
+  "en": "IJN Musashi"
+ },
+ {
+  "name": "近江",
+  "display": "鳉",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "706",
+  "en": "IJN Ōmi"
+ },
+ {
+  "name": "伊势",
+  "display": "鳌",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "战列",
+  "no": "210",
+  "en": "IJN Ise"
+ },
+ {
+  "name": "雾岛",
+  "display": "鳗",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "战巡",
+  "no": "207",
+  "en": "IJN Kirishima"
+ },
+ {
+  "name": "信浓",
+  "display": "鵗",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "航母",
+  "no": "231",
+  "en": "IJN Shinano"
+ },
+ {
+  "name": "龙凤",
+  "display": "鸗",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "426",
+  "en": "IJN Ryūhō"
+ },
+ {
+  "name": "隼鹰",
+  "display": "鸢",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "轻航",
+  "no": "219",
+  "en": "IJN Jun'yō"
+ },
+ {
+  "name": "飞鹰",
+  "display": "鸱",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "轻航",
+  "no": "218",
+  "en": "IJN Hiyō"
+ },
+ {
+  "name": "千岁",
+  "display": "鹂",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "470",
+  "en": "IJN Chitose"
+ },
+ {
+  "name": "千代田",
+  "display": "鹃",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻航",
+  "no": "471",
+  "en": "IJN Chiyoda"
+ },
+ {
+  "name": "葛城",
+  "display": "鹖",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "520",
+  "en": "IJN Katsuragi"
+ },
+ {
+  "name": "祥凤",
+  "display": "鹞",
+  "faction": "重樱",
+  "rarity": "稀有",
+  "hull": "轻航",
+  "no": "222",
+  "en": "IJN Shōhō"
+ },
+ {
+  "name": "瑞鹤",
+  "display": "鹤",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "229",
+  "en": "IJN Zuikaku"
+ },
+ {
+  "name": "鹦鹉螺",
+  "display": "鹦鹉螺",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "潜艇",
+  "no": "519",
+  "en": "USS Nautilus"
+ },
+ {
+  "name": "大凤",
+  "display": "鹩",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "230",
+  "en": "IJN Taihō"
+ },
+ {
+  "name": "大凤(μ兵装)",
+  "display": "鹩(μ兵装)",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "474",
+  "en": "IJN Taihō"
+ },
+ {
+  "name": "翔鹤",
+  "display": "鹬",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "228",
+  "en": "IJN Shōkaku"
+ },
+ {
+  "name": "鹰",
+  "display": "鹰",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "143",
+  "en": "HMS Eagle"
+ },
+ {
+  "name": "瑞凤",
+  "display": "鹳",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "221",
+  "en": "IJN Zuihō"
+ },
+ {
+  "name": "麦考尔",
+  "display": "麦考尔",
+  "faction": "白鹰",
+  "rarity": "普通",
+  "hull": "驱逐",
+  "no": "009",
+  "en": "USS McCall"
+ },
+ {
+  "name": "黎塞留",
+  "display": "黎塞留",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "453",
+  "en": "FFNF Richelieu"
+ },
+ {
+  "name": "黑太子",
+  "display": "黑太子",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "408",
+  "en": "HMS Black Prince"
+ },
+ {
+  "name": "黑暗界",
+  "display": "黑暗界",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "重炮",
+  "no": "149",
+  "en": "HMS Erebus"
+ },
+ {
+  "name": "黑泽伍德",
+  "display": "黑泽伍德",
+  "faction": "白鹰",
+  "rarity": "稀有",
+  "hull": "驱逐",
+  "no": "365",
+  "en": "USS Hazelwood"
+ },
+ {
+  "name": "黛朵",
+  "display": "黛朵",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "107",
+  "en": "HMS Dido"
+ },
+ {
+  "name": "黛朵(μ兵装)",
+  "display": "黛朵(μ兵装)",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "476",
+  "en": "HMS Dido"
+ },
+ {
+  "name": "水无濑",
+  "display": "鼯",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "708",
+  "en": "IJN Minase"
+ },
+ {
+  "name": "飞龙",
+  "display": "龙",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "航母",
+  "no": "227",
+  "en": "IJN Hiryū"
+ },
+ {
+  "name": "龙武",
+  "display": "龙武",
+  "faction": "东煌",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "623",
+  "en": "ROC Lung Wu"
+ },
+ {
+  "name": "龙骑兵",
+  "display": "龙骑兵",
+  "faction": "撒丁帝国",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "415",
+  "en": "RN Carabiniere"
+ }
+]

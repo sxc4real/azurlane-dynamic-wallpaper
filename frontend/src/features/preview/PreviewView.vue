@@ -35,6 +35,7 @@
               </n-alert>
               <SpinePreview
                 v-if="currentSkin.type === 'spine' && currentSkin.asset"
+                ref="previewEl"
                 :key="currentSkin.key"
                 :skin="currentSkin"
                 :animation="animation"
@@ -53,6 +54,7 @@
               />
               <Live2DPreview
                 v-else-if="currentSkin.type === 'live2d' && currentSkin.asset"
+                ref="previewEl"
                 :key="currentSkin.key"
                 :skin="currentSkin"
                 :animation="animation"
@@ -266,6 +268,7 @@ const showHitAreas = ref(false)
 const introOn = ref(true)
 const stageWrapRef = ref(null)
 const stageRef = ref(null)
+const previewEl = ref(null)
 let stageRO = null
 
 const STAGE_RATIO = 16 / 9
@@ -304,6 +307,7 @@ watch(
 )
 
 const bgCss = ref('')
+const bgColors = ref([])
 const solidColor = ref('')
 const autoBgStyle = computed(() =>
   bgCss.value ? { background: bgCss.value } : {},
@@ -322,6 +326,7 @@ async function refreshBg() {
   const raw = res && typeof res.css === 'string' ? res.css : ''
   // 后端返回的是完整声明（background: ...;），存进 CSS 变量时只保留值部分
   bgCss.value = raw.replace(/^background:\s*/, '').replace(/;\s*$/, '')
+  bgColors.value = Array.isArray(res?.colors) ? res.colors : []
 }
 
 watch(currentSkin, () => refreshBg(), { immediate: true })
@@ -406,6 +411,33 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
 })
 
+function exportCover() {
+  const skin = currentSkin.value
+  if (!skin || (skin.type !== 'live2d' && skin.type !== 'spine')) return undefined
+  const el = previewEl.value
+  if (!el || typeof el.captureCover !== 'function') return undefined
+  return el.captureCover() || undefined
+}
+
+function exportOptions() {
+  return {
+    bg: bgStyle.value,
+    bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
+    scale: scale.value,
+    offsetX: offsetX.value,
+    offsetY: offsetY.value,
+    alignment: alignment.value,
+    animation: animation.value,
+    // 预览页当前开关状态 → WE 侧默认值（一键应用保留，不会被编辑导入历史值覆盖）
+    voice: voiceEnabled.value,
+    intro: introOn.value,
+    interact: true,
+    showHitAreas: showHitAreas.value,
+    previewImage: exportCover(),
+    previewColors: bgColors.value,
+  }
+}
+
 async function doExport() {
   const skin = currentSkin.value
   if (!skin) return
@@ -413,20 +445,7 @@ async function doExport() {
   exportDone.value = false
   exportResult.value = null
   try {
-    exportResult.value = await bridge.exportWallpaper(skin.ship, skin.bundle, skin.name, {
-      bg: bgStyle.value,
-      bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
-      scale: scale.value,
-      offsetX: offsetX.value,
-      offsetY: offsetY.value,
-      alignment: alignment.value,
-      animation: animation.value,
-      // 预览页当前开关状态 → WE 侧默认值（编辑导入会覆盖，但一键应用保留）
-      voice: voiceEnabled.value,
-      intro: introOn.value,
-      interact: true,
-      showHitAreas: showHitAreas.value,
-    })
+    exportResult.value = await bridge.exportWallpaper(skin.ship, skin.bundle, skin.name, exportOptions())
   } catch (e) {
     exportResult.value = { ok: false, error: e.message || '导出失败' }
   } finally {
@@ -442,20 +461,7 @@ async function doApply() {
   applyDone.value = false
   applyResult.value = null
   try {
-    applyResult.value = await bridge.applyWallpaper(skin.ship, skin.bundle, skin.name, {
-      bg: bgStyle.value,
-      bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
-      scale: scale.value,
-      offsetX: offsetX.value,
-      offsetY: offsetY.value,
-      alignment: alignment.value,
-      animation: animation.value,
-      // 预览页当前开关状态 → WE 侧默认值（一键应用保留，不会被编辑导入历史值覆盖）
-      voice: voiceEnabled.value,
-      intro: introOn.value,
-      interact: true,
-      showHitAreas: showHitAreas.value,
-    })
+    applyResult.value = await bridge.applyWallpaper(skin.ship, skin.bundle, skin.name, exportOptions())
   } catch (e) {
     applyResult.value = { ok: false, error: e.message || '导出并应用失败' }
   } finally {

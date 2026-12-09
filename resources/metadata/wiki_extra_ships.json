@@ -1,0 +1,1053 @@
+[
+ {
+  "name": "2B",
+  "en": "",
+  "faction": "NieRAutomata",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "WIKI-2b",
+  "skins": [
+   {
+    "ship": "2B",
+    "name": "2B",
+    "bundle": "",
+    "painting": "2b",
+    "type": "static"
+   },
+   {
+    "ship": "2B",
+    "name": "须臾的休憩",
+    "bundle": "_2",
+    "painting": "2b_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "A2",
+  "en": "",
+  "faction": "NieRAutomata",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "WIKI-a2",
+  "skins": [
+   {
+    "ship": "A2",
+    "name": "A2",
+    "bundle": "",
+    "painting": "a2",
+    "type": "static"
+   },
+   {
+    "ship": "A2",
+    "name": "禁忌的果实",
+    "bundle": "_2",
+    "painting": "a2_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "阿罗芒什",
+  "en": "",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "WIKI-阿罗芒什",
+  "skins": [
+   {
+    "ship": "阿罗芒什",
+    "name": "阿罗芒什",
+    "bundle": "",
+    "painting": "aluomangshi",
+    "type": "static"
+   },
+   {
+    "ship": "阿罗芒什",
+    "name": "足尖弓矢",
+    "bundle": "_2",
+    "painting": "aluomangshi_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "暴风雨",
+  "en": "",
+  "faction": "自由鸢尾",
+  "rarity": "最高方案",
+  "hull": "驱逐",
+  "no": "WIKI-暴风雨",
+  "skins": [
+   {
+    "ship": "暴风雨",
+    "name": "暴风雨",
+    "bundle": "",
+    "painting": "baofengyu",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "邓肯",
+  "en": "",
+  "faction": "皇家",
+  "rarity": "最高方案",
+  "hull": "战巡",
+  "no": "WIKI-邓肯",
+  "skins": [
+   {
+    "ship": "邓肯",
+    "name": "邓肯",
+    "bundle": "",
+    "painting": "dengken",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "高梁",
+  "en": "",
+  "faction": "重樱",
+  "rarity": "最高方案",
+  "hull": "轻巡",
+  "no": "WIKI-高梁",
+  "skins": [
+   {
+    "ship": "高梁",
+    "name": "高梁",
+    "bundle": "",
+    "painting": "gaoliang",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "格里芬",
+  "en": "",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-格里芬",
+  "skins": [
+   {
+    "ship": "格里芬",
+    "name": "格里芬",
+    "bundle": "",
+    "painting": "gelifen",
+    "type": "static"
+   },
+   {
+    "ship": "格里芬",
+    "name": "紧张的放松疗愈",
+    "bundle": "_2",
+    "painting": "gelifen_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "葛兹·冯·伯利欣根",
+  "en": "",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "WIKI-葛兹冯伯利欣根",
+  "skins": [
+   {
+    "ship": "葛兹·冯·伯利欣根",
+    "name": "葛兹·冯·伯利欣根",
+    "bundle": "",
+    "painting": "gezi",
+    "type": "spine"
+   },
+   {
+    "ship": "葛兹·冯·伯利欣根",
+    "name": "赤红之月的幻想",
+    "bundle": "_2",
+    "painting": "gezi_2",
+    "type": "live2d"
+   }
+  ]
+ },
+ {
+  "name": "华丽",
+  "en": "",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "WIKI-华丽",
+  "skins": [
+   {
+    "ship": "华丽",
+    "name": "华丽",
+    "bundle": "",
+    "painting": "huali",
+    "type": "static"
+   },
+   {
+    "ship": "华丽",
+    "name": "唇齿之间",
+    "bundle": "_2",
+    "painting": "huali_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "马克斯·殷麦曼",
+  "en": "",
+  "faction": "铁血",
+  "rarity": "决战方案",
+  "hull": "航母",
+  "no": "WIKI-马克斯殷麦曼",
+  "skins": [
+   {
+    "ship": "马克斯·殷麦曼",
+    "name": "马克斯·殷麦曼",
+    "bundle": "",
+    "painting": "makesi",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "莫里茨亲王",
+  "en": "",
+  "faction": "铁血",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "WIKI-莫里茨亲王",
+  "skins": [
+   {
+    "ship": "莫里茨亲王",
+    "name": "莫里茨亲王",
+    "bundle": "",
+    "painting": "molici",
+    "type": "static"
+   },
+   {
+    "ship": "莫里茨亲王",
+    "name": "神灯小姐的愿望游戏",
+    "bundle": "_2",
+    "painting": "molici_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "萨里",
+  "en": "",
+  "faction": "皇家",
+  "rarity": "超稀有",
+  "hull": "重巡",
+  "no": "WIKI-萨里",
+  "skins": [
+   {
+    "ship": "萨里",
+    "name": "萨里",
+    "bundle": "",
+    "painting": "sali",
+    "type": "static"
+   },
+   {
+    "ship": "萨里",
+    "name": "失序的迷糊时刻",
+    "bundle": "_2",
+    "painting": "sali_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "瑟堡",
+  "en": "",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "超巡",
+  "no": "WIKI-瑟堡",
+  "skins": [
+   {
+    "ship": "瑟堡",
+    "name": "瑟堡",
+    "bundle": "",
+    "painting": "sebao",
+    "type": "static"
+   },
+   {
+    "ship": "瑟堡",
+    "name": "布偶熊里面的是……？",
+    "bundle": "_2",
+    "painting": "sebao_2",
+    "type": "live2d"
+   }
+  ]
+ },
+ {
+  "name": "U-2501",
+  "en": "",
+  "faction": "铁血",
+  "rarity": "海上传奇",
+  "hull": "潜艇",
+  "no": "WIKI-u2501",
+  "skins": [
+   {
+    "ship": "U-2501",
+    "name": "U-2501",
+    "bundle": "",
+    "painting": "u2501",
+    "type": "spine"
+   },
+   {
+    "ship": "U-2501",
+    "name": "水幕后的珍宝",
+    "bundle": "_2",
+    "painting": "u2501_2",
+    "type": "live2d"
+   }
+  ]
+ },
+ {
+  "name": "瓦尔帕莱索",
+  "en": "",
+  "faction": "晶环联盟",
+  "rarity": "决战方案",
+  "hull": "战列",
+  "no": "WIKI-瓦尔帕莱索",
+  "skins": [
+   {
+    "ship": "瓦尔帕莱索",
+    "name": "瓦尔帕莱索",
+    "bundle": "",
+    "painting": "waerpalaisuo",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "无惧",
+  "en": "",
+  "faction": "自由鸢尾",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-无惧",
+  "skins": [
+   {
+    "ship": "无惧",
+    "name": "无惧",
+    "bundle": "",
+    "painting": "wuju",
+    "type": "static"
+   },
+   {
+    "ship": "无惧",
+    "name": "炙焰冲刺！",
+    "bundle": "_2",
+    "painting": "wuju_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "Z14",
+  "en": "",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-z14",
+  "skins": [
+   {
+    "ship": "Z14",
+    "name": "Z14",
+    "bundle": "",
+    "painting": "z14",
+    "type": "static"
+   },
+   {
+    "ship": "Z14",
+    "name": "夏日、晴空、意外迷路？！",
+    "bundle": "_2",
+    "painting": "z14_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "Z15",
+  "en": "",
+  "faction": "铁血",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-z15",
+  "skins": [
+   {
+    "ship": "Z15",
+    "name": "Z15",
+    "bundle": "",
+    "painting": "z15",
+    "type": "static"
+   },
+   {
+    "ship": "Z15",
+    "name": "水上的心跳“意外”",
+    "bundle": "_2",
+    "painting": "z15_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "布里斯托尔·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "WIKI-布里斯托尔meta",
+  "skins": [
+   {
+    "ship": "布里斯托尔·META",
+    "name": "布里斯托尔·META",
+    "bundle": "",
+    "painting": "bulisituoer_alter",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "柯尼斯堡·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "WIKI-柯尼斯堡meta",
+  "skins": [
+   {
+    "ship": "柯尼斯堡·META",
+    "name": "柯尼斯堡·META",
+    "bundle": "",
+    "painting": "kenisibao_alter",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "纽伦堡·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "精锐",
+  "hull": "轻巡",
+  "no": "WIKI-纽伦堡meta",
+  "skins": [
+   {
+    "ship": "纽伦堡·META",
+    "name": "纽伦堡·META",
+    "bundle": "",
+    "painting": "niulunbao_alter",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "易北·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "WIKI-易北meta",
+  "skins": [
+   {
+    "ship": "易北·META",
+    "name": "易北·META",
+    "bundle": "",
+    "painting": "yibei_alter",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "新月JP",
+  "en": "",
+  "faction": "重樱",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-新月jp",
+  "skins": [
+   {
+    "ship": "新月JP",
+    "name": "新月JP",
+    "bundle": "",
+    "painting": "xinyue",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "本宁顿",
+  "en": "",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "WIKI-本宁顿",
+  "skins": [
+   {
+    "ship": "本宁顿",
+    "name": "本宁顿",
+    "bundle": "",
+    "painting": "benningdun",
+    "type": "static"
+   },
+   {
+    "ship": "本宁顿",
+    "name": "全速！盛夏逐光企划",
+    "bundle": "_2",
+    "painting": "benningdun_2",
+    "type": "live2d"
+   }
+  ]
+ },
+ {
+  "name": "哈里森",
+  "en": "",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-哈里森",
+  "skins": [
+   {
+    "ship": "哈里森",
+    "name": "哈里森",
+    "bundle": "",
+    "painting": "halisen",
+    "type": "static"
+   },
+   {
+    "ship": "哈里森",
+    "name": "提前开始的追逐赛？",
+    "bundle": "_2",
+    "painting": "halisen_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "柯莱特",
+  "en": "",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "WIKI-柯莱特",
+  "skins": [
+   {
+    "ship": "柯莱特",
+    "name": "柯莱特",
+    "bundle": "",
+    "painting": "kelaite",
+    "type": "static"
+   },
+   {
+    "ship": "柯莱特",
+    "name": "飞高高的“自动”洗车法",
+    "bundle": "_2",
+    "painting": "kelaite_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "维克斯堡",
+  "en": "",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "WIKI-维克斯堡",
+  "skins": [
+   {
+    "ship": "维克斯堡",
+    "name": "维克斯堡",
+    "bundle": "",
+    "painting": "weikesibao",
+    "type": "static"
+   },
+   {
+    "ship": "维克斯堡",
+    "name": "闪亮的赛车偶像",
+    "bundle": "_2",
+    "painting": "weikesibao_2",
+    "type": "spine"
+   },
+   {
+    "ship": "维克斯堡",
+    "name": "维克斯堡",
+    "bundle": "_3",
+    "painting": "weikesibao_3",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "约翰·罗杰斯",
+  "en": "",
+  "faction": "白鹰",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-约翰罗杰斯",
+  "skins": [
+   {
+    "ship": "约翰·罗杰斯",
+    "name": "约翰·罗杰斯",
+    "bundle": "",
+    "painting": "yuehanluojiesi",
+    "type": "static"
+   },
+   {
+    "ship": "约翰·罗杰斯",
+    "name": "赛车女郎休憩中",
+    "bundle": "_2",
+    "painting": "yuehanluojiesi_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "22",
+  "en": "",
+  "faction": "哔哩哔哩",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-22",
+  "skins": [
+   {
+    "ship": "22",
+    "name": "22",
+    "bundle": "",
+    "painting": "22",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "33",
+  "en": "",
+  "faction": "哔哩哔哩",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-33",
+  "skins": [
+   {
+    "ship": "33",
+    "name": "33",
+    "bundle": "",
+    "painting": "33",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "天津风",
+  "en": "IJN Amatsukaze",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "30119",
+  "skins": [
+   {
+    "ship": "天津风",
+    "name": "天津风",
+    "bundle": "",
+    "painting": "tianjinfeng",
+    "type": "static"
+   },
+   {
+    "ship": "天津风",
+    "name": "狐仙大人驾到",
+    "bundle": "_2",
+    "painting": "tianjinfeng_2",
+    "type": "spine"
+   },
+   {
+    "ship": "天津风",
+    "name": "狐仙大人驾到 (特殊)",
+    "bundle": "_3",
+    "painting": "tianjinfeng_3",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "安土",
+  "en": "IJN Azuchi",
+  "faction": "重樱",
+  "rarity": "海上传奇",
+  "hull": "战巡",
+  "no": "30409",
+  "skins": [
+   {
+    "ship": "安土",
+    "name": "安土",
+    "bundle": "",
+    "painting": "antu",
+    "type": "spine"
+   },
+   {
+    "ship": "安土",
+    "name": "午夜的瑰色电梯",
+    "bundle": "_2",
+    "painting": "antu_2",
+    "type": "live2d"
+   },
+   {
+    "ship": "安土",
+    "name": "午夜的瑰色电梯 (特殊)",
+    "bundle": "_3",
+    "painting": "antu_3",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "匆忙",
+  "en": "",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-匆忙",
+  "skins": [
+   {
+    "ship": "匆忙",
+    "name": "匆忙",
+    "bundle": "",
+    "painting": "congmang",
+    "type": "static"
+   },
+   {
+    "ship": "匆忙",
+    "name": "人偶藏馆",
+    "bundle": "_2",
+    "painting": "congmang_2",
+    "type": "static"
+   },
+   {
+    "ship": "匆忙",
+    "name": "匆忙",
+    "bundle": "_2_hei",
+    "painting": "congmang_2_hei",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "敌对",
+  "en": "",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-敌对",
+  "skins": [
+   {
+    "ship": "敌对",
+    "name": "敌对",
+    "bundle": "",
+    "painting": "didui",
+    "type": "static"
+   },
+   {
+    "ship": "敌对",
+    "name": "水畔的守望之光",
+    "bundle": "_2",
+    "painting": "didui_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "虎",
+  "en": "HMS Tiger",
+  "faction": "皇家",
+  "rarity": "海上传奇",
+  "hull": "轻巡",
+  "no": "20238",
+  "skins": [
+   {
+    "ship": "虎",
+    "name": "虎",
+    "bundle": "",
+    "painting": "hu",
+    "type": "spine"
+   },
+   {
+    "ship": "虎",
+    "name": "临水的辰星",
+    "bundle": "_2",
+    "painting": "hu_2",
+    "type": "spine"
+   },
+   {
+    "ship": "虎",
+    "name": "临水的辰星 (ASMR)",
+    "bundle": "_2_asmr",
+    "painting": "hu_2_asmr",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "萨拉托加·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "WIKI-萨拉托加meta",
+  "skins": [
+   {
+    "ship": "萨拉托加·META",
+    "name": "萨拉托加·META",
+    "bundle": "",
+    "painting": "salatuojia_alter",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "胜利·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "超稀有",
+  "hull": "航母",
+  "no": "WIKI-胜利meta",
+  "skins": [
+   {
+    "ship": "胜利·META",
+    "name": "胜利·META",
+    "bundle": "",
+    "painting": "shengli_alter",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "伊14",
+  "en": "IJN I14",
+  "faction": "重樱",
+  "rarity": "超稀有",
+  "hull": "潜母",
+  "no": "31703",
+  "skins": [
+   {
+    "ship": "伊14",
+    "name": "伊14",
+    "bundle": "",
+    "painting": "i14",
+    "type": "static"
+   },
+   {
+    "ship": "伊14",
+    "name": "千面皆虚无",
+    "bundle": "_2",
+    "painting": "i14_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "灵敏·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-灵敏meta",
+  "skins": [
+   {
+    "ship": "灵敏·META",
+    "name": "灵敏·META",
+    "bundle": "",
+    "painting": "lingmin_alter",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "雷伊尔·贝号",
+  "en": "",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆M",
+  "no": "WIKI-雷伊尔贝号",
+  "skins": [
+   {
+    "ship": "雷伊尔·贝号",
+    "name": "雷伊尔·贝号",
+    "bundle": "",
+    "painting": "leiyierbei",
+    "type": "static"
+   },
+   {
+    "ship": "雷伊尔·贝号",
+    "name": "偶像天使☆闪耀练习中！",
+    "bundle": "_2",
+    "painting": "leiyierbei_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "塞利米耶号",
+  "en": "",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆M",
+  "no": "WIKI-塞利米耶号",
+  "skins": [
+   {
+    "ship": "塞利米耶号",
+    "name": "塞利米耶号",
+    "bundle": "",
+    "painting": "sailimiye",
+    "type": "static"
+   },
+   {
+    "ship": "塞利米耶号",
+    "name": "自投罗网的预言家？",
+    "bundle": "_2",
+    "painting": "sailimiye_2",
+    "type": "live2d"
+   }
+  ]
+ },
+ {
+  "name": "水星号",
+  "en": "",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆V",
+  "no": "WIKI-水星号",
+  "skins": [
+   {
+    "ship": "水星号",
+    "name": "水星号",
+    "bundle": "",
+    "painting": "shuixinghao",
+    "type": "static"
+   },
+   {
+    "ship": "水星号",
+    "name": "天使降临之日",
+    "bundle": "_2",
+    "painting": "shuixinghao_2",
+    "type": "live2d"
+   }
+  ]
+ },
+ {
+  "name": "铁角号",
+  "en": "",
+  "faction": "飓风",
+  "rarity": "超稀有",
+  "hull": "风帆S",
+  "no": "WIKI-铁角号",
+  "skins": [
+   {
+    "ship": "铁角号",
+    "name": "铁角号",
+    "bundle": "",
+    "painting": "tiejiaohao",
+    "type": "static"
+   },
+   {
+    "ship": "铁角号",
+    "name": "迷惘的堕天使",
+    "bundle": "_2",
+    "painting": "tiejiaohao_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "玛丽亚皇后",
+  "en": "",
+  "faction": "北方联合",
+  "rarity": "精锐",
+  "hull": "战列",
+  "no": "WIKI-玛丽亚皇后",
+  "skins": [
+   {
+    "ship": "玛丽亚皇后",
+    "name": "玛丽亚皇后",
+    "bundle": "",
+    "painting": "maliyahuanghou",
+    "type": "static"
+   },
+   {
+    "ship": "玛丽亚皇后",
+    "name": "摇曳风情",
+    "bundle": "_2",
+    "painting": "maliyahuanghou_2",
+    "type": "static"
+   }
+  ]
+ },
+ {
+  "name": "莫洛托夫",
+  "en": "",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "WIKI-莫洛托夫",
+  "skins": [
+   {
+    "ship": "莫洛托夫",
+    "name": "莫洛托夫",
+    "bundle": "",
+    "painting": "moluotuofu",
+    "type": "static"
+   },
+   {
+    "ship": "莫洛托夫",
+    "name": "水上微醺",
+    "bundle": "_2",
+    "painting": "moluotuofu_2",
+    "type": "live2d"
+   }
+  ]
+ },
+ {
+  "name": "锡诺普",
+  "en": "",
+  "faction": "北方联合",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "WIKI-锡诺普",
+  "skins": [
+   {
+    "ship": "锡诺普",
+    "name": "锡诺普",
+    "bundle": "",
+    "painting": "xinuopu",
+    "type": "static"
+   },
+   {
+    "ship": "锡诺普",
+    "name": "沉溺妄想",
+    "bundle": "_2",
+    "painting": "xinuopu_2",
+    "type": "spine"
+   }
+  ]
+ },
+ {
+  "name": "凯尔圣·META",
+  "en": "",
+  "faction": "META",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "WIKI-凯尔圣meta",
+  "skins": [
+   {
+    "ship": "凯尔圣·META",
+    "name": "凯尔圣·META",
+    "bundle": "",
+    "painting": "kaiersheng_alter",
+    "type": "static"
+   }
+  ]
+ }
+]

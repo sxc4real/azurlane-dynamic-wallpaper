@@ -8,8 +8,12 @@ from pathlib import Path
 
 from core.registry import ExporterPlugin
 from core.wallpaper import (
+    WALLPAPER_LAYOUT,
     bg_css_for_skin,
     export_defaults,
+    generate_preview_image,
+    layout_storage_key,
+    preview_palette,
     project_dir_name,
     project_json,
     render_template,
@@ -29,10 +33,12 @@ class WallpaperStaticExporter(ExporterPlugin):
         src_dir = Path(options["root"]) / "resources" / skin["asset"]["dir"]
         image = skin["asset"].get("image", "painting.png")
         shutil.copy2(src_dir / image, assets / image)
+        shutil.copy2(WALLPAPER_LAYOUT, proj / "wallpaper-layout.js")
 
         html = render_template(
             "wallpaper_static.html",
             IMAGE="assets/" + image,
+            LAYOUT_STORAGE_KEY=json.dumps(layout_storage_key(skin, "static"), ensure_ascii=False),
             BG_CSS=bg_css_for_skin(
                 skin, options.get("root"), options.get("bg", "monet"), options.get("bgColor")
             ),
@@ -52,5 +58,14 @@ class WallpaperStaticExporter(ExporterPlugin):
                 indent=2,
             ),
             encoding="utf-8",
+        )
+        # 静态立绘原图就是完整立绘，直接合成封面；取色失败时用固定渐变。
+        generate_preview_image(
+            proj,
+            image_file=src_dir / image,
+            palette=preview_palette(skin, options.get("root")),
+            bg=options.get("bg", "monet"),
+            bg_color=options.get("bgColor"),
+            title=f"{skin['ship']} · {skin['name']}",
         )
         return str(proj)

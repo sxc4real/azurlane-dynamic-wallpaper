@@ -1,0 +1,62 @@
+{
+  "guanghui_9": {
+    "ship": "光辉",
+    "name": "幽影徘徊之夜",
+    "bundle": "_9",
+    "theme": "宴会礼服"
+  },
+  "feiteliekaer_4": {
+    "ship": "腓特烈·卡尔",
+    "name": "午夜频道",
+    "bundle": "_4",
+    "theme": "宴会礼服"
+  },
+  "shi_3": {
+    "ship": "狮",
+    "name": "夜巷中的诱引者",
+    "bundle": "_3",
+    "theme": "宴会礼服"
+  },
+  "antu_2": {
+    "ship": "安土",
+    "name": "午夜的瑰色电梯",
+    "bundle": "_2",
+    "theme": "双形态换装"
+  },
+  "antu_3": {
+    "ship": "安土",
+    "name": "午夜的瑰色电梯 (特殊)",
+    "bundle": "_3",
+    "theme": "双形态换装"
+  },
+  "hu_2": {
+    "ship": "虎",
+    "name": "临水的辰星",
+    "bundle": "_2",
+    "theme": "特殊动态立绘"
+  },
+  "hu_2_asmr": {
+    "ship": "虎",
+    "name": "临水的辰星 (ASMR)",
+    "bundle": "_2_asmr",
+    "theme": "特殊动态立绘"
+  },
+  "i14_2": {
+    "ship": "伊14",
+    "name": "千面皆虚无",
+    "bundle": "_2",
+    "theme": "动态立绘"
+  },
+  "tianjinfeng_2": {
+    "ship": "天津风",
+    "name": "狐仙大人驾到",
+    "bundle": "_2",
+    "theme": "特殊动态立绘"
+  },
+  "tianjinfeng_3": {
+    "ship": "天津风",
+    "name": "狐仙大人驾到 (特殊)",
+    "bundle": "_3",
+    "theme": "特殊动态立绘"
+  }
+}

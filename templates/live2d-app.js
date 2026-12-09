@@ -33270,6 +33270,8 @@ void main(void)\r
   let introOn = true;
   let interactOn = true;
   let mouseTrackOn = true;
+  let fpsLimit = 60;
+  let layoutControl = null;
   let interaction = null;
   function applyLayout() {
     if (!model || !initW || !initH) return;
@@ -33285,18 +33287,28 @@ void main(void)\r
     model.position.set(out.x, out.y);
   }
   function onMouseMove(e2) {
-    if (!mouseTrackOn || !model) return;
+    if (!mouseTrackOn || (layoutControl == null ? void 0 : layoutControl.state.adjustSize) || !model) return;
     model.focus(e2.clientX, e2.clientY);
   }
-  function setMouseTrack(on) {
+  function syncInputMode() {
     var _a2, _b;
-    mouseTrackOn = on;
-    if (!on) {
+    const adjusting = !!(layoutControl == null ? void 0 : layoutControl.state.adjustSize);
+    if (interaction) interaction.setEnabled(interactOn && !adjusting);
+    if (!mouseTrackOn || adjusting) {
       try {
         (_b = (_a2 = model == null ? void 0 : model.internalModel) == null ? void 0 : _a2.focusController) == null ? void 0 : _b.focus(0, 0, true);
       } catch (e2) {
       }
     }
+  }
+  function setMouseTrack(on) {
+    mouseTrackOn = on;
+    syncInputMode();
+  }
+  function applyFpsLimit(value) {
+    const fps = Number(value);
+    fpsLimit = Number.isFinite(fps) ? Math.min(200, Math.max(15, fps)) : 60;
+    if (app) app.ticker.maxFPS = fpsLimit;
   }
   async function start() {
     var _a2;
@@ -33306,6 +33318,31 @@ void main(void)\r
     ox = WL.clampOffset(init2.ox != null ? init2.ox : 0);
     oy = WL.clampOffset(init2.oy != null ? init2.oy : 0);
     alignment = init2.alignment || "center";
+    layoutControl = WL.layoutController(document.getElementById("canvas"), {
+      scale,
+      offsetX: ox,
+      offsetY: oy,
+      alignment,
+      storageKey: init2.storageKey || "",
+      onChange: (state) => {
+        scale = state.scale;
+        ox = state.offsetX;
+        oy = state.offsetY;
+        alignment = state.alignment;
+        applyLayout();
+      },
+      onModeChange: () => {
+        if (voiceAudio) {
+          voiceAudio.pause();
+          voiceAudio = null;
+        }
+        syncInputMode();
+      }
+    });
+    scale = layoutControl.state.scale;
+    ox = layoutControl.state.offsetX;
+    oy = layoutControl.state.offsetY;
+    alignment = layoutControl.state.alignment;
     const wantAnim = init2.anim || "";
     voiceOn = init2.voice !== false;
     introOn = init2.intro !== false;
@@ -33318,8 +33355,10 @@ void main(void)\r
       resizeTo: window,
       antialias: true
     });
+    applyFpsLimit(fpsLimit);
     model = await Live2DModel.from(cfg.model, {
       autoUpdate: true,
+      ticker: app.ticker,
       // 关闭库自带的鼠标追踪/命中（autoHitTest 会监听 pointermove 并自动 focus），
       // 改为自定义 mousemove 实现，以便 WE 面板「鼠标追踪」开关能实时开/关；
       // 自定义互动不依赖 pixi interaction，不受影响。
@@ -33439,7 +33478,7 @@ void main(void)\r
       dragLabels: l2dDragLabels,
       revert: () => playMotionByLabel(lastMotionLabel)
     });
-    interaction.setEnabled(interactOn);
+    syncInputMode();
   }
   const VOICE_CFG = window.__L2D_VOICE || null;
   let voiceAudio = null;
@@ -33527,26 +33566,11 @@ void main(void)\r
     }
     return out;
   }
-  let _initialPropsApplied = false;
   window.wallpaperPropertyListener = {
     applyUserProperties: function(properties) {
       try {
-        if (!_initialPropsApplied) {
-          _initialPropsApplied = true;
-          if (properties.voice) voiceOn = !!properties.voice.value;
-          if (properties.playintro) introOn = !!properties.playintro.value;
-          if (properties.interact) interactOn = !!properties.interact.value;
-          if (properties.mousetrack) setMouseTrack(!!properties.mousetrack.value);
-          return;
-        }
-        if (properties.scalectrl) scale = WL.clampScale(properties.scalectrl.value);
-        if (properties.offsetx) ox = WL.clampOffset(properties.offsetx.value);
-        if (properties.offsety) oy = WL.clampOffset(properties.offsety.value);
-        if (properties.alignment) {
-          const av = properties.alignment.value;
-          if (typeof av === "number") alignment = WL.ALIGN_ORDER[av] || alignment;
-          else if (typeof av === "string") alignment = av;
-        }
+        if (properties.targetfps) applyFpsLimit(properties.targetfps.value);
+        if (layoutControl) layoutControl.applyUserProperties(properties);
         if (properties.voice) {
           voiceOn = !!properties.voice.value;
           if (!voiceOn && voiceAudio) {
@@ -33558,7 +33582,7 @@ void main(void)\r
         if (properties.mousetrack) setMouseTrack(!!properties.mousetrack.value);
         if (properties.interact) {
           interactOn = !!properties.interact.value;
-          if (interaction) interaction.setEnabled(interactOn);
+          syncInputMode();
         }
         if (model) applyLayout();
       } catch (e2) {

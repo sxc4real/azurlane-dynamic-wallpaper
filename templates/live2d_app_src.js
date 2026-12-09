@@ -26,6 +26,8 @@ let voiceOn = true
 let introOn = true
 let interactOn = true
 let mouseTrackOn = true
+let fpsLimit = 60
+let layoutControl = null
 // 互动控制器（start() 内创建，提升为模块级以便 WE 面板实时切换）
 let interaction = null
 
@@ -45,19 +47,31 @@ function applyLayout() {
 
 // 鼠标追踪：鼠标移动时让角色视线/头部跟随（受 WE 面板「鼠标追踪」开关控制）
 function onMouseMove(e) {
-  if (!mouseTrackOn || !model) return
+  if (!mouseTrackOn || layoutControl?.state.adjustSize || !model) return
   model.focus(e.clientX, e.clientY)
+}
+
+function syncInputMode() {
+  const adjusting = !!layoutControl?.state.adjustSize
+  if (interaction) interaction.setEnabled(interactOn && !adjusting)
+  if (!mouseTrackOn || adjusting) {
+    try {
+      model?.internalModel?.focusController?.focus(0, 0, true)
+    } catch (e) { /* 模型未就绪时忽略 */ }
+  }
 }
 
 // 切换鼠标追踪：关闭时把视线/头部参数平滑归零（focusController 目标置 0，
 // 参数累加量归零后恢复动画原本的姿态）
 function setMouseTrack(on) {
   mouseTrackOn = on
-  if (!on) {
-    try {
-      model?.internalModel?.focusController?.focus(0, 0, true)
-    } catch (e) { /* 模型未就绪时忽略 */ }
-  }
+  syncInputMode()
+}
+
+function applyFpsLimit(value) {
+  const fps = Number(value)
+  fpsLimit = Number.isFinite(fps) ? Math.min(200, Math.max(15, fps)) : 60
+  if (app) app.ticker.maxFPS = fpsLimit
 }
 
 async function start() {
@@ -67,6 +81,31 @@ async function start() {
   ox = WL.clampOffset(init.ox != null ? init.ox : 0)
   oy = WL.clampOffset(init.oy != null ? init.oy : 0)
   alignment = init.alignment || 'center'
+  layoutControl = WL.layoutController(document.getElementById('canvas'), {
+    scale,
+    offsetX: ox,
+    offsetY: oy,
+    alignment,
+    storageKey: init.storageKey || '',
+    onChange: (state) => {
+      scale = state.scale
+      ox = state.offsetX
+      oy = state.offsetY
+      alignment = state.alignment
+      applyLayout()
+    },
+    onModeChange: () => {
+      if (voiceAudio) {
+        voiceAudio.pause()
+        voiceAudio = null
+      }
+      syncInputMode()
+    },
+  })
+  scale = layoutControl.state.scale
+  ox = layoutControl.state.offsetX
+  oy = layoutControl.state.offsetY
+  alignment = layoutControl.state.alignment
   const wantAnim = init.anim || ''
   // 面板开关默认值来自导出内联 __L2D_INIT；WE 存储的覆盖值在首推里单独采纳
   voiceOn = init.voice !== false
@@ -81,8 +120,10 @@ async function start() {
     resizeTo: window,
     antialias: true,
   })
+  applyFpsLimit(fpsLimit)
   model = await Live2DModel.from(cfg.model, {
     autoUpdate: true,
+    ticker: app.ticker,
     // 关闭库自带的鼠标追踪/命中（autoHitTest 会监听 pointermove 并自动 focus），
     // 改为自定义 mousemove 实现，以便 WE 面板「鼠标追踪」开关能实时开/关；
     // 自定义互动不依赖 pixi interaction，不受影响。
@@ -237,7 +278,7 @@ interaction = WL.l2dInteraction(model, document.getElementById('canvas'), {
     dragLabels: l2dDragLabels,
     revert: () => playMotionByLabel(lastMotionLabel),
   })
-  interaction.setEnabled(interactOn)
+  syncInputMode()
 }
 
 // ---- 互动语音（导出壁纸内嵌 __L2D_VOICE）----
@@ -335,33 +376,12 @@ function l2dDragLabels() {
   return out
 }
 
-// WE 加载时会先推送一次“全部属性”（含 config.json 里按路径存的历史覆盖值）。
-// 该覆盖值可能来自用户在 WE 里手动拖滑块，也可能来自编辑器导入误写；无论哪种，
-// 都不应覆盖导出时调好的版式——壁纸一律以导出值（__L2D_INIT）为准，仅忽略首次推送。
-// 之后的单属性推送（用户在 WE 里手动调节）仍然生效。
-let _initialPropsApplied = false
+// WE 首次推送用于恢复该壁纸路径下保存的布局，后续推送用于实时调整。
 window.wallpaperPropertyListener = {
   applyUserProperties: function (properties) {
     try {
-      if (!_initialPropsApplied) {
-        _initialPropsApplied = true
-        // 布局类属性（scale/offset/alignment）一律以导出内联值为准，忽略首推；
-        // 语音/开场/互动/鼠标追踪是用户偏好：首推若含（WE 存储的覆盖值）立即采纳，重启后仍保持
-        if (properties.voice) voiceOn = !!properties.voice.value
-        if (properties.playintro) introOn = !!properties.playintro.value
-        if (properties.interact) interactOn = !!properties.interact.value
-        if (properties.mousetrack) setMouseTrack(!!properties.mousetrack.value)
-        return
-      }
-      if (properties.scalectrl) scale = WL.clampScale(properties.scalectrl.value)
-      if (properties.offsetx) ox = WL.clampOffset(properties.offsetx.value)
-      if (properties.offsety) oy = WL.clampOffset(properties.offsety.value)
-      // WE combo 推送 value：新版为字符串（对齐名），旧版为下标（数字），都兼容
-      if (properties.alignment) {
-        const av = properties.alignment.value
-        if (typeof av === 'number') alignment = WL.ALIGN_ORDER[av] || alignment
-        else if (typeof av === 'string') alignment = av
-      }
+      if (properties.targetfps) applyFpsLimit(properties.targetfps.value)
+      if (layoutControl) layoutControl.applyUserProperties(properties)
       if (properties.voice) {
         voiceOn = !!properties.voice.value
         // 关语音立即停掉正在播放的 cue
@@ -374,8 +394,7 @@ window.wallpaperPropertyListener = {
       if (properties.mousetrack) setMouseTrack(!!properties.mousetrack.value)
       if (properties.interact) {
         interactOn = !!properties.interact.value
-        // 互动开关实时生效；模型未就绪（interaction 未创建）时由 start() 按 interactOn 初始化
-        if (interaction) interaction.setEnabled(interactOn)
+        syncInputMode()
       }
       if (model) applyLayout()
     } catch (e) {}

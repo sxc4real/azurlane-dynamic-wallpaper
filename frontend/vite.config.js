@@ -1,10 +1,17 @@
+import path from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-export default defineConfig({
-  plugins: [vue()],
-  base: './',
-  server: {
+const devResourcesDir = path.resolve(__dirname, '../resources').replace(/\\/g, '/')
+
+export default defineConfig(({ command }) => {
+  if (command === 'serve' && !process.env.VITE_DEV_RESOURCES) {
+    process.env.VITE_DEV_RESOURCES = devResourcesDir
+  }
+  return {
+    plugins: [vue()],
+    base: './',
+    server: {
     host: '127.0.0.1',
     port: 5173,
     strictPort: true,
@@ -17,8 +24,9 @@ export default defineConfig({
       allow: ['..'], // 允许前端访问项目根目录下的 resources/（提取产物）
     },
   },
-  build: {
-    outDir: 'dist',
-    chunkSizeWarningLimit: 1600,
-  },
+    build: {
+      outDir: 'dist',
+      chunkSizeWarningLimit: 1600,
+    },
+  }
 })

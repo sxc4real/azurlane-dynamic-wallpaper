@@ -12,6 +12,21 @@ import threading
 import ctypes
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if not getattr(sys, "frozen", False):
+    _venv_site = ROOT / ".venv" / "Lib" / "site-packages"
+    if _venv_site.is_dir() and str(_venv_site) not in sys.path:
+        import site
+
+        site.addsitedir(str(_venv_site))
+
+# 目录继承了 Low Mandatory Level 时，.NET Framework 会将其视为 Internet 区域而拒绝
+# Assembly.LoadFrom（HRESULT 0x80131515，表现为 Failed to resolve Python.Runtime.Loader.Initialize）。
+# 必须在 pywebview 首次初始化 pythonnet/CLR 前启用 loadFromRemoteSources。
+os.environ.setdefault("COMPLUS_LoadFromRemoteSources", "1")
+
 import webview
 
 from core.applog import setup_logging

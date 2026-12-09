@@ -10,6 +10,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote
 
+# 目录继承了 Low Mandatory Level 时，.NET Framework 会将其视为 Internet 区域而拒绝
+# Assembly.LoadFrom（HRESULT 0x80131515，表现为 Failed to resolve Python.Runtime.Loader.Initialize）。
+# 必须在 pywebview 首次初始化 pythonnet/CLR 前启用 loadFromRemoteSources。
+os.environ.setdefault("COMPLUS_LoadFromRemoteSources", "1")
+
 import webview
 
 from core.applog import setup_logging

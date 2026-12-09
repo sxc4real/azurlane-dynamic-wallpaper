@@ -3,6 +3,23 @@ __pycache__/
 *.pyc
 resources/*
 !resources/icon.ico
+# 预置轻量图鉴元数据与头像，保证源码克隆后开箱可用；大包缓存与本地下载状态保持忽略
+!resources/avatars/
+resources/avatars/*
+!resources/avatars/*.jpg
+!resources/metadata/
+resources/metadata/*
+!resources/metadata/avatars.json
+!resources/metadata/bwiki_ships.json
+!resources/metadata/live2d_list.txt
+!resources/metadata/pinyin.json
+!resources/metadata/ships.json
+!resources/metadata/skin_name_patches.json
+!resources/metadata/skins.json
+!resources/metadata/spinepainting_list.txt
+!resources/metadata/voice_ships.json
+!resources/metadata/voice_skin_map.json
+!resources/metadata/wiki_extra_ships.json
 logs/
 dist/
 build/

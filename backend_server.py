@@ -19,6 +19,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+if not getattr(sys, "frozen", False):
+    _venv_site = ROOT / ".venv" / "Lib" / "site-packages"
+    if _venv_site.is_dir() and str(_venv_site) not in sys.path:
+        import site
+
+        site.addsitedir(str(_venv_site))
 
 from core.config import Config  # noqa: E402
 from core.library import Library  # noqa: E402
@@ -29,6 +35,18 @@ from core.registry import Registry  # noqa: E402
 from core.we_integration import apply_wallpaper  # noqa: E402
 from core.applog import setup_logging  # noqa: E402
 
+def _ensure_runtime_dirs() -> None:
+    """确保源码初次运行所需的运行时目录与空 local_skins.json 存在。"""
+    meta_dir = ROOT / "resources" / "metadata"
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    local_skins = meta_dir / "local_skins.json"
+    if not local_skins.exists():
+        local_skins.write_text("[]", encoding="utf-8")
+    for sub in ("avatars", "bundles", "extracted", "wallpapers", "exports"):
+        (ROOT / "resources" / sub).mkdir(parents=True, exist_ok=True)
+
+
+_ensure_runtime_dirs()
 registry = Registry(ROOT / "plugins").discover()
 metadata = Metadata(ROOT / "resources" / "metadata")
 library = Library(ROOT / "resources" / "library.db")
@@ -594,6 +612,27 @@ def _export_project(ship: str, bundle: str, name: str | None, options: dict) -> 
         )
     except Exception as e:  # noqa: BLE001
         raise ValueError(f"导出失败: {e}") from e
+    # 封面：前端截取的完整立绘帧优先写成 preview.jpg（背景由后端按导出样式重绘），
+    # 保证 WE 封面就是完整立绘。失败时保留导出器生成的兜底封面，绝不留缺失引用。
+    preview_data = opts.get("previewImage")
+    if preview_data:
+        try:
+            from core.wallpaper import preview_palette, write_preview_from_data_url
+
+            colors = [
+                color for color in (opts.get("previewColors") or [])
+                if isinstance(color, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", color)
+            ]
+            palette = colors or preview_palette({**skin, "asset": asset}, ROOT)
+            write_preview_from_data_url(
+                Path(proj),
+                str(preview_data),
+                palette=palette,
+                bg=opts.get("bg", "monet"),
+                bg_color=opts.get("bgColor"),
+            )
+        except Exception as ex:  # noqa: BLE001
+            print(f"[preview] 写入封面失败: {ex}", flush=True)
     return proj
 
 

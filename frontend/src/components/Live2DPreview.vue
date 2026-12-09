@@ -659,12 +659,101 @@ onBeforeUnmount(() => {
   if (app) app.destroy(true)
 })
 
+function measureDrawableContent() {
+  const im = model?.internalModel
+  const drawables = im?.coreModel?.getModel?.()?.drawables
+  if (!drawables?.count) return null
+  let left = Infinity
+  let right = -Infinity
+  let top = Infinity
+  let bottom = -Infinity
+  for (let i = 0; i < drawables.count; i++) {
+    if (!(drawables.dynamicFlags[i] & 1) || drawables.opacities[i] <= 0) continue
+    const vertices = drawables.vertexPositions[i]
+    if (!vertices) continue
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+    for (let j = 0; j + 1 < vertices.length; j += 2) {
+      const x = vertices[j]
+      const y = vertices[j + 1]
+      if (!Number.isFinite(x) || !Number.isFinite(y)) continue
+      minX = Math.min(minX, x)
+      maxX = Math.max(maxX, x)
+      minY = Math.min(minY, y)
+      maxY = Math.max(maxY, y)
+    }
+    // 过滤掉全屏背景大四边形/异常巨大特效（尺寸大且顶点数极少）
+    const w = maxX - minX
+    const h = maxY - minY
+    const vertexCount = vertices.length / 2
+    if ((w > 50 || h > 50) && vertexCount <= 16) continue
+    left = Math.min(left, minX)
+    right = Math.max(right, maxX)
+    top = Math.min(top, minY)
+    bottom = Math.max(bottom, maxY)
+  }
+  if (!Number.isFinite(left) || right <= left || bottom <= top) return null
+  const ppu = im.pixelsPerUnit || 1
+  return {
+    width: (right - left) * ppu,
+    height: (bottom - top) * ppu,
+    centerX: ((left + right) / 2) * ppu,
+    centerY: ((top + bottom) / 2) * ppu,
+  }
+}
+
 defineExpose({
   capture: () => {
     try {
       return canvasRef.value ? canvasRef.value.toDataURL('image/png') : null
     } catch (e) {
       return null
+    }
+  },
+  // 导出壁纸封面：把整张立绘完整装进 16:9 画布（不跟随当前拖拽/缩放）。
+  // 同步执行resize→render→capture→restore，浏览器只在结束后合成一次，预览不会闪。
+  captureCover: () => {
+    if (!app || !model || !canvasRef.value) return null
+    const content = measureDrawableContent()
+    const contentW = content?.width || initW
+    const contentH = content?.height || initH
+    if (!contentW || !contentH) return null
+    const width = 1280
+    const height = 720
+    const renderer = app.renderer
+    const saved = {
+      width: renderer.width,
+      height: renderer.height,
+      scaleX: model.scale.x,
+      scaleY: model.scale.y,
+      x: model.position.x,
+      y: model.position.y,
+    }
+    try {
+      const scale = Math.min(width / contentW, height / contentH) * 0.96
+      renderer.resize(width, height)
+      if (content) {
+        model.scale.set(scale)
+        model.position.set(width / 2 - content.centerX * scale, height / 2 + content.centerY * scale)
+      } else {
+        const out = WL.l2dLayout(initW, initH, width, height, {
+          scale: 100,
+          offsetX: 0,
+          offsetY: 0,
+          alignX: 0.5,
+          alignY: 0.5,
+        })
+        model.scale.set(out.sx)
+        model.position.set(out.x, out.y)
+      }
+      app.render()
+      return canvasRef.value.toDataURL('image/png')
+    } catch (e) {
+      return null
+    } finally {
+      renderer.resize(saved.width, saved.height)
+      model.scale.set(saved.scaleX, saved.scaleY)
+      model.position.set(saved.x, saved.y)
+      app.render()
     }
   },
 })

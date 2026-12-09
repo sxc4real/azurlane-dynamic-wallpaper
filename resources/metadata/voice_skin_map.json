@@ -1,0 +1,1063 @@
+{
+ "u96_3": {
+  "login": "login_2",
+  "home": "home_2"
+ },
+ "u96_4": {
+  "login": "login_1",
+  "home": "home_3"
+ },
+ "u96_2": {
+  "login": "login_3",
+  "home": "home_1"
+ },
+ "wuerlixi_3": {
+  "login": "login_8",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_1",
+  "home": "home_1"
+ },
+ "wuerlixi_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_8",
+  "home": "home_3"
+ },
+ "wuerlixi_2": {
+  "login": "login_3",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_3",
+  "home": "home_8"
+ },
+ "qiye_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "home": "home_6"
+ },
+ "qiye_10": {
+  "login": "login_10",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_4",
+  "home": "home_11"
+ },
+ "qiye_9": {
+  "login": "login_11",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_10",
+  "home": "home_10"
+ },
+ "qiye_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_11",
+  "home": "home_4"
+ },
+ "qiye_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_7",
+  "home": "home_2"
+ },
+ "qiye_8": {
+  "login": "login_7",
+  "touch_1": "touch_1_6",
+  "home": "home_3"
+ },
+ "qiye_7": {
+  "login": "login_5",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_6",
+  "home": "home_5"
+ },
+ "qiye_6": {
+  "login": "login_6",
+  "home": "home_7"
+ },
+ "qiye_2": {
+  "touch_1": "touch_1_11"
+ },
+ "yichui_7": {
+  "login": "login_5",
+  "touch_1": "touch_1_4",
+  "home": "home_1"
+ },
+ "yichui_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "home": "home_2"
+ },
+ "yichui_4": {
+  "login": "login_4",
+  "touch_1": "touch_1_3"
+ },
+ "yichui_5": {
+  "login": "login_3",
+  "touch_1": "touch_1_1"
+ },
+ "yichui_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_5",
+  "home": "home_5"
+ },
+ "xinnong_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_2",
+  "home": "home_3",
+  "touch_head": "touch_head_2"
+ },
+ "xinnong_5": {
+  "login": "login_5",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_5",
+  "home": "home_5",
+  "touch_head": "touch_head_4"
+ },
+ "xinnong_6": {
+  "login": "login_4",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_4",
+  "home": "home_1",
+  "touch_head": "touch_head_5"
+ },
+ "xinnong_4": {
+  "login": "login_1",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_3",
+  "home": "home_2",
+  "touch_head": "touch_head_3"
+ },
+ "xinnong_2": {
+  "login": "login_3",
+  "touch_1": "touch_1_2",
+  "home": "home_4"
+ },
+ "guanghui_3": {
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_11"
+ },
+ "guanghui_6": {
+  "touch_1": "touch_1_6",
+  "touch_2": "touch_2_1",
+  "home": "home_6",
+  "touch_head": "touch_head_11"
+ },
+ "guanghui_5": {
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_5",
+  "home": "home_10"
+ },
+ "guanghui_8": {
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_10",
+  "home": "home_3",
+  "touch_head": "touch_head_10"
+ },
+ "guanghui_7": {
+  "touch_2": "touch_2_7",
+  "home": "home_11",
+  "touch_head": "touch_head_7"
+ },
+ "guanghui_2": {
+  "touch_2": "touch_2_6"
+ },
+ "guanghui_4": {
+  "home": "home_8"
+ },
+ "kewei_2": {
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_1",
+  "home": "home_3"
+ },
+ "kewei_4": {
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_3",
+  "home": "home_2"
+ },
+ "kewei_3": {
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_4",
+  "home": "home_1"
+ },
+ "kewei_6": {
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_5",
+  "home": "home_5"
+ },
+ "kewei_5": {
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_2",
+  "home": "home_4"
+ },
+ "siwanshi_3": {
+  "login": "login_3",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_3"
+ },
+ "siwanshi_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2"
+ },
+ "siwanshi_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_1"
+ },
+ "aijier_3": {
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2",
+  "home": "home_3"
+ },
+ "aijier_4": {
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_3",
+  "home": "home_2"
+ },
+ "aijier_2": {
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_1",
+  "home": "home_1"
+ },
+ "aisaikesi_4": {
+  "login": "login_5",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "aisaikesi_7": {
+  "login": "login_10",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_7",
+  "home": "home_4"
+ },
+ "aisaikesi_9": {
+  "login": "login_2",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_3",
+  "home": "home_7"
+ },
+ "aisaikesi_6": {
+  "login": "login_9",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_10",
+  "home": "home_10"
+ },
+ "aisaikesi_8": {
+  "login": "login_4",
+  "touch_1": "touch_1_10",
+  "touch_2": "touch_2_6",
+  "home": "home_9"
+ },
+ "aisaikesi_3": {
+  "login": "login_6",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_9",
+  "home": "home_6"
+ },
+ "aisaikesi_5": {
+  "login": "login_7",
+  "touch_1": "touch_1_6",
+  "touch_2": "touch_2_1"
+ },
+ "aimudeng_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_4",
+  "home": "home_4",
+  "touch_head": "touch_head_1"
+ },
+ "aimudeng_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_3",
+  "home": "home_2",
+  "touch_head": "touch_head_3"
+ },
+ "aimudeng_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_1",
+  "home": "home_1",
+  "touch_head": "touch_head_4"
+ },
+ "tashigan_4": {
+  "login": "login_3",
+  "touch_2": "touch_2_1",
+  "home": "home_3"
+ },
+ "tashigan_3": {
+  "login": "login_1",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "tashigan_2": {
+  "login": "login_2",
+  "touch_2": "touch_2_3",
+  "home": "home_1"
+ },
+ "talin_4": {
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_3",
+  "home": "home_3"
+ },
+ "talin_2": {
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "talin_3": {
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_1",
+  "home": "home_1"
+ },
+ "dafeng_6": {
+  "login": "login_5",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_8",
+  "home": "home_5"
+ },
+ "dafeng_5": {
+  "login": "login_6",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_5"
+ },
+ "dafeng_3": {
+  "login": "login_3",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_4",
+  "home": "home_6"
+ },
+ "dafeng_7": {
+  "login": "login_8",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_6",
+  "home": "home_8"
+ },
+ "dafeng_2": {
+  "login": "login_4",
+  "touch_1": "touch_1_6",
+  "touch_2": "touch_2_1",
+  "home": "home_4"
+ },
+ "dafeng_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "home": "home_1"
+ },
+ "daofeng_7": {
+  "login": "login_5",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_3",
+  "home": "home_2"
+ },
+ "daofeng_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_2",
+  "home": "home_1"
+ },
+ "daofeng_6": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_4",
+  "home": "home_5"
+ },
+ "daofeng_3": {
+  "login": "login_3",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_5",
+  "home": "home_3"
+ },
+ "daofeng_4": {
+  "login": "login_1",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_1",
+  "home": "home_4"
+ },
+ "bulaimodun_4": {
+  "login": "login_5",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_4"
+ },
+ "bulaimodun_6": {
+  "login": "login_2",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_8",
+  "home": "home_5"
+ },
+ "bulaimodun_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_2",
+  "home": "home_8"
+ },
+ "bulaimodun_3": {
+  "login": "login_3",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_5",
+  "home": "home_3"
+ },
+ "bulaimodun_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_1",
+  "home": "home_1"
+ },
+ "yingrui_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_9",
+  "home": "home_9"
+ },
+ "yingrui_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_9",
+  "touch_2": "touch_2_3",
+  "home": "home_3"
+ },
+ "yingrui_2": {
+  "login": "login_9",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "jianwu_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_3",
+  "home": "home_3",
+  "touch_head": "touch_head_3"
+ },
+ "jianwu_3": {
+  "login": "login_1",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_2",
+  "home": "home_2",
+  "touch_head": "touch_head_2"
+ },
+ "jianwu_2": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_1",
+  "home": "home_1",
+  "touch_head": "touch_head_1"
+ },
+ "lafei_11": {
+  "login": "login_10",
+  "touch_1": "touch_1_12",
+  "touch_2": "touch_2_11",
+  "home": "home_4"
+ },
+ "lafei_12": {
+  "login": "login_3",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_10",
+  "home": "home_12"
+ },
+ "lafei_4": {
+  "login": "login_12",
+  "touch_1": "touch_1_10",
+  "touch_2": "touch_2_8",
+  "home": "home_6"
+ },
+ "lafei_3": {
+  "login": "login_7",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_2"
+ },
+ "lafei_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_3",
+  "home": "home_11"
+ },
+ "lafei_8": {
+  "login": "login_11",
+  "touch_1": "touch_1_9"
+ },
+ "lafei_6": {
+  "login": "login_6",
+  "touch_1": "touch_1_11",
+  "home": "home_3"
+ },
+ "lafei_9": {
+  "login": "login_5",
+  "touch_2": "touch_2_7",
+  "home": "home_10"
+ },
+ "lafei_10": {
+  "login": "login_2",
+  "touch_1": "touch_1_6",
+  "touch_2": "touch_2_12",
+  "home": "home_8"
+ },
+ "sikula_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_3",
+  "home": "home_3"
+ },
+ "sikula_3": {
+  "login": "login_3",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "sikula_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_1",
+  "home": "home_1"
+ },
+ "xinzexi_5": {
+  "login": "login_2",
+  "home": "home_4"
+ },
+ "xinzexi_3": {
+  "login": "login_4",
+  "home": "home_1"
+ },
+ "xinzexi_4": {
+  "login": "login_3",
+  "home": "home_3"
+ },
+ "xinzexi_2": {
+  "home": "home_2"
+ },
+ "jianye_4": {
+  "login": "login_3",
+  "touch_2": "touch_2_4",
+  "home": "home_2",
+  "touch_head": "touch_head_3"
+ },
+ "jianye_5": {
+  "login": "login_4",
+  "touch_2": "touch_2_2",
+  "home": "home_4",
+  "touch_head": "touch_head_4"
+ },
+ "jianye_3": {
+  "login": "login_2",
+  "touch_2": "touch_2_3",
+  "home": "home_3",
+  "touch_head": "touch_head_2"
+ },
+ "jianye_2": {
+  "login": "login_1",
+  "touch_2": "touch_2_1",
+  "home": "home_1"
+ },
+ "ougen_7": {
+  "login": "login_6",
+  "touch_1": "touch_1_7",
+  "touch_2": "touch_2_5",
+  "home": "home_5"
+ },
+ "ougen_8": {
+  "login": "login_1",
+  "touch_1": "touch_1_6",
+  "touch_2": "touch_2_6",
+  "home": "home_8"
+ },
+ "ougen_2": {
+  "login": "login_7",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_7"
+ },
+ "ougen_6": {
+  "login": "login_5",
+  "touch_2": "touch_2_3",
+  "home": "home_6"
+ },
+ "ougen_5": {
+  "login": "login_4",
+  "touch_2": "touch_2_4",
+  "home": "home_7"
+ },
+ "ougen_3": {
+  "login": "login_3",
+  "touch_1": "touch_1_8"
+ },
+ "ougen_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_1",
+  "home": "home_3"
+ },
+ "hailunna_5": {
+  "login": "login_3",
+  "touch_2": "touch_2_9",
+  "home": "home_4"
+ },
+ "hailunna_4": {
+  "login": "login_4",
+  "touch_2": "touch_2_1",
+  "home": "home_3"
+ },
+ "hailunna_2": {
+  "login": "login_8",
+  "touch_2": "touch_2_8",
+  "home": "home_1"
+ },
+ "hailunna_3": {
+  "login": "login_9",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "aidang_6": {
+  "login": "login_1",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_8"
+ },
+ "aidang_2": {
+  "login": "login_8",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_1"
+ },
+ "aidang_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_4"
+ },
+ "aidang_3": {
+  "login": "login_3",
+  "touch_1": "touch_1_8"
+ },
+ "aidang_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_3"
+ },
+ "bailong_4": {
+  "login": "login_1",
+  "home": "home_3"
+ },
+ "bailong_5": {
+  "login": "login_2",
+  "home": "home_4"
+ },
+ "bailong_2": {
+  "login": "login_4",
+  "home": "home_1"
+ },
+ "bailong_3": {
+  "login": "login_3",
+  "home": "home_2"
+ },
+ "diliyasite_2": {
+  "touch_2": "touch_2_2",
+  "home": "home_1"
+ },
+ "diliyasite_4": {
+  "touch_2": "touch_2_1",
+  "home": "home_3"
+ },
+ "diliyasite_3": {
+  "touch_2": "touch_2_3",
+  "home": "home_2"
+ },
+ "huangjiafangzhou_6": {
+  "login": "login_3",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_9",
+  "home": "home_5"
+ },
+ "huangjiafangzhou_4": {
+  "login": "login_5",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_2",
+  "home": "home_8"
+ },
+ "huangjiafangzhou_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_3",
+  "home": "home_4"
+ },
+ "huangjiafangzhou_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_8"
+ },
+ "huangjiafangzhou_3": {
+  "login": "login_9",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_4",
+  "home": "home_2"
+ },
+ "yuekegongjue_4": {
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_3"
+ },
+ "yuekegongjue_2": {
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_4"
+ },
+ "yuekegongjue_3": {
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2"
+ },
+ "yuekechengii_4": {
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_3",
+  "home": "home_1"
+ },
+ "yuekechengii_3": {
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_1",
+  "home": "home_2"
+ },
+ "yuekechengii_2": {
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_2",
+  "home": "home_3"
+ },
+ "naximofu_2": {
+  "login": "login_1",
+  "touch_2": "touch_2_2",
+  "touch_head": "touch_head_1"
+ },
+ "naximofu_4": {
+  "login": "login_2",
+  "touch_2": "touch_2_1",
+  "touch_head": "touch_head_3"
+ },
+ "naximofu_3": {
+  "login": "login_3",
+  "touch_2": "touch_2_3",
+  "touch_head": "touch_head_2"
+ },
+ "zhaohe_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_9",
+  "home": "home_2"
+ },
+ "zhaohe_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2",
+  "home": "home_3"
+ },
+ "zhaohe_2": {
+  "login": "login_9",
+  "touch_1": "touch_1_9",
+  "touch_2": "touch_2_3",
+  "home": "home_1"
+ },
+ "hude_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_8"
+ },
+ "hude_5": {
+  "login": "login_8",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_4",
+  "home": "home_2"
+ },
+ "hude_3": {
+  "login": "login_4",
+  "touch_1": "touch_1_3",
+  "home": "home_4"
+ },
+ "hude_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_3",
+  "home": "home_8"
+ },
+ "nengdai_8": {
+  "login": "login_7",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_1",
+  "home": "home_5"
+ },
+ "nengdai_9": {
+  "login": "login_10",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_7",
+  "home": "home_10"
+ },
+ "nengdai_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_7",
+  "touch_2": "touch_2_2",
+  "home": "home_1"
+ },
+ "nengdai_3": {
+  "login": "login_8",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_4",
+  "home": "home_7"
+ },
+ "nengdai_5": {
+  "login": "login_5",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_5"
+ },
+ "nengdai_7": {
+  "login": "login_4",
+  "touch_1": "touch_1_10",
+  "touch_2": "touch_2_6",
+  "home": "home_8"
+ },
+ "nengdai_6": {
+  "login": "login_6",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_3",
+  "home": "home_3"
+ },
+ "nengdai_2": {
+  "login": "login_3",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_10",
+  "home": "home_6"
+ },
+ "feiteliedadi_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_3",
+  "home": "home_4"
+ },
+ "feiteliedadi_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_2",
+  "home": "home_8"
+ },
+ "feiteliedadi_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_4",
+  "home": "home_3"
+ },
+ "feiteliedadi_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_8",
+  "home": "home_2"
+ },
+ "beierfasite_4": {
+  "login": "login_4",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_1",
+  "home": "home_9"
+ },
+ "beierfasite_2": {
+  "login": "login_6",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_9",
+  "home": "home_8"
+ },
+ "beierfasite_7": {
+  "login": "login_5",
+  "touch_1": "touch_1_6",
+  "touch_2": "touch_2_5",
+  "home": "home_7"
+ },
+ "beierfasite_8": {
+  "login": "login_9",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_2",
+  "home": "home_6"
+ },
+ "beierfasite_9": {
+  "login": "login_1",
+  "touch_1": "touch_1_9",
+  "touch_2": "touch_2_7",
+  "home": "home_1"
+ },
+ "beierfasite_5": {
+  "login": "login_2",
+  "touch_1": "touch_1_7",
+  "touch_2": "touch_2_4",
+  "home": "home_4"
+ },
+ "beierfasite_3": {
+  "login": "login_7",
+  "touch_2": "touch_2_8",
+  "home": "home_2"
+ },
+ "jingang_5": {
+  "login": "login_4",
+  "touch_1": "touch_1_4",
+  "home": "home_1"
+ },
+ "jingang_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_3",
+  "home": "home_3"
+ },
+ "jingang_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_2"
+ },
+ "jingang_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_1",
+  "home": "home_4"
+ },
+ "changmen_5": {
+  "login": "login_3",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_3"
+ },
+ "changmen_4": {
+  "login": "login_5",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_4"
+ },
+ "changmen_6": {
+  "login": "login_1",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_5"
+ },
+ "changmen_2": {
+  "login": "login_4",
+  "touch_1": "touch_1_4"
+ },
+ "changmen_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_8"
+ },
+ "aerbien_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_3"
+ },
+ "aerbien_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2"
+ },
+ "aerbien_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_1"
+ },
+ "yanusi_3": {
+  "login": "login_5",
+  "touch_1": "touch_1_4"
+ },
+ "yanusi_6": {
+  "login": "login_4",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_5"
+ },
+ "yanusi_5": {
+  "login": "login_1",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_8"
+ },
+ "yanusi_4": {
+  "login": "login_2",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_4"
+ },
+ "xiafei_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_3",
+  "home": "home_3"
+ },
+ "xiafei_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_1",
+  "home": "home_1"
+ },
+ "xiafei_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "fengyun_4": {
+  "login": "login_3",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_1"
+ },
+ "fengyun_2": {
+  "login": "login_1",
+  "touch_1": "touch_1_1",
+  "touch_2": "touch_2_2"
+ },
+ "fengyun_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_3"
+ },
+ "mabuerheide_2": {
+  "touch_1": "touch_1_4",
+  "home": "home_1"
+ },
+ "mabuerheide_5": {
+  "touch_1": "touch_1_1",
+  "home": "home_4"
+ },
+ "mabuerheide_3": {
+  "touch_1": "touch_1_2",
+  "home": "home_3"
+ },
+ "mabuerheide_4": {
+  "touch_1": "touch_1_3",
+  "home": "home_2"
+ },
+ "gaoxiong_2": {
+  "login": "login_2",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_2",
+  "home": "home_2"
+ },
+ "gaoxiong_7": {
+  "login": "login_7",
+  "touch_1": "touch_1_5",
+  "touch_2": "touch_2_8",
+  "home": "home_5"
+ },
+ "gaoxiong_6": {
+  "login": "login_5",
+  "touch_1": "touch_1_6",
+  "touch_2": "touch_2_6",
+  "home": "home_7"
+ },
+ "gaoxiong_5": {
+  "login": "login_3",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_7",
+  "home": "home_6"
+ },
+ "gaoxiong_4": {
+  "login": "login_6",
+  "touch_1": "touch_1_4"
+ },
+ "gaoxiong_3": {
+  "login": "login_4",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_3"
+ },
+ "heitaizi_3": {
+  "login": "login_2",
+  "touch_1": "touch_1_3",
+  "touch_2": "touch_2_8",
+  "home": "home_3"
+ },
+ "heitaizi_2": {
+  "login": "login_4",
+  "touch_1": "touch_1_2",
+  "touch_2": "touch_2_4",
+  "home": "home_1"
+ },
+ "heitaizi_5": {
+  "login": "login_3",
+  "touch_1": "touch_1_8",
+  "touch_2": "touch_2_3",
+  "home": "home_2"
+ },
+ "heitaizi_4": {
+  "login": "login_8",
+  "touch_1": "touch_1_4",
+  "touch_2": "touch_2_1",
+  "home": "home_8"
+ }
+}

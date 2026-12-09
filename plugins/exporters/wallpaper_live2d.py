@@ -13,6 +13,9 @@ from core.wallpaper import (
     WALLPAPER_LAYOUT,
     bg_css_for_skin,
     export_defaults,
+    generate_preview_image,
+    layout_storage_key,
+    preview_palette,
     project_dir_name,
     project_json,
     render_template,
@@ -72,6 +75,7 @@ class WallpaperLive2DExporter(ExporterPlugin):
             INTRO="true" if intro_on else "false",
             INTERACT="true" if interact_on else "false",
             TRACK="true" if track_on else "false",
+            LAYOUT_STORAGE_KEY=json.dumps(layout_storage_key(skin, "live2d"), ensure_ascii=False),
             **export_defaults(options),
         )
         (proj / "index.html").write_text(html, encoding="utf-8")
@@ -93,5 +97,14 @@ class WallpaperLive2DExporter(ExporterPlugin):
                 indent=2,
             ),
             encoding="utf-8",
+        )
+        # 兜底封面：正常 UI 导出会由前端截取完整立绘帧并覆盖此文件；
+        # 无预览上下文的导出也保证 preview.jpg 真实存在。
+        generate_preview_image(
+            proj,
+            palette=preview_palette(skin, options.get("root")),
+            bg=options.get("bg", "monet"),
+            bg_color=options.get("bgColor"),
+            title=f"{skin['ship']} · {skin['name']}",
         )
         return str(proj)

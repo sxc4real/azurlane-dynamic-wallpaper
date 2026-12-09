@@ -29,13 +29,37 @@ var INTRO_ON = {{INTRO}};       // 开场动画开关（false=不播 login 入�
 var INTERACT_ON = {{INTERACT}}; // 互动开关（false=点击/拖拽不触发动画反应）
 var HIT_AREAS = {{HIT_AREAS_JSON}}; // 交互区域数据（游戏 prefab 提取的碰撞框）
 var BG_IMAGES = {{BG_IMAGES_JSON}}; // 独立背景图（*BG.png，无骨架），铺在角色层下面
+var LAYOUT_STORAGE_KEY = {{LAYOUT_STORAGE_KEY}};
 
 var canvas = document.getElementById("canvas");
 var gl = null, renderer = null;
 var skeletons = [], pending = new Array(LAYERS.length);
 var loadedCount = 0, lastFrame = 0;
+var fpsLimit = 60, fpsCarry = 0, renderElapsed = 0;
 var boundsCache = null;
 var pendingAnim = null; // WE 属性推送可能早于动画就绪，先暂存再在 buildScene 里生效
+var layoutControl = WallpaperLayout.layoutController(canvas, {
+  scale: SCALE,
+  offsetX: OFFSET_X,
+  offsetY: OFFSET_Y,
+  alignment: ALIGNMENT,
+  storageKey: LAYOUT_STORAGE_KEY,
+  onChange: function (state) {
+    SCALE = state.scale;
+    OFFSET_X = state.offsetX;
+    OFFSET_Y = state.offsetY;
+    ALIGNMENT = state.alignment;
+    if (skeletons.length) applyLayout();
+  },
+  onModeChange: function (on) {
+    dragging = false;
+    if (on && _voiceAudio) { _voiceAudio.pause(); _voiceAudio = null; }
+  }
+});
+SCALE = layoutControl.state.scale;
+OFFSET_X = layoutControl.state.offsetX;
+OFFSET_Y = layoutControl.state.offsetY;
+ALIGNMENT = layoutControl.state.alignment;
 
 function showError(msg) { console.error(msg); document.title = "ERR " + msg; }
 
@@ -527,10 +551,21 @@ function drawBg(img) {
 function render() {
   // 防呆：任何一帧抛错都不能断掉 rAF 链（否则壁纸画面静默定格）。
   // 某层动画/绘制异常只跳过该层并记录，整帧循环继续。
+  requestAnimationFrame(render);
+  var now = performance.now() / 1000;
+  var elapsed = Math.min(0.1, Math.max(0, now - lastFrame));
+  lastFrame = now;
+  renderElapsed += elapsed;
+  if (fpsLimit > 0) {
+    fpsCarry += elapsed;
+    var interval = 1 / fpsLimit;
+    if (fpsCarry + 0.0001 < interval) return;
+    fpsCarry = Math.max(0, fpsCarry - interval);
+    if (fpsCarry >= interval) fpsCarry %= interval;
+  }
+  var delta = Math.min(1, renderElapsed);
+  renderElapsed = 0;
   try {
-    var now = performance.now() / 1000;
-    var delta = Math.min(0.1, now - lastFrame);
-    lastFrame = now;
     if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
       canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -556,39 +591,23 @@ function render() {
   } catch (e) {
     console.error("[spine] 渲染帧异常: " + (e && e.message || e));
   }
-  requestAnimationFrame(render);
 }
 
-// WE 加载时会先推送一次“全部属性”（含 config.json 里按路径存的历史覆盖值）。
-// 该覆盖值可能来自用户在 WE 里手动拖滑块，也可能来自编辑器导入误写；无论哪种，
-// — 版式（SCALE/OFFSET/ALIGNMENT）一律跳过，以导出内联值为准（保证预览=导出一致）；
-// — 用户偏好开关（语音/开场/互动/显示交互区域）首推时采纳并实时切换；
-// — 动画切换：若 WE 里保存过用户选择则恢复它，否则保持导出默认动画。
-var _initialPropsApplied = false;
+// 目标帧率由 WE 当前壁纸的属性面板控制，范围 15~200。
+function applyFpsLimit(value) {
+  var fps = Number(value);
+  fpsLimit = isFinite(fps) ? Math.min(200, Math.max(15, fps)) : 60;
+  fpsCarry = 0;
+  renderElapsed = 0;
+  lastFrame = performance.now() / 1000;
+}
+
+// WE 首次推送用于恢复该壁纸路径下保存的布局，后续推送用于实时调整。
 window.wallpaperPropertyListener = {
   applyUserProperties: function (properties) {
     try {
-      if (!_initialPropsApplied) {
-        _initialPropsApplied = true;
-        // 首推：版式跳过（保持 SCALE/OFFSET/ALIGNMENT 导出内联值）；用户偏好采纳 + 动画恢复
-        if (properties.voice) {
-          voiceRuntimeOn = properties.voice.value === true || properties.voice.value === 1;
-          if (!voiceRuntimeOn && _voiceAudio) { _voiceAudio.pause(); _voiceAudio = null; }
-        }
-        if (properties.playintro) INTRO_ON = properties.playintro.value === true || properties.playintro.value === 1;
-        if (properties.interact) interactOn = properties.interact.value === true || properties.interact.value === 1;
-        if (skeletons.length) applyLayout();
-        return;
-      }
-      if (properties.scalectrl) SCALE = properties.scalectrl.value;
-      if (properties.offsetx) OFFSET_X = properties.offsetx.value;
-      if (properties.offsety) OFFSET_Y = properties.offsety.value;
-      // WE combo 推送 value：新版为字符串（对齐名），旧版为下标（数字），都兼容
-      if (properties.alignment) {
-        var av = properties.alignment.value;
-        if (typeof av === "number") ALIGNMENT = WallpaperLayout.ALIGN_ORDER[av] || ALIGNMENT;
-        else if (typeof av === "string") ALIGNMENT = av;
-      }
+      if (properties.targetfps) applyFpsLimit(properties.targetfps.value);
+      layoutControl.applyUserProperties(properties);
       // ===== WE 面板开关实时切换（与 L2D 一致）=====
       // 互动语音：关→停当前语音并不再播放
       if (properties.voice) {
@@ -949,6 +968,7 @@ function initInteract() {
   });
   canvas.addEventListener("mousedown", function (e) {
     if (e.button !== 0) return;
+    if (layoutControl.state.adjustSize) return;
     // 互动开关关闭：不触发互动动画/语音
     if (!interactOn) return;
     dragging = true;

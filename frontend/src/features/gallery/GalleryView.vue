@@ -789,6 +789,7 @@ watch(
 )
 
 const bgCss = ref('')
+const bgColors = ref([])
 const solidColor = ref('')
 const autoBgStyle = computed(() =>
   bgCss.value ? { background: bgCss.value } : {},
@@ -807,6 +808,7 @@ async function refreshBg() {
   const raw = res && typeof res.css === 'string' ? res.css : ''
   // 后端返回的是完整声明（background: ...;），存进 CSS 变量时只保留值部分
   bgCss.value = raw.replace(/^background:\s*/, '').replace(/;\s*$/, '')
+  bgColors.value = Array.isArray(res?.colors) ? res.colors : []
 }
 
 watch(currentSkin, () => refreshBg(), { immediate: true })
@@ -1240,6 +1242,32 @@ function onKeydown(e) {
   railStep(e.key === 'ArrowDown' ? 1 : -1)
 }
 
+function exportCover() {
+  const skin = currentSkin.value
+  if (!skin || (skin.type !== 'live2d' && skin.type !== 'spine')) return undefined
+  const el = previewEl.value
+  if (!el || typeof el.captureCover !== 'function') return undefined
+  return el.captureCover() || undefined
+}
+
+function exportOptions() {
+  return {
+    bg: bgStyle.value,
+    bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
+    scale: scale.value,
+    offsetX: offsetX.value,
+    offsetY: offsetY.value,
+    alignment: alignment.value,
+    animation: animation.value,
+    intro: introOn.value,
+    track: mouseTrackOn.value,
+    voice: voiceEnabled.value,
+    showHitAreas: showHitAreas.value,
+    previewImage: exportCover(),
+    previewColors: bgColors.value,
+  }
+}
+
 async function doExport() {
   const skin = currentSkin.value
   if (!skin) return
@@ -1247,19 +1275,7 @@ async function doExport() {
   exportDone.value = false
   exportResult.value = null
   try {
-    exportResult.value = await bridge.exportWallpaper(skin.ship, skin.bundle, skin.name, {
-      bg: bgStyle.value,
-      bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
-      scale: scale.value,
-      offsetX: offsetX.value,
-      offsetY: offsetY.value,
-      alignment: alignment.value,
-      animation: animation.value,
-      intro: introOn.value,
-      track: mouseTrackOn.value,
-      voice: voiceEnabled.value,
-      showHitAreas: showHitAreas.value,
-    })
+    exportResult.value = await bridge.exportWallpaper(skin.ship, skin.bundle, skin.name, exportOptions())
   } catch (e) {
     exportResult.value = { ok: false, error: e.message || '导出失败' }
   } finally {
@@ -1279,19 +1295,7 @@ async function doApply() {
   applyDone.value = false
   applyResult.value = null
   try {
-    applyResult.value = await bridge.applyWallpaper(skin.ship, skin.bundle, skin.name, {
-      bg: bgStyle.value,
-      bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
-      scale: scale.value,
-      offsetX: offsetX.value,
-      offsetY: offsetY.value,
-      alignment: alignment.value,
-      animation: animation.value,
-      intro: introOn.value,
-      track: mouseTrackOn.value,
-      voice: voiceEnabled.value,
-      showHitAreas: showHitAreas.value,
-    })
+    applyResult.value = await bridge.applyWallpaper(skin.ship, skin.bundle, skin.name, exportOptions())
   } catch (e) {
     applyResult.value = { ok: false, error: e.message || '导出并应用失败' }
   } finally {
