@@ -7,16 +7,52 @@
   html, body { width: 100%; height: 100%; overflow: hidden; background: #050510; }
   #bg-layer { position: fixed; inset: 0; z-index: 0; {{BG_CSS}} }
   #canvas { display: block; width: 100vw; height: 100vh; background: transparent; position: relative; z-index: 1; }
+  #subtitle-bar {
+    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 20;
+    max-width: min(76vw, 820px); padding: 10px 22px; border-radius: 14px;
+    background: rgba(12, 16, 28, 0.66); border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: rgba(252, 252, 255, 0.96); text-align: center; line-height: 1.55;
+    font-size: 15px; letter-spacing: 0.3px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #subtitle-bar.hidden { opacity: 0; transform: translate(-50%, 6px); }
+  #subtitle-who {
+    display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14); font-size: 12px; letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.88); vertical-align: 1px;
+  }
+  #hit-overlay {
+    position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden;
+  }
+  .hit-box {
+    position: absolute; border: 1.5px dashed rgba(255, 255, 255, 0.85); color: #fff;
+    font-size: 12px; line-height: 18px; padding: 0 5px; border-radius: 4px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); box-sizing: border-box;
+    background: rgba(90, 140, 255, 0.22);
+  }
+  .hit-head { background: rgba(255, 90, 90, 0.24); border-color: rgba(255, 120, 120, 0.9); }
+  .hit-body { background: rgba(90, 140, 255, 0.22); border-color: rgba(140, 180, 255, 0.9); }
+  .hit-special { background: rgba(90, 220, 140, 0.22); border-color: rgba(140, 255, 180, 0.9); }
+  .hit-drag { background: rgba(190, 120, 255, 0.25); border-color: rgba(210, 160, 255, 0.9); }
+  .hit-idle { background: rgba(255, 170, 80, 0.25); border-color: rgba(255, 200, 120, 0.9); }
+  .hit-idle-reset { background: rgba(50, 220, 175, 0.24); border-color: rgba(90, 255, 210, 0.95); }
+  .hit-click { background: rgba(70, 210, 235, 0.24); border-color: rgba(120, 230, 250, 0.9); }
 </style>
 </head>
 <body>
 <div id="bg-layer"></div>
 <canvas id="canvas"></canvas>
+<div id="hit-overlay"></div>
+<div id="subtitle-bar" class="hidden"><span id="subtitle-who"></span><span id="subtitle-text"></span></div>
 <script src="live2dcubismcore.min.js"></script>
 <script src="wallpaper-layout.js"></script>
 <script>window.__L2D_CONFIG = {{L2D_CONFIG_JSON}};</script>
 <script>window.__L2D_VOICE = {{L2D_VOICE_JSON}};</script>
-<script>window.__L2D_INIT = { scale: {{SCALE}}, ox: {{OFFSET_X}}, oy: {{OFFSET_Y}}, alignment: "{{ALIGNMENT}}", storageKey: {{LAYOUT_STORAGE_KEY}}, anim: "{{L2D_ANIM}}", voice: {{VOICE}}, intro: {{INTRO}}, interact: {{INTERACT}}, track: {{TRACK}} };</script>
+<script>window.__L2D_SHIP_CFG = {{L2D_SHIP_CFG_JSON}};</script>
+<script>window.__L2D_TITLE = {{L2D_TITLE_JSON}};</script>
+<script>window.__L2D_INIT = { scale: {{SCALE}}, ox: {{OFFSET_X}}, oy: {{OFFSET_Y}}, alignment: "{{ALIGNMENT}}", storageKey: {{LAYOUT_STORAGE_KEY}}, anim: "{{L2D_ANIM}}", voice: {{VOICE}}, subtitle: {{SUBTITLE}}, intro: {{INTRO}}, interact: {{INTERACT}}, track: {{TRACK}} };</script>
 <script src="live2d-app.js"></script>
 </body>
 </html>

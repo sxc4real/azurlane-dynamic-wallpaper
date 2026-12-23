@@ -11,14 +11,19 @@
   "name": "2B",
   "bundle": "",
   "painting": "2b",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "2B",
   "name": "须臾的休憩",
   "bundle": "_2",
   "painting": "2b_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "宴会礼服",
+  "parts": [
+   "2b_2"
+  ]
  },
  {
   "ship": "33",
@@ -40,14 +45,19 @@
   "name": "A2",
   "bundle": "",
   "painting": "a2",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "A2",
   "name": "禁忌的果实",
   "bundle": "_2",
   "painting": "a2_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "宴会礼服",
+  "parts": [
+   "a2_2"
+  ]
  },
  {
   "ship": "BLACK★ROCK SHOOTER",
@@ -92,6 +102,14 @@
   "name": "D小姐",
   "bundle": "",
   "painting": "missd",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "Error十三世",
+  "name": "Error十三世",
+  "bundle": "",
+  "painting": "error13",
   "type": "static",
   "theme": ""
  },
@@ -236,14 +254,16 @@
   "name": "U-2501",
   "bundle": "",
   "painting": "u2501",
-  "type": "spine"
+  "type": "spine",
+  "theme": ""
  },
  {
   "ship": "U-2501",
   "name": "水幕后的珍宝",
   "bundle": "_2",
   "painting": "u2501_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "夏日泳装"
  },
  {
   "ship": "U-31",
@@ -404,6 +424,14 @@
   "painting": "u556_3",
   "type": "static",
   "theme": "西部风情"
+ },
+ {
+  "ship": "U-556",
+  "name": "小恶魔女仆的限定芭菲",
+  "bundle": "_4",
+  "painting": "u556_4",
+  "type": "static",
+  "theme": "女仆时间"
  },
  {
   "ship": "U-556·META",
@@ -573,28 +601,35 @@
   "name": "Z14",
   "bundle": "",
   "painting": "z14",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "Z14",
   "name": "夏日、晴空、意外迷路？！",
   "bundle": "_2",
   "painting": "z14_2",
-  "type": "static"
+  "type": "static",
+  "theme": "夏日泳装"
  },
  {
   "ship": "Z15",
   "name": "Z15",
   "bundle": "",
   "painting": "z15",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "Z15",
   "name": "水上的心跳“意外”",
   "bundle": "_2",
   "painting": "z15_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "夏日泳装",
+  "parts": [
+   "z15_2"
+  ]
  },
  {
   "ship": "Z16",
@@ -1064,11 +1099,27 @@
   "theme": "嘉年华"
  },
  {
+  "ship": "gaoliang",
+  "name": "gaoliang",
+  "bundle": "",
+  "painting": "gaoliang",
+  "type": "static",
+  "theme": ""
+ },
+ {
   "ship": "ladyE",
   "name": "ladyE",
   "bundle": "",
   "painting": "enpuleisi",
   "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "makesi",
+  "name": "makesi",
+  "bundle": "",
+  "painting": "makesi",
+  "type": "spine",
   "theme": ""
  },
  {
@@ -1438,6 +1489,25 @@
   "theme": "其他"
  },
  {
+  "ship": "乔治·莱格",
+  "name": "乔治·莱格",
+  "bundle": "",
+  "painting": "qiaozhilaige",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "乔治·莱格",
+  "name": "失控边缘",
+  "bundle": "_2",
+  "painting": "qiaozhilaige_2",
+  "type": "spine",
+  "theme": "女仆时间",
+  "parts": [
+   "qiaozhilaige_2"
+  ]
+ },
+ {
   "ship": "云仙",
   "name": "云仙",
   "bundle": "",
@@ -1704,6 +1774,14 @@
   "theme": ""
  },
  {
+  "ship": "仲裁者·英普拉·IV",
+  "name": "仲裁者·英普拉·IV",
+  "bundle": "",
+  "painting": "emperor",
+  "type": "static",
+  "theme": ""
+ },
+ {
   "ship": "仲裁者·赫米忒·IX",
   "name": "仲裁者·赫米忒·IX",
   "bundle": "",
@@ -1836,14 +1914,19 @@
   "name": "伊14",
   "bundle": "",
   "painting": "i14",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "伊14",
   "name": "千面皆虚无",
   "bundle": "_2",
   "painting": "i14_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "动态立绘",
+  "parts": [
+   "i14_2"
+  ]
  },
  {
   "ship": "伊168",
@@ -2886,6 +2969,14 @@
   "theme": "运动时间"
  },
  {
+  "ship": "克莱蒙梭·META",
+  "name": "克莱蒙梭·META",
+  "bundle": "",
+  "painting": "kelaimengsuo_alter",
+  "type": "static",
+  "theme": ""
+ },
+ {
   "ship": "克雷文",
   "name": "克雷文",
   "bundle": "",
@@ -3225,7 +3316,8 @@
   "name": "凯尔圣·META",
   "bundle": "",
   "painting": "kaiersheng_alter",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "凯旋",
@@ -3719,6 +3811,14 @@
   "theme": ""
  },
  {
+  "ship": "勇敢",
+  "name": "勇敢·改",
+  "bundle": "_g",
+  "painting": "yonggan_g",
+  "type": "static",
+  "theme": ""
+ },
+ {
   "ship": "勇气",
   "name": "勇气",
   "bundle": "",
@@ -3782,14 +3882,16 @@
   "name": "匆忙",
   "bundle": "",
   "painting": "congmang",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "匆忙",
   "name": "人偶藏馆",
   "bundle": "_2",
   "painting": "congmang_2",
-  "type": "static"
+  "type": "static",
+  "theme": "幽影绘卷"
  },
  {
   "ship": "匆忙",
@@ -4001,14 +4103,19 @@
   "name": "华丽",
   "bundle": "",
   "painting": "huali",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "华丽",
   "name": "唇齿之间",
   "bundle": "_2",
   "painting": "huali_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "医院系列",
+  "parts": [
+   "huali_2"
+  ]
  },
  {
   "ship": "华甲",
@@ -4343,6 +4450,22 @@
   ]
  },
  {
+  "ship": "卡萨尔",
+  "name": "卡萨尔",
+  "bundle": "",
+  "painting": "kasaer",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "卡萨尔",
+  "name": "今夜，大闹一场！",
+  "bundle": "_2",
+  "painting": "kasaer_2",
+  "type": "static",
+  "theme": "嘉年华"
+ },
+ {
   "ship": "卡萨布兰卡",
   "name": "卡萨布兰卡",
   "bundle": "",
@@ -4643,6 +4766,14 @@
   "painting": "kebu_3",
   "type": "static",
   "theme": "休闲家居"
+ },
+ {
+  "ship": "可怖·META",
+  "name": "可怖·META",
+  "bundle": "",
+  "painting": "kebu_alter",
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "可畏",
@@ -5233,14 +5364,16 @@
   "name": "哈里森",
   "bundle": "",
   "painting": "halisen",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "哈里森",
   "name": "提前开始的追逐赛？",
   "bundle": "_2",
   "painting": "halisen_2",
-  "type": "static"
+  "type": "static",
+  "theme": "疾速狂热"
  },
  {
   "ship": "响",
@@ -5549,6 +5682,17 @@
   "theme": "东煌意境"
  },
  {
+  "ship": "圣女贞德",
+  "name": "演出“魔法”练习中",
+  "bundle": "_4",
+  "painting": "shengnvzhende_4",
+  "type": "spine",
+  "theme": "嘉年华",
+  "parts": [
+   "shengnvzhende_4"
+  ]
+ },
+ {
   "ship": "圣女贞德-王国军圣女",
   "name": "圣女贞德-王国军圣女",
   "bundle": "",
@@ -5611,6 +5755,14 @@
   "painting": "shengluyisi_5",
   "type": "live2d",
   "theme": "夏日泳装"
+ },
+ {
+  "ship": "圣路易斯",
+  "name": "圣路易斯·改",
+  "bundle": "_g",
+  "painting": "shengluyisi_g",
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "圣马丁号",
@@ -5737,11 +5889,11 @@
  },
  {
   "ship": "埃塞克斯",
-  "name": "aisaikesi_10",
+  "name": "泳池里的默契训练",
   "bundle": "_10",
   "painting": "aisaikesi_10",
   "type": "spine",
-  "theme": "",
+  "theme": "夏日泳装",
   "parts": [
    "aisaikesi_10"
   ]
@@ -5870,7 +6022,8 @@
   "type": "spine",
   "theme": "夏日泳装",
   "parts": [
-   "aimudeng_5"
+   "aimudeng_5",
+   "aimudeng_5_asmr"
   ]
  },
  {
@@ -6234,14 +6387,16 @@
   "name": "塞利米耶号",
   "bundle": "",
   "painting": "sailimiye",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "塞利米耶号",
   "name": "自投罗网的预言家？",
   "bundle": "_2",
   "painting": "sailimiye_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "奇幻冒险"
  },
  {
   "ship": "塞德利茨",
@@ -6900,21 +7055,30 @@
   "name": "天津风",
   "bundle": "",
   "painting": "tianjinfeng",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "天津风",
   "name": "狐仙大人驾到",
   "bundle": "_2",
   "painting": "tianjinfeng_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "特殊动态立绘",
+  "parts": [
+   "tianjinfeng_2"
+  ]
  },
  {
   "ship": "天津风",
   "name": "狐仙大人驾到 (特殊)",
   "bundle": "_3",
   "painting": "tianjinfeng_3",
-  "type": "spine"
+  "type": "spine",
+  "theme": "特殊动态立绘",
+  "parts": [
+   "tianjinfeng_3"
+  ]
  },
  {
   "ship": "天海春香",
@@ -7065,11 +7229,11 @@
  },
  {
   "ship": "奇尔沙治",
-  "name": "VowMode",
+  "name": "Vow mode（誓言模式）",
   "bundle": "_h",
   "painting": "qiershazhi_h",
   "type": "static",
-  "theme": "誓约"
+  "theme": ""
  },
  {
   "ship": "奈美子",
@@ -7289,7 +7453,7 @@
   "ship": "好人理查德",
   "name": "好人理查德",
   "bundle": "",
-  "painting": "richard_white",
+  "painting": "haorenlichade_alter_hei",
   "type": "static",
   "theme": ""
  },
@@ -7728,21 +7892,27 @@
   "name": "安土",
   "bundle": "",
   "painting": "antu",
-  "type": "spine"
+  "type": "spine",
+  "theme": ""
  },
  {
   "ship": "安土",
   "name": "午夜的瑰色电梯",
   "bundle": "_2",
   "painting": "antu_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "双形态换装"
  },
  {
   "ship": "安土",
   "name": "午夜的瑰色电梯 (特殊)",
   "bundle": "_3",
   "painting": "antu_3",
-  "type": "spine"
+  "type": "spine",
+  "theme": "双形态换装",
+  "parts": [
+   "antu_3"
+  ]
  },
  {
   "ship": "安妮女王复仇号",
@@ -7992,6 +8162,22 @@
   "painting": "sheshuiyu_3",
   "type": "static",
   "theme": "嘉年华"
+ },
+ {
+  "ship": "小{namecode:294}",
+  "name": "小{namecode:294}",
+  "bundle": "",
+  "painting": "yunxian_younv",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "小{namecode:84}",
+  "name": "小{namecode:84}",
+  "bundle": "",
+  "painting": "wuzang_younv",
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "小企业",
@@ -8469,6 +8655,17 @@
   "theme": "休闲家居"
  },
  {
+  "ship": "岛风",
+  "name": "恋天使的呼唤",
+  "bundle": "_8",
+  "painting": "daofeng_8",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "daofeng_8"
+  ]
+ },
+ {
   "ship": "川内",
   "name": "川内",
   "bundle": "",
@@ -8783,7 +8980,8 @@
   "name": "布里斯托尔·META",
   "bundle": "",
   "painting": "bulisituoer_alter",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "布雷斯特",
@@ -8832,6 +9030,14 @@
   "painting": "xipeierhaijunshangjiang_3",
   "type": "static",
   "theme": "祭典系列"
+ },
+ {
+  "ship": "希佩尔海军上将",
+  "name": "希佩尔海军上将.改",
+  "bundle": "_g",
+  "painting": "xipeierhaijunshangjiang_g",
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "希佩尔海军上将(μ兵装)",
@@ -10082,14 +10288,16 @@
   "name": "敌对",
   "bundle": "",
   "painting": "didui",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "敌对",
   "name": "水畔的守望之光",
   "bundle": "_2",
   "painting": "didui_2",
-  "type": "static"
+  "type": "static",
+  "theme": "幽影绘卷"
  },
  {
   "ship": "敦刻尔克",
@@ -10496,14 +10704,19 @@
   "name": "无惧",
   "bundle": "",
   "painting": "wuju",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "无惧",
   "name": "炙焰冲刺！",
   "bundle": "_2",
   "painting": "wuju_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "梦幻乐园",
+  "parts": [
+   "wuju_2"
+  ]
  },
  {
   "ship": "无敌",
@@ -10979,7 +11192,8 @@
   "name": "暴风雨",
   "bundle": "",
   "painting": "baofengyu",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "曼彻斯特",
@@ -11130,14 +11344,16 @@
   "name": "本宁顿",
   "bundle": "",
   "painting": "benningdun",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "本宁顿",
   "name": "全速！盛夏逐光企划",
   "bundle": "_2",
   "painting": "benningdun_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "夏日泳装"
  },
  {
   "ship": "本森",
@@ -11426,14 +11642,16 @@
   "name": "柯莱特",
   "bundle": "",
   "painting": "kelaite",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "柯莱特",
   "name": "飞高高的“自动”洗车法",
   "bundle": "_2",
   "painting": "kelaite_2",
-  "type": "static"
+  "type": "static",
+  "theme": "疾速狂热"
  },
  {
   "ship": "柯蕾",
@@ -11509,11 +11727,11 @@
  },
  {
   "ship": "标枪",
-  "name": "biaoqiang_10",
+  "name": "PINKLOVE★Heart Lancer",
   "bundle": "_10",
   "painting": "biaoqiang_10",
   "type": "static",
-  "theme": ""
+  "theme": "梦幻童话"
  },
  {
   "ship": "标枪",
@@ -11707,14 +11925,16 @@
   "name": "格里芬",
   "bundle": "",
   "painting": "gelifen",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "格里芬",
   "name": "紧张的放松疗愈",
   "bundle": "_2",
   "painting": "gelifen_2",
-  "type": "static"
+  "type": "static",
+  "theme": "医院系列"
  },
  {
   "ship": "梅克伦堡",
@@ -12127,14 +12347,16 @@
   "name": "水星号",
   "bundle": "",
   "painting": "shuixinghao",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "水星号",
   "name": "天使降临之日",
   "bundle": "_2",
   "painting": "shuixinghao_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "奇幻冒险"
  },
  {
   "ship": "水星纪念",
@@ -12477,6 +12699,14 @@
   "painting": "qianjian_2",
   "type": "live2d",
   "theme": "忍者之城"
+ },
+ {
+  "ship": "测试者",
+  "name": "测试者",
+  "bundle": "",
+  "painting": "unknown1",
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "济安",
@@ -13077,7 +13307,8 @@
   "name": "灵敏·META",
   "bundle": "",
   "painting": "lingmin_alter",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "热心",
@@ -13642,14 +13873,16 @@
   "name": "玛丽亚皇后",
   "bundle": "",
   "painting": "maliyahuanghou",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "玛丽亚皇后",
   "name": "摇曳风情",
   "bundle": "_2",
   "painting": "maliyahuanghou_2",
-  "type": "static"
+  "type": "static",
+  "theme": "夏日泳装"
  },
  {
   "ship": "玛利亚",
@@ -13787,21 +14020,24 @@
   "name": "瑟堡",
   "bundle": "",
   "painting": "sebao",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "瑟堡",
   "name": "布偶熊里面的是……？",
   "bundle": "_2",
   "painting": "sebao_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "梦幻乐园"
  },
  {
   "ship": "瓦尔帕莱索",
   "name": "瓦尔帕莱索",
   "bundle": "",
   "painting": "waerpalaisuo",
-  "type": "spine"
+  "type": "spine",
+  "theme": ""
  },
  {
   "ship": "甘古特",
@@ -14690,6 +14926,33 @@
   "theme": "夏日泳装"
  },
  {
+  "ship": "空想",
+  "name": "空想",
+  "bundle": "",
+  "painting": "kongxiang",
+  "type": "spine",
+  "theme": ""
+ },
+ {
+  "ship": "空想",
+  "name": "怦然心动！",
+  "bundle": "_2",
+  "painting": "kongxiang_2",
+  "type": "live2d",
+  "theme": "女仆时间"
+ },
+ {
+  "ship": "空想",
+  "name": "怦然心动！",
+  "bundle": "_3",
+  "painting": "kongxiang_3",
+  "type": "spine",
+  "theme": "女仆时间",
+  "parts": [
+   "kongxiang_3"
+  ]
+ },
+ {
   "ship": "突击者",
   "name": "突击者",
   "bundle": "",
@@ -15090,6 +15353,17 @@
   ]
  },
  {
+  "ship": "约克城II",
+  "name": "绮梦安然",
+  "bundle": "_5",
+  "painting": "yuekechengii_5",
+  "type": "spine",
+  "theme": "休闲家居",
+  "parts": [
+   "yuekechengii_5"
+  ]
+ },
+ {
   "ship": "约克城·META",
   "name": "约克城·META",
   "bundle": "",
@@ -15102,14 +15376,16 @@
   "name": "约翰·罗杰斯",
   "bundle": "",
   "painting": "yuehanluojiesi",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "约翰·罗杰斯",
   "name": "赛车女郎休憩中",
   "bundle": "_2",
   "painting": "yuehanluojiesi_2",
-  "type": "static"
+  "type": "static",
+  "theme": "疾速狂热"
  },
  {
   "ship": "纪伊",
@@ -15457,14 +15733,20 @@
   "name": "维克斯堡",
   "bundle": "",
   "painting": "weikesibao",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "维克斯堡",
   "name": "闪亮的赛车偶像",
   "bundle": "_2",
   "painting": "weikesibao_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "疾速狂热",
+  "parts": [
+   "weikesibao_2",
+   "weikesibao_3"
+  ]
  },
  {
   "ship": "维克斯堡",
@@ -15693,6 +15975,25 @@
   "theme": "东煌意境"
  },
  {
+  "ship": "美莉艾拉 天使空降队／美花莉",
+  "name": "美莉艾拉 天使空降队／美花莉",
+  "bundle": "",
+  "painting": "jumeihuali",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "美莉艾拉 天使空降队／美花莉",
+  "name": "献给幸运的你",
+  "bundle": "_2",
+  "painting": "jumeihuali_2",
+  "type": "spine",
+  "theme": "私服系列",
+  "parts": [
+   "jumeihuali_2"
+  ]
+ },
+ {
   "ship": "群白之心",
   "name": "群白之心",
   "bundle": "",
@@ -15879,7 +16180,8 @@
   "name": "胜利·META",
   "bundle": "",
   "painting": "shengli_alter",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "胡德",
@@ -16593,6 +16895,25 @@
   "theme": "休闲家居"
  },
  {
+  "ship": "莉莉艾露 天使空降队／理理沙",
+  "name": "莉莉艾露 天使空降队／理理沙",
+  "bundle": "",
+  "painting": "lilisha",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "莉莉艾露 天使空降队／理理沙",
+  "name": "身心皆奉",
+  "bundle": "_2",
+  "painting": "lilisha_2",
+  "type": "spine",
+  "theme": "私服系列",
+  "parts": [
+   "lilisha_2"
+  ]
+ },
+ {
   "ship": "莫加多尔",
   "name": "莫加多尔",
   "bundle": "",
@@ -16618,19 +16939,19 @@
  },
  {
   "ship": "莫加多尔",
-  "name": "共坠的渴慕（L2D）",
+  "name": "共坠的渴慕",
   "bundle": "_4",
   "painting": "mojiaduoer_4",
   "type": "live2d",
-  "theme": ""
+  "theme": "夏日泳装"
  },
  {
   "ship": "莫加多尔",
-  "name": "共坠的渴慕（动态）",
+  "name": "共坠的渴慕",
   "bundle": "_5",
   "painting": "mojiaduoer_5",
   "type": "spine",
-  "theme": "",
+  "theme": "夏日泳装",
   "parts": [
    "mojiaduoer_5"
   ]
@@ -16675,14 +16996,16 @@
   "name": "莫洛托夫",
   "bundle": "",
   "painting": "moluotuofu",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "莫洛托夫",
   "name": "水上微醺",
   "bundle": "_2",
   "painting": "moluotuofu_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "夏日泳装"
  },
  {
   "ship": "莫里",
@@ -16732,14 +17055,19 @@
   "name": "莫里茨亲王",
   "bundle": "",
   "painting": "molici",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "莫里茨亲王",
   "name": "神灯小姐的愿望游戏",
   "bundle": "_2",
   "painting": "molici_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "夏日泳装",
+  "parts": [
+   "molici_2"
+  ]
  },
  {
   "ship": "莱姆号",
@@ -17032,7 +17360,8 @@
   "name": "萨拉托加·META",
   "bundle": "",
   "painting": "salatuojia_alter",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "萨福克",
@@ -17055,28 +17384,32 @@
   "name": "萨里",
   "bundle": "",
   "painting": "sali",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "萨里",
   "name": "失序的迷糊时刻",
   "bundle": "_2",
   "painting": "sali_2",
-  "type": "static"
+  "type": "static",
+  "theme": "医院系列"
  },
  {
   "ship": "葛兹·冯·伯利欣根",
   "name": "葛兹·冯·伯利欣根",
   "bundle": "",
   "painting": "gezi",
-  "type": "spine"
+  "type": "spine",
+  "theme": ""
  },
  {
   "ship": "葛兹·冯·伯利欣根",
   "name": "赤红之月的幻想",
   "bundle": "_2",
   "painting": "gezi_2",
-  "type": "live2d"
+  "type": "live2d",
+  "theme": "夏日泳装"
  },
  {
   "ship": "葛城",
@@ -17190,21 +17523,30 @@
   "name": "虎",
   "bundle": "",
   "painting": "hu",
-  "type": "spine"
+  "type": "spine",
+  "theme": ""
  },
  {
   "ship": "虎",
   "name": "临水的辰星",
   "bundle": "_2",
   "painting": "hu_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "特殊动态立绘",
+  "parts": [
+   "hu_2"
+  ]
  },
  {
   "ship": "虎",
   "name": "临水的辰星 (ASMR)",
   "bundle": "_2_asmr",
   "painting": "hu_2_asmr",
-  "type": "spine"
+  "type": "spine",
+  "theme": "特殊动态立绘",
+  "parts": [
+   "hu_2_asmr"
+  ]
  },
  {
   "ship": "虎贲",
@@ -17424,6 +17766,22 @@
   "painting": "kin_2",
   "type": "static",
   "theme": "其他"
+ },
+ {
+  "ship": "诺曼底",
+  "name": "诺曼底",
+  "bundle": "",
+  "painting": "nuomandi",
+  "type": "spine",
+  "theme": ""
+ },
+ {
+  "ship": "诺曼底",
+  "name": "今夜，由谁征服？",
+  "bundle": "_2",
+  "painting": "nuomandi_2",
+  "type": "live2d",
+  "theme": "嘉年华"
  },
  {
   "ship": "诺瓦露",
@@ -17778,6 +18136,17 @@
   "theme": "梦幻乐园",
   "parts": [
    "beierfasite_9"
+  ]
+ },
+ {
+  "ship": "贝尔法斯特",
+  "name": "贝尔法斯特·改",
+  "bundle": "_g",
+  "painting": "beierfasite_g",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "beierfasite_g"
   ]
  },
  {
@@ -18248,7 +18617,8 @@
   "name": "邓肯",
   "bundle": "",
   "painting": "dengken",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "那不勒斯",
@@ -18575,19 +18945,19 @@
  },
  {
   "ship": "金鹿号",
-  "name": "jinluhao_3",
+  "name": "微笑的白色魅影",
   "bundle": "_3",
   "painting": "jinluhao_3",
   "type": "live2d",
-  "theme": ""
+  "theme": "幽影绘卷"
  },
  {
   "ship": "金鹿号",
-  "name": "jinluhao_4",
+  "name": "微笑的白色魅影",
   "bundle": "_4",
   "painting": "jinluhao_4",
   "type": "spine",
-  "theme": "",
+  "theme": "幽影绘卷",
   "parts": [
    "jinluhao_4"
   ]
@@ -18597,14 +18967,19 @@
   "name": "铁角号",
   "bundle": "",
   "painting": "tiejiaohao",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "铁角号",
   "name": "迷惘的堕天使",
   "bundle": "_2",
   "painting": "tiejiaohao_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "奇幻冒险",
+  "parts": [
+   "tiejiaohao_2"
+  ]
  },
  {
   "ship": "铃谷",
@@ -18627,14 +19002,19 @@
   "name": "锡诺普",
   "bundle": "",
   "painting": "xinuopu",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "锡诺普",
   "name": "沉溺妄想",
   "bundle": "_2",
   "painting": "xinuopu_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "夏日泳装",
+  "parts": [
+   "xinuopu_2"
+  ]
  },
  {
   "ship": "镇海",
@@ -18845,6 +19225,22 @@
   "theme": "东煌意境"
  },
  {
+  "ship": "长蛇号",
+  "name": "长蛇号",
+  "bundle": "",
+  "painting": "changshehao",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "长蛇号",
+  "name": "纯白的捕食者",
+  "bundle": "_2",
+  "painting": "changshehao_2",
+  "type": "static",
+  "theme": "奇幻冒险"
+ },
+ {
   "ship": "长门",
   "name": "长门",
   "bundle": "",
@@ -19040,6 +19436,14 @@
   "theme": "梦幻童话"
  },
  {
+  "ship": "阿尔及利亚",
+  "name": "严厉女仆不严厉",
+  "bundle": "_4",
+  "painting": "aerjiliya_4",
+  "type": "static",
+  "theme": "女仆时间"
+ },
+ {
   "ship": "阿尔及利亚-王国军方旗骑士",
   "name": "阿尔及利亚-王国军方旗骑士",
   "bundle": "",
@@ -19121,6 +19525,14 @@
   "parts": [
    "aerbien_4"
   ]
+ },
+ {
+  "ship": "阿尔比恩",
+  "name": "生涩的游戏时光",
+  "bundle": "_5",
+  "painting": "aerbien_5",
+  "type": "live2d",
+  "theme": "嘉年华"
  },
  {
   "ship": "阿尔汉格尔斯克",
@@ -19285,14 +19697,19 @@
   "name": "阿罗芒什",
   "bundle": "",
   "painting": "aluomangshi",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "阿罗芒什",
   "name": "足尖弓矢",
   "bundle": "_2",
   "painting": "aluomangshi_2",
-  "type": "spine"
+  "type": "spine",
+  "theme": "梦幻乐园",
+  "parts": [
+   "aluomangshi_2"
+  ]
  },
  {
   "ship": "阿芙乐尔",
@@ -19708,14 +20125,16 @@
   "name": "雷伊尔·贝号",
   "bundle": "",
   "painting": "leiyierbei",
-  "type": "static"
+  "type": "static",
+  "theme": ""
  },
  {
   "ship": "雷伊尔·贝号",
   "name": "偶像天使☆闪耀练习中！",
   "bundle": "_2",
   "painting": "leiyierbei_2",
-  "type": "static"
+  "type": "static",
+  "theme": "奇幻冒险"
  },
  {
   "ship": "雷根斯堡",
@@ -20234,13 +20653,6 @@
   ]
  },
  {
-  "ship": "马克斯·殷麦曼",
-  "name": "马克斯·殷麦曼",
-  "bundle": "",
-  "painting": "makesi",
-  "type": "spine"
- },
- {
   "ship": "马可·波罗",
   "name": "马可·波罗",
   "bundle": "",
@@ -20490,11 +20902,20 @@
   "theme": "新年和服"
  },
  {
-  "ship": "高梁",
-  "name": "高梁",
+  "ship": "骑士保罗",
+  "name": "骑士保罗",
   "bundle": "",
-  "painting": "gaoliang",
-  "type": "static"
+  "painting": "qishibaoluo",
+  "type": "static",
+  "theme": ""
+ },
+ {
+  "ship": "骑士保罗",
+  "name": "吧台下，避难中——",
+  "bundle": "_2",
+  "painting": "qishibaoluo_2",
+  "type": "static",
+  "theme": "女仆时间"
  },
  {
   "ship": "高雄",
@@ -20915,11 +21336,22 @@
  },
  {
   "ship": "黛朵",
-  "name": "多愁的BlsqueDoll",
+  "name": "多愁的BIsqueDoll",
   "bundle": "_2",
   "painting": "daiduo_2",
   "type": "static",
-  "theme": "宴会礼服"
+  "theme": ""
+ },
+ {
+  "ship": "黛朵",
+  "name": "白羽的祈祷",
+  "bundle": "_3",
+  "painting": "daiduo_3",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "daiduo_3"
+  ]
  },
  {
   "ship": "黛朵(μ兵装)",
@@ -21069,7 +21501,7 @@
   "ship": "？？？",
   "name": "？？？",
   "bundle": "",
-  "painting": "dosair",
+  "painting": "z46_alter",
   "type": "static",
   "theme": ""
  },

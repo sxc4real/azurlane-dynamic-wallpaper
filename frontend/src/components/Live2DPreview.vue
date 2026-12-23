@@ -52,8 +52,10 @@ let model = null
 let motionList = []
 let initW = 0
 let initH = 0
+let contentBounds = null
 let drag = null
 let currentLabel = ''
+let initialLabel = ''
 let interactionCtrl = null
 let forceLoop = null // null=按动作自带 Meta.Loop；true/false=强制循环/播一次
 let resumeOnFinish = false
@@ -74,6 +76,7 @@ let voicePick = null // {touch_head: cue, touch_1: cue, ...}
 let voiceMains = [] // 待机 main_* cue 列表
 let voiceWords = {} // 台词文本（headtouch/touch/touch2/login/home/main）
 let voiceAudio = null
+let shipL2dEntries = [] // 官方 ship_l2d.json 交互规则（空数组时回退内置默认）
 const subtitleText = ref('')
 // 台词 → 右侧面板文本框（父级在预览右侧面板展示，不再叠加在画布上）
 watch(subtitleText, (t) => emit('subtitle', t))
@@ -219,7 +222,7 @@ function updateHitOverlay() {
     return
   }
   try {
-    hitRects.value = WL.l2dHitAreaRects(model) || []
+    hitRects.value = WL.l2dHitAreaRects(model, shipL2dEntries) || []
   } catch (e) {
     hitRects.value = []
   }
@@ -237,6 +240,7 @@ function applyLayout() {
     offsetY: props.offsetY,
     alignX: a.x,
     alignY: a.y,
+    content: contentBounds,
   })
   model.scale.set(out.sx)
   model.position.set(out.x, out.y)
@@ -247,7 +251,7 @@ function onResize() {
   applyLayout()
 }
 
-function playMotion(label, record = true, forceLoopArg) {
+function playMotion(label, record = true, forceLoopArg, preserveParams = false) {
   if (!model || !motionList.length) return
   const findLabel = (l) =>
     motionList.find((m) => m.label === l || (l && m.label.startsWith(l + '_')))
@@ -270,12 +274,14 @@ function playMotion(label, record = true, forceLoopArg) {
   if (!target) return
   try {
     const im = model.internalModel
-    // touch 互动动作不重置参数：碧蓝模型的机关/菜单面板由参数状态驱动
-    //（如 ParamrenwuTMD / Base_DecisionBox），重置会关掉面板，破坏“二次点击”层级。
-    // 只有切换主动画/Idle 时才重置，避免旧动作的部件/表情参数残留。
+    // 参数复位（使用 WL.resetL2DParams 操作真实 coreModel.getModel().parameters）：
+    // - 场景过渡切入目标 idleN（preserveParams=true）：仅复位待机框位置参数（清除上一阶段幽灵框），
+    //   保留 Param141 / Paramzhengti* 等过渡状态与换装参数；
+    // - 切换全新主动画或返回默认 idle:0（preserveParams=false）：全量复位；
+    // - touch_* 短反应：不复位任何参数。
     const isTouch = /^touch/i.test(label || '')
-    if (im?.parameters && !isTouch) {
-      im.parameters.values.set(im.parameters.defaultValues)
+    if (!isTouch) {
+      WL.resetL2DParams(model, preserveParams)
     }
     // 动作被强制循环后，当前动作的 NORMAL 优先级不会复位，同优先级的新动作会被库拒绝
     //（MotionState.reserve: priority <= currentPriority 直接 return false）。
@@ -322,7 +328,7 @@ async function load() {
   app.ticker.add(() => {
     if (!props.showHitAreas || !model) return
     try {
-      const rects = WL.l2dHitAreaRects(model) || []
+      const rects = WL.l2dHitAreaRects(model, shipL2dEntries) || []
       const key = rects
         .map((r) => `${r.label}|${Math.round(r.rect.x)},${Math.round(r.rect.y)},${Math.round(r.rect.w)},${Math.round(r.rect.h)}`)
         .join(';')
@@ -358,6 +364,8 @@ async function load() {
     motionManager.groups.idle = '__none__'
     motionManager.on('motionStart', (group, index) => {
       const m = motionManager.motionGroups?.[group]?.[index]
+      // 修复碧蓝部分 motion3.json 中 Parameter/PartOpacity 混排导致的曲线被静默跳过
+      if (m) WL.normalizeL2DMotion(m)
       // 循环与否优先按动作自带 Meta.Loop（如 touch_idle1 是 1.2s 短循环渐进动画）；
       // forceLoop 仅用于拖拽（拖动期间循环）和 home（入场播一次）。
       const autoLoop = !!(m && m._motionData && m._motionData.loop)
@@ -385,13 +393,56 @@ async function load() {
         resumeOnFinish = false
         entryPlan = null
         trace(`⏎ 动作播完 → 自动切回待机 ${currentLabel || '无'}`)
-        if (currentLabel) playMotion(currentLabel)
+        // 过渡动作播完切入目标 idleN 时保留过渡参数，防止状态链断开（如 kongxiang_2 Param141）
+        if (currentLabel) playMotion(currentLabel, true, undefined, true)
       }
     })
   }
-  // 记录加载时的稳定模型尺寸，作为基础缩放基准
+  // 记录加载时的稳定模型尺寸与可见内容包围盒，作为统一缩放基准（与 Spine 同步）
   initW = model.width
   initH = model.height
+  contentBounds = WL.measureL2DContent(model)
+  // 用同上下文 alpha 像素扫描精准剔除画布内透明留白与羽化边（先留出出血余量防裁切贴边），
+  // 再重新应用 Cover 布局，保证横屏 Live2D 与 Spine 均 100% 铺满视口。
+  try {
+    const bw = Math.max(1, contentBounds ? contentBounds.width : initW)
+    const bh = Math.max(1, contentBounds ? contentBounds.height : initH)
+    const cw = wrapRef.value?.clientWidth || 0
+    const ch = wrapRef.value?.clientHeight || 0
+    if (cw > 0 && ch > 0 && bw / bh >= 1.25) {
+      const tmpCx = contentBounds ? contentBounds.centerX : 0
+      const tmpCy = contentBounds ? contentBounds.centerY : 0
+      const gl = app.renderer && app.renderer.gl
+      const factors = [0.65, 0.42]
+      for (let fi = 0; fi < factors.length && gl; fi++) {
+        const tmpSx = Math.min(cw / bw, ch / bh) * factors[fi]
+        model.scale.set(tmpSx)
+        model.position.set(cw / 2 - tmpCx * tmpSx, ch / 2 + tmpCy * tmpSx)
+        app.render()
+        const glW = gl.drawingBufferWidth, glH = gl.drawingBufferHeight
+        const rect = WL.scanOpaqueRect(gl, glW, glH, 200, 4, { minCoverage: 0.5 })
+        if (!rect) break
+        const clipped = rect.minX <= 1 || rect.maxX >= glW - 2 || rect.minY <= 1 || rect.maxY >= glH - 2
+        if (clipped) {
+          // 仍贴边说明存在超大黑边遮罩（如 nuomandi_2 的 jiezhihuan*）：放弃覆盖，保留逻辑画布框
+          if (fi < factors.length - 1) continue
+          break
+        }
+        const dprX = glW / Math.max(1, cw)
+        const dprY = glH / Math.max(1, ch)
+        const sMinX = rect.minX / dprX, sMaxX = rect.maxX / dprX
+        const sMinY = rect.minY / dprY, sMaxY = rect.maxY / dprY
+        const nw = (sMaxX - sMinX) / tmpSx
+        const nh = (sMaxY - sMinY) / tmpSx
+        const ncx = ((sMinX + sMaxX) / 2 - model.position.x) / tmpSx
+        const ncy = -((sMinY + sMaxY) / 2 - model.position.y) / tmpSx
+        if (nw > bw * 0.45 && nh > bh * 0.45) {
+          contentBounds = { width: nw, height: nh, centerX: ncx, centerY: ncy }
+        }
+        break
+      }
+    }
+  } catch (e) { /* 像素精修失败保留几何包围盒 */ }
   applyLayout()
   // 鼠标追踪：视线/头部跟随鼠标（pixi-live2d-display 的 model.focus 会按
   // 鼠标相对模型的方向驱动 ParamEyeBall/Angle/BodyAngle，与库内置行为一致）
@@ -404,11 +455,20 @@ async function load() {
     (want && motionList.some((m) => m.label === want))
       ? want
       : (hasIdle ? 'idle' : (motionList[0]?.label || ''))
+  initialLabel = currentLabel
   // 迎宾：进场先播一次 login（登入动作），播完自动切到 currentLabel；
   // 开场动画开关关闭时直接播待机，不播 login（与导出壁纸行为一致）
   entryPlan = hasLogin ? currentLabel : null
   await loadVoiceStatus()
   if (disposed) return
+  try {
+    const l2dCfg = await bridge.l2dConfig(props.skin.painting || '')
+    if (disposed) return
+    shipL2dEntries = Array.isArray(l2dCfg && l2dCfg.entries) ? l2dCfg.entries : []
+    if (shipL2dEntries.length) trace(`已加载官方 ship_l2d 规则：${shipL2dEntries.length} 条（skinId=${l2dCfg.skinId}）`)
+  } catch (e) {
+    shipL2dEntries = []
+  }
   if (hasLogin && props.intro) {
     playMotion('login', false, false)
     playVoice('login')
@@ -541,6 +601,29 @@ function idleRegionLabel(label) {
 function createInteraction() {
   if (interactionCtrl || !model) return
   interactionCtrl = WL.l2dInteraction(model, wrapRef.value, {
+    shipL2d: shipL2dEntries,
+    trace,
+    getCurrentIdle: () => currentLabel,
+    // 官方 action_trigger_active.idle 场景切换：先播过渡动作再落到目标 idleN，无过渡动作则直接切
+    // 还原游戏本体：仅固定部位（头/身/特殊）触发语音，TouchIdle 切换不重复播 main 台词
+    playScene: (action, idleIdx) => {
+      const sceneLabel = idleIdx > 0 ? 'idle' + idleIdx : 'idle'
+      const hasScene = motionList.some((x) => x.label === sceneLabel)
+      const finalTarget = hasScene ? sceneLabel : currentLabel
+      const keepParams = idleIdx > 0
+      entryPlan = null
+      if (action && /^touch_(head|body|special)$/i.test(action)) {
+        playVoice(action)
+      }
+      if (action && action !== sceneLabel && motionList.some((x) => x.label === action)) {
+        currentLabel = finalTarget
+        playMotion(action, false, false, true)
+      } else if (hasScene) {
+        playMotion(sceneLabel, true, true, keepParams)
+      } else if (action) {
+        playMotion(action, false, false, true)
+      }
+    },
     // 点击/拖拽的 touch_* 动作只播不记录，拖拽结束恢复的还是点之前的动作
     play: (label, fromDrag) => {
       const isDrag = /^touch_drag/i.test(label || '')
@@ -550,7 +633,6 @@ function createInteraction() {
         currentLabel = finalTarget // 记录为当前：反应播完后的落点
         const hasReaction = motionList.some((x) => x.label === label)
         entryPlan = null
-        playVoiceRandomMain() // 待机语音
         if (hasReaction && finalTarget !== label) {
           // 先播短反应（播一次，不记录），finish 后 resumeOnFinish 自动切到 finalTarget 保持
           trace(`点击 idle 区域 ${label} → 先播 ${label}，播完跳转 ${finalTarget} 保持`)
@@ -606,6 +688,7 @@ function onMove(e) {
     offsetY: oy,
     alignX: a.x,
     alignY: a.y,
+    content: contentBounds,
   })
   model.scale.set(out.sx)
   model.position.set(out.x, out.y)
@@ -660,48 +743,36 @@ onBeforeUnmount(() => {
 })
 
 function measureDrawableContent() {
-  const im = model?.internalModel
-  const drawables = im?.coreModel?.getModel?.()?.drawables
-  if (!drawables?.count) return null
-  let left = Infinity
-  let right = -Infinity
-  let top = Infinity
-  let bottom = -Infinity
-  for (let i = 0; i < drawables.count; i++) {
-    if (!(drawables.dynamicFlags[i] & 1) || drawables.opacities[i] <= 0) continue
-    const vertices = drawables.vertexPositions[i]
-    if (!vertices) continue
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
-    for (let j = 0; j + 1 < vertices.length; j += 2) {
-      const x = vertices[j]
-      const y = vertices[j + 1]
-      if (!Number.isFinite(x) || !Number.isFinite(y)) continue
-      minX = Math.min(minX, x)
-      maxX = Math.max(maxX, x)
-      minY = Math.min(minY, y)
-      maxY = Math.max(maxY, y)
-    }
-    // 过滤掉全屏背景大四边形/异常巨大特效（尺寸大且顶点数极少）
-    const w = maxX - minX
-    const h = maxY - minY
-    const vertexCount = vertices.length / 2
-    if ((w > 50 || h > 50) && vertexCount <= 16) continue
-    left = Math.min(left, minX)
-    right = Math.max(right, maxX)
-    top = Math.min(top, minY)
-    bottom = Math.max(bottom, maxY)
-  }
-  if (!Number.isFinite(left) || right <= left || bottom <= top) return null
-  const ppu = im.pixelsPerUnit || 1
-  return {
-    width: (right - left) * ppu,
-    height: (bottom - top) * ppu,
-    centerX: ((left + right) / 2) * ppu,
-    centerY: ((top + bottom) / 2) * ppu,
-  }
+  return WL.measureL2DContent(model)
 }
 
 defineExpose({
+  resetToIdle: () => {
+    if (!model || !motionList.length) return
+    if (voiceAudio) {
+      voiceAudio.pause()
+      voiceAudio.close && voiceAudio.close()
+      voiceAudio = null
+    }
+    subtitleText.value = ''
+    entryPlan = null
+    if (interactionCtrl && typeof interactionCtrl.resetParams === 'function') {
+      interactionCtrl.resetParams()
+    }
+    WL.resetL2DParams(model, false)
+    const target =
+      initialLabel && motionList.some((m) => m.label === initialLabel)
+        ? initialLabel
+        : (motionList.find((m) => /^idle$/i.test(m.label))?.label ||
+          motionList.find((m) => m.label === 'home')?.label ||
+          motionList[0]?.label ||
+          '')
+    if (target) {
+      playMotion(target, true, true, false)
+      trace(`↺ 一键重置 → 回到初始待机 ${target}`)
+    }
+    updateHitOverlay()
+  },
   capture: () => {
     try {
       return canvasRef.value ? canvasRef.value.toDataURL('image/png') : null
@@ -833,5 +904,15 @@ defineExpose({
 .l2d-hit-idle {
   background: rgba(255, 170, 80, 0.25);
   border-color: rgba(255, 200, 120, 0.9);
+}
+
+.l2d-hit-idle-reset {
+  background: rgba(50, 220, 175, 0.24);
+  border-color: rgba(90, 255, 210, 0.95);
+}
+
+.l2d-hit-click {
+  background: rgba(70, 210, 235, 0.24);
+  border-color: rgba(120, 230, 250, 0.9);
 }
 </style>

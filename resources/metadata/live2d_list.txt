@@ -3,6 +3,7 @@ abeikelongbi_3_hx
 adaerbote_2
 adaerbote_3
 aerbien_3
+aerbien_5
 aersasi_2
 aersasi_3
 aidang_2
@@ -132,6 +133,7 @@ kelifulan_3
 kelifulan_8
 kewei_4
 kewei_6
+kongxiang_2
 kubo_2
 kuersike_2
 lafei
@@ -171,6 +173,7 @@ naximofu_2
 nengdai_2
 nengdai_3
 ninghai_4
+nuomandi_2
 ougen_5
 ougen_6
 ougen_6_hx

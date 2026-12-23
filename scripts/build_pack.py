@@ -97,6 +97,7 @@ def main() -> int:
         "templates": INTERNAL / "templates",
         "frontend dist": INTERNAL / "frontend" / "dist",
         "vendor spine": INTERNAL / "frontend" / "dist" / "vendor" / "spine-webgl-3.8.js",
+        "vendor spine 4.3": INTERNAL / "frontend" / "dist" / "vendor" / "spine-webgl-4.3.js",
         "vendor l2d core": INTERNAL / "frontend" / "dist" / "vendor" / "live2dcubismcore.min.js",
         "references l2d": INTERNAL / "references" / "UnityPyLive2DExtractor" / "UnityPyLive2DExtractor",
         "references azur-paint": INTERNAL / "references" / "azur-paint" / "main2.py",

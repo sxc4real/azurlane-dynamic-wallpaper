@@ -253,8 +253,8 @@ def pick_cue(ship_id: int, base: str, painting: str | None = None) -> str | None
 def export_voice(ship_id: int, dest_dir: Path, painting: str | None = None) -> dict | None:
     """复制互动语音（pick + main_*）到壁纸项目 assets/voice，返回运行时配置。
 
-    返回 {"dir": "assets/voice", "pick": {base: cue}, "mains": [cue...]}；无语音返回 None。
-    painting 传当前皮肤：按语音映射表取该皮肤专属语音。
+    返回 {"dir": "assets/voice", "pick": {base: cue}, "mains": [cue...], "words": {...}}；无语音返回 None。
+    painting 传当前皮肤：按语音映射表取该皮肤专属语音与台词文本。
     """
     import shutil
     cues = set(voice_cues(ship_id))
@@ -271,7 +271,8 @@ def export_voice(ship_id: int, dest_dir: Path, painting: str | None = None) -> d
         src = cue_file(ship_id, cue)
         if src.exists():
             shutil.copy2(src, dest_dir / src.name)
-    return {"dir": "assets/voice", "pick": pick, "mains": mains}
+    words = words_for(painting) if painting else {}
+    return {"dir": "assets/voice", "pick": pick, "mains": mains, "words": words}
 
 
 def _vgmstream(args: list[str]) -> str:

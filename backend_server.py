@@ -14,8 +14,13 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+BOOT_ID = uuid.uuid4().hex[:12]
+CURRENT_PORT = 8766
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -565,6 +570,200 @@ ALIGN_MAP = {
 }
 
 
+def _extract_js_literal(html: str, pattern: str, default: str = "null") -> str:
+    m = re.search(pattern, html, re.S)
+    return m.group(1).strip() if m else default
+
+
+def _build_dual_l2d_payload(l2d_html: str) -> dict:
+    """从单形态 Live2D index.html 提取配置并补齐 live2d/ 资源前缀（零 iframe 顶层加载）。"""
+    cfg = json.loads(_extract_js_literal(l2d_html, r"window\.__L2D_CONFIG\s*=\s*(\{.+?\});(?=\s*</script>)", "{}"))
+    if cfg.get("model") and not str(cfg["model"]).startswith("live2d/"):
+        cfg["model"] = "live2d/" + str(cfg["model"]).lstrip("/")
+    voice = json.loads(_extract_js_literal(l2d_html, r"window\.__L2D_VOICE\s*=\s*(.+?);(?=\s*</script>)", "null"))
+    if isinstance(voice, dict) and voice.get("dir") and not str(voice["dir"]).startswith("live2d/"):
+        voice["dir"] = "live2d/" + str(voice["dir"]).lstrip("/")
+    ship_cfg = json.loads(_extract_js_literal(l2d_html, r"window\.__L2D_SHIP_CFG\s*=\s*(\{.+?\});(?=\s*</script>)", "{}"))
+    title = json.loads(_extract_js_literal(l2d_html, r"window\.__L2D_TITLE\s*=\s*(\".*?\");(?=\s*</script>)", '""'))
+    init_raw = _extract_js_literal(l2d_html, r"window\.__L2D_INIT\s*=\s*(\{.+?\});(?=\s*</script>)", "{}")
+    # 把 JS 对象字面量键名补成合法 JSON
+    init_json_txt = re.sub(r"([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:", r'\1"\2":', init_raw)
+    init_obj = json.loads(init_json_txt)
+    return {
+        "config": cfg,
+        "voice": voice,
+        "shipCfg": ship_cfg,
+        "title": title,
+        "init": init_obj,
+    }
+
+
+def _extract_bg_css(html: str) -> str:
+    m = re.search(r"#bg-layer\s*\{[^}]*z-index:\s*0;\s*([^}]+)\}", html, re.S)
+    return m.group(1).strip() if m else ""
+
+
+def _write_spine_boot_js(spine_dir: Path) -> str:
+    """把 spine/index.html 的主脚本拆成 spine/spine-boot.js，并给 assets/ 加上 spine/ 前缀。"""
+    spine_html = (spine_dir / "index.html").read_text(encoding="utf-8")
+    rt_match = re.search(r'<script src="(spine-webgl-[^"]+\.js)"></script>', spine_html)
+    runtime_file = rt_match.group(1) if rt_match else "spine-webgl-3.8.js"
+    scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", spine_html, re.S)
+    if not scripts:
+        raise ValueError("未能从 Spine index.html 提取主脚本")
+    main_js = scripts[-1]
+    # 仅给路径字面量 "assets/ 补上 spine/ 前缀（涵盖贴图、背景图、语音目录）
+    main_js = main_js.replace('"assets/', '"spine/assets/')
+    (spine_dir / "spine-boot.js").write_text(main_js, encoding="utf-8")
+    return runtime_file
+
+
+def _export_dual_project(
+    primary_skin: dict,
+    dual_forms: list[dict],
+    opts: dict,
+) -> str:
+    """导出双形态壁纸项目（顶层零 iframe 单页 + live2d/ 与 spine/ 资源，WE 面板带「形态」切换）。"""
+    import tempfile
+
+    from core.wallpaper import (
+        PREVIEW_NAME,
+        layout_storage_key,
+        project_dir_name,
+        project_json,
+        render_template,
+    )
+
+    by_type: dict[str, tuple[dict, dict, dict]] = {}
+    for item in dual_forms:
+        if not isinstance(item, dict):
+            continue
+        f_ship = str(item.get("ship") or primary_skin.get("ship") or "")
+        f_bundle = str(item.get("bundle") or "")
+        f_name = item.get("name")
+        f_skin = resolve_skin(f_ship, f_bundle, f_name)
+        if not f_skin:
+            continue
+        f_type = str(f_skin.get("type") or "")
+        if f_type not in ("live2d", "spine"):
+            continue
+        f_asset = local_skin_asset(f_ship, f_bundle, f_name)
+        if not f_asset:
+            continue
+        by_type[f_type] = (f_skin, f_asset, item)
+
+    if "live2d" not in by_type or "spine" not in by_type:
+        raise ValueError("双形态资源不完整")
+
+    base_name = str(opts.get("dualBaseName") or primary_skin.get("name") or "").strip()
+    if not base_name:
+        base_name = re.sub(
+            r"\s*[（(]\s*(?:动态|L2D|特殊|Spine|Live2D)\s*[)）]\s*$",
+            "",
+            str(primary_skin.get("name") or ""),
+            flags=re.IGNORECASE,
+        ).strip() or str(primary_skin.get("name") or "wallpaper")
+    ship = str(primary_skin.get("ship") or "")
+    title = f"{ship} · {base_name}"
+    default_form = "spine" if str(primary_skin.get("type") or "") == "spine" else "live2d"
+
+    out_root = ROOT / "resources" / "wallpapers"
+    out_root.mkdir(parents=True, exist_ok=True)
+    proj = out_root / project_dir_name(ship, base_name)
+    proj.mkdir(parents=True, exist_ok=True)
+
+    child_props: dict[str, dict] = {}
+    try:
+        for f_type in ("live2d", "spine"):
+            f_skin, f_asset, f_cfg = by_type[f_type]
+            exporter_id = "wallpaper_live2d" if f_type == "live2d" else "wallpaper_spine"
+            exporter = registry.get("exporters", exporter_id)
+            if exporter is None:
+                raise ValueError(f"导出插件未注册: {exporter_id}")
+            is_primary = f_type == default_form
+            f_opts = {
+                "root": str(ROOT),
+                "bg": opts.get("bg", "monet"),
+                "bgColor": opts.get("bgColor"),
+                "scale": int(f_cfg.get("scale", opts.get("scale", 100)) or 100),
+                "offsetX": int(f_cfg.get("offsetX", opts.get("offsetX", 0)) or 0),
+                "offsetY": int(f_cfg.get("offsetY", opts.get("offsetY", 0)) or 0),
+                "alignment": ALIGN_MAP.get(str(f_cfg.get("alignment", opts.get("alignment", "center"))), 0),
+                "animation": opts.get("animation", "") if is_primary else "",
+                "animations": (opts.get("animations") or []) if is_primary else [],
+                "voice": bool(opts.get("voice", True)),
+                "subtitle": bool(opts.get("subtitle", True)),
+                "intro": bool(opts.get("intro", True)),
+                "interact": bool(opts.get("interact", True)),
+                "track": bool(opts.get("track", True)),
+                "showHitAreas": bool(opts.get("showHitAreas", False)),
+            }
+            with tempfile.TemporaryDirectory(dir=str(out_root)) as tmp_dir:
+                sub_proj = Path(exporter.export({**f_skin, "asset": f_asset}, f_opts, tmp_dir))
+                shutil.move(str(sub_proj), str(proj / f_type))
+            pj_path = proj / f_type / "project.json"
+            if pj_path.is_file():
+                try:
+                    data = json.loads(pj_path.read_text(encoding="utf-8"))
+                    child_props[f_type] = ((data.get("general") or {}).get("properties") or {})
+                except Exception:  # noqa: BLE001
+                    child_props[f_type] = {}
+
+        # 顶层零 iframe 启动数据：Live2D payload + Spine boot 脚本
+        l2d_html = (proj / "live2d" / "index.html").read_text(encoding="utf-8")
+        spine_html = (proj / "spine" / "index.html").read_text(encoding="utf-8")
+        l2d_payload = _build_dual_l2d_payload(l2d_html)
+        l2d_bg_css = _extract_bg_css(l2d_html)
+        spine_bg_css = _extract_bg_css(spine_html)
+        spine_runtime_file = _write_spine_boot_js(proj / "spine")
+        form_storage_key = layout_storage_key(by_type[default_form][0], "dual_form")
+
+        # 顶层封面兜底：复制默认形态子项目的 preview.jpg
+        src_preview = proj / default_form / PREVIEW_NAME
+        if src_preview.is_file() and not (proj / PREVIEW_NAME).is_file():
+            shutil.copy2(src_preview, proj / PREVIEW_NAME)
+
+        # 顶层属性：默认形态布局值 + 合并两形态实际启用的开关
+        l2d_p = child_props.get("live2d") or {}
+        sp_p = child_props.get("spine") or {}
+        p_cfg = by_type[default_form][2]
+        pj = project_json(
+            title,
+            scale=int(p_cfg.get("scale", opts.get("scale", 100)) or 100),
+            offset_x=int(p_cfg.get("offsetX", opts.get("offsetX", 0)) or 0),
+            offset_y=int(p_cfg.get("offsetY", opts.get("offsetY", 0)) or 0),
+            alignment=ALIGN_MAP.get(str(p_cfg.get("alignment", opts.get("alignment", "center"))), 0),
+            l2d=True,
+            spine=True,
+            voice=("voice" in l2d_p) or ("voice" in sp_p),
+            subtitle=("showsubtitle" in l2d_p) or ("showsubtitle" in sp_p),
+            intro=("playintro" in l2d_p) or ("playintro" in sp_p),
+            interact=("interact" in l2d_p) or ("interact" in sp_p),
+            track=("mousetrack" in l2d_p),
+            dual=True,
+            dual_default=default_form,
+        )
+        (proj / "project.json").write_text(
+            json.dumps(pj, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        html = render_template(
+            "wallpaper_dual.html",
+            TITLE=title,
+            DEFAULT_FORM_JSON=json.dumps(default_form, ensure_ascii=False),
+            FORM_STORAGE_KEY_JSON=json.dumps(form_storage_key, ensure_ascii=False),
+            L2D_BG_CSS_JSON=json.dumps(l2d_bg_css, ensure_ascii=False),
+            SPINE_BG_CSS_JSON=json.dumps(spine_bg_css, ensure_ascii=False),
+            SPINE_RUNTIME_FILE_JSON=json.dumps(spine_runtime_file, ensure_ascii=False),
+            L2D_PAYLOAD_JSON=json.dumps(l2d_payload, ensure_ascii=False),
+        )
+        (proj / "index.html").write_text(html, encoding="utf-8")
+        return str(proj)
+    except Exception:
+        shutil.rmtree(proj, ignore_errors=True)
+        raise
+
+
 def _export_project(ship: str, bundle: str, name: str | None, options: dict) -> str:
     """生成 WE 壁纸项目，返回项目目录。"""
     skin = resolve_skin(ship, bundle, name)
@@ -576,42 +775,51 @@ def _export_project(ship: str, bundle: str, name: str | None, options: dict) -> 
     stype = skin.get("type", "")
     if stype not in ("spine", "live2d", "static"):
         raise ValueError(f"皮肤类型 {stype} 不支持导出壁纸")
-    exporter = registry.get(
-        "exporters",
-        {
-            "spine": "wallpaper_spine",
-            "live2d": "wallpaper_live2d",
-            "static": "wallpaper_static",
-        }[stype],
-    )
-    if exporter is None:
-        raise ValueError("导出插件未注册")
     opts = options or {}
-    try:
-        proj = exporter.export(
-            {**skin, "asset": asset},
+    dual_forms = opts.get("dualForms")
+    proj: str | None = None
+    if stype in ("spine", "live2d") and isinstance(dual_forms, list) and len(dual_forms) >= 2:
+        try:
+            proj = _export_dual_project({**skin, "asset": asset}, dual_forms, opts)
+        except Exception as e:  # noqa: BLE001
+            raise ValueError(f"双形态导出失败: {e}") from e
+    if proj is None:
+        exporter = registry.get(
+            "exporters",
             {
-                "root": str(ROOT),
-                "bg": opts.get("bg", "monet"),
-                "bgColor": opts.get("bgColor"),
-                "scale": int(opts.get("scale", 100) or 100),
-                "offsetX": int(opts.get("offsetX", 0) or 0),
-                "offsetY": int(opts.get("offsetY", 0) or 0),
-                "alignment": ALIGN_MAP.get(str(opts.get("alignment", "center")), 0),
-                "animation": opts.get("animation", ""),
-                "animations": opts.get("animations") or [],
-                # L2D / Spine 共同的面板开关（前端导出选项透传，预览页勾选的状态同步到 WE 侧默认值）
-                "voice": bool(opts.get("voice", True)),
-                "intro": bool(opts.get("intro", True)),
-                "interact": bool(opts.get("interact", True)),
-                "track": bool(opts.get("track", True)),
-                # Spine 专属：显示交互区域（预览页打开则 WE 默认也打开）
-                "showHitAreas": bool(opts.get("showHitAreas", False)),
-            },
-            str(ROOT / "resources" / "wallpapers"),
+                "spine": "wallpaper_spine",
+                "live2d": "wallpaper_live2d",
+                "static": "wallpaper_static",
+            }[stype],
         )
-    except Exception as e:  # noqa: BLE001
-        raise ValueError(f"导出失败: {e}") from e
+        if exporter is None:
+            raise ValueError("导出插件未注册")
+        try:
+            proj = exporter.export(
+                {**skin, "asset": asset},
+                {
+                    "root": str(ROOT),
+                    "bg": opts.get("bg", "monet"),
+                    "bgColor": opts.get("bgColor"),
+                    "scale": int(opts.get("scale", 100) or 100),
+                    "offsetX": int(opts.get("offsetX", 0) or 0),
+                    "offsetY": int(opts.get("offsetY", 0) or 0),
+                    "alignment": ALIGN_MAP.get(str(opts.get("alignment", "center")), 0),
+                    "animation": opts.get("animation", ""),
+                    "animations": opts.get("animations") or [],
+                    # L2D / Spine 共同的面板开关（前端导出选项透传，预览页勾选的状态同步到 WE 侧默认值）
+                    "voice": bool(opts.get("voice", True)),
+                    "subtitle": bool(opts.get("subtitle", True)),
+                    "intro": bool(opts.get("intro", True)),
+                    "interact": bool(opts.get("interact", True)),
+                    "track": bool(opts.get("track", True)),
+                    # Spine 专属：显示交互区域（预览页打开则 WE 默认也打开）
+                    "showHitAreas": bool(opts.get("showHitAreas", False)),
+                },
+                str(ROOT / "resources" / "wallpapers"),
+            )
+        except Exception as e:  # noqa: BLE001
+            raise ValueError(f"导出失败: {e}") from e
     # 封面：前端截取的完整立绘帧优先写成 preview.jpg（背景由后端按导出样式重绘），
     # 保证 WE 封面就是完整立绘。失败时保留导出器生成的兜底封面，绝不留缺失引用。
     preview_data = opts.get("previewImage")
@@ -995,6 +1203,15 @@ def download_skin(skin: dict, cancel_event: threading.Event | None = None) -> di
     return result
 
 
+def l2d_config(painting: str) -> dict:
+    """查询某 Live2D 皮肤的官方 ship_l2d 交互配置。"""
+    try:
+        from core import l2d_cfg
+        return {"ok": True, **l2d_cfg.ship_l2d_for(painting)}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": str(e)[:120], "skinId": None, "entries": []}
+
+
 def voice_status(painting: str) -> dict:
     """查询某皮肤对应船的语音状态：shipId、是否已下载、cue 列表。
 
@@ -1188,11 +1405,19 @@ class Handler(BaseHTTPRequestHandler):
             if self.path.startswith("/api/events"):
                 self._stream_events()
                 return
-            if self.path.startswith("/api/health"):            self._send(200, {"ok": True, "plugins": registry.summary()})
+            if self.path.startswith("/api/health"):
+                self._send(200, {
+                    "ok": True,
+                    "boot_id": BOOT_ID,
+                    "dev_mode": not getattr(sys, "frozen", False),
+                    "plugins": registry.summary(),
+                })
             elif self.path.startswith("/api/library/downloaded"):
                 self._send(200, {"ok": True, "skins": downloaded_with_painting()})
             elif self.path.startswith("/api/voice/status"):
                 self._send(200, voice_status(self._query("painting", "")))
+            elif self.path.startswith("/api/l2d/config"):
+                self._send(200, l2d_config(self._query("painting", "")))
             elif self.path.startswith("/api/config"):
                 self._send(200, get_config())
             else:
@@ -1336,6 +1561,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, open_wallpapers_dir())
             elif self.path.startswith("/api/library/clean-exports"):
                 self._send(200, clean_exports())
+            elif self.path.startswith("/api/system/restart"):
+                self._send(200, restart_dev_services())
             else:
                 self._send(404, {"ok": False, "error": "not found"})
         except Exception as e:  # noqa: BLE001
@@ -1346,6 +1573,94 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+def _resolve_dev_python(console: bool = False) -> Path:
+    """开发模式优先使用 .venv/pyvenv.cfg 指向的宿主 python/pythonw.exe。"""
+    names = ("python.exe", "pythonw.exe") if console else ("pythonw.exe", "python.exe")
+    cfg = ROOT / ".venv" / "pyvenv.cfg"
+    if cfg.is_file():
+        try:
+            for line in cfg.read_text(encoding="utf-8", errors="ignore").splitlines():
+                k, sep, v = line.partition("=")
+                if sep and k.strip().lower() == "home":
+                    for name in names:
+                        cand = Path(v.strip()) / name
+                        if cand.is_file():
+                            return cand
+        except OSError:
+            pass
+    rels = (".venv/Scripts/python.exe", ".venv/Scripts/pythonw.exe") if console else (".venv/Scripts/pythonw.exe", ".venv/Scripts/python.exe")
+    for rel in rels:
+        cand = ROOT / rel
+        if cand.is_file():
+            return cand
+    return Path(sys.executable)
+
+
+def restart_dev_services() -> dict:
+    """开发模式下生成独立重启 bat，经 WMI Win32_Process.Create 完全脱离进程树重启 start_dev.bat。"""
+    if getattr(sys, "frozen", False):
+        return {"ok": False, "error": "仅源码开发模式支持一键重启"}
+    script = ROOT / "scripts" / "start_dev.py"
+    bat_start = ROOT / "start_dev.bat"
+    if not script.is_file() or not bat_start.is_file():
+        return {"ok": False, "error": "未找到 scripts/start_dev.py 或 start_dev.bat"}
+
+    py = _resolve_dev_python(console=True)
+    import tempfile
+
+    tag = hashlib.md5(str(ROOT).encode("utf-8")).hexdigest()[:10]
+    tmp_dir = Path(tempfile.gettempdir())
+    restart_bat = tmp_dir / f"azl_restart_{tag}.bat"
+    restart_log = tmp_dir / f"azl_restart_{tag}.log"
+    lines = [
+        "@echo off",
+        "chcp 65001 >nul",
+        "title AzurLane Wallpaper - Restarting...",
+        f'cd /d "{ROOT}"',
+        f'echo [%date% %time%] restart start > "{restart_log}"',
+        "echo [restart] Waiting for current response...",
+        "ping -n 2 127.0.0.1 >nul",
+        "echo [restart] Stopping old dev stack...",
+        f'"{py}" "{script}" --stop >> "{restart_log}" 2>&1',
+        f'echo [%date% %time%] stop rc=%errorlevel% >> "{restart_log}"',
+        "ping -n 2 127.0.0.1 >nul",
+        "echo [restart] Starting start_dev.bat...",
+        f'start "" /D "{ROOT}" "{bat_start}"',
+        f'echo [%date% %time%] launched start_dev.bat rc=%errorlevel% >> "{restart_log}"',
+        "exit /b 0",
+        "",
+    ]
+    restart_bat.write_bytes("\r\n".join(lines).encode("utf-8"))
+
+    def _launch() -> None:
+        time.sleep(0.3)
+        try:
+            # 经 WMI Win32_Process.Create 创建的进程父节点为 WmiPrvSE.exe，
+            # 彻底脱离 launcher/backend 进程树，避免 --stop 的 taskkill /T 误杀重启脚本本身。
+            cmd_line = f'cmd.exe /c "{restart_bat}"'.replace("'", "''")
+            cwd_ps = str(ROOT).replace("'", "''")
+            ps = (
+                "Invoke-CimMethod -ClassName Win32_Process -MethodName Create "
+                f"-Arguments @{{CommandLine='{cmd_line}'; CurrentDirectory='{cwd_ps}'}} "
+                "| Out-Null"
+            )
+            no_win = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+            subprocess.run(
+                ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=15,
+                creationflags=no_win,
+            )
+        except Exception as e:  # noqa: BLE001
+            logger.exception("WMI launch restart bat failed: %s", e)
+
+    threading.Thread(target=_launch, daemon=True).start()
+    return {"ok": True, "mode": "wmi-bat", "script": str(restart_bat), "log": str(restart_log)}
+
+
 def main(port: int = 8766) -> None:
     """启动后端 API 服务。
 
@@ -1353,6 +1668,8 @@ def main(port: int = 8766) -> None:
     因此这里**不再**从 sys.argv 读端口（之前会被启动参数意外覆盖，
     导致前端连不上后端）。
     """
+    global CURRENT_PORT
+    CURRENT_PORT = int(port)
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"backend API listening on http://127.0.0.1:{port}")
     logger.info("backend API listening on http://127.0.0.1:%s", port)

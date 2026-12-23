@@ -46,6 +46,7 @@ def _vendor_file(name: str) -> Path:
 
 
 SPINE_RUNTIME = _vendor_file("spine-webgl-3.8.js")
+SPINE_RUNTIME_43 = _vendor_file("spine-webgl-4.3.js")
 L2D_CORE = _vendor_file("live2dcubismcore.min.js")
 
 # 与 wallpaper-layout.js 的 ALIGN_ORDER / project.json combo 选项顺序一致
@@ -382,10 +383,13 @@ def project_json(
     animation: str = "",
     l2d: bool = False,
     voice: bool = True,
+    subtitle: bool = True,
     intro: bool = True,
     interact: bool = True,
     track: bool = True,
     spine: bool = False,
+    dual: bool = False,
+    dual_default: str = "live2d",
 ) -> dict:
     # 语义与预览一致：scale 为百分比（100 = 自适应），偏移为画布宽/高百分比
     scale_ctl = int(_clamp(scale, 20, 800))
@@ -442,6 +446,21 @@ def project_json(
         },
     }
 
+    if dual:
+        default_mode = "spine" if str(dual_default).lower() == "spine" else "live2d"
+        properties["formmode"] = {
+            "text": "形态",
+            "type": "combo",
+            "value": default_mode,
+            "options": [
+                {"label": "Live2D", "value": "live2d"},
+                {"label": "Spine", "value": "spine"},
+            ],
+            "editable": True,
+            "index": 12,
+            "order": 99,
+        }
+
     properties["adjustsize"] = bool_ctl("调整位置", False, 109, 9)
 
     # 动态壁纸专属目标帧率：WE 按壁纸路径保存覆盖值，首次属性推送时恢复。
@@ -455,10 +474,13 @@ def project_json(
     if l2d:
         if voice:
             properties["voice"] = bool_ctl("语音", True, 105, 5)
+            if subtitle:
+                properties["showsubtitle"] = bool_ctl("显示台词", True, 110, 10)
         if intro:
             properties["playintro"] = bool_ctl("开场动画", True, 106, 6)
         if interact:
             properties["interact"] = bool_ctl("互动", True, 107, 7)
+            properties["showhitareas"] = bool_ctl("显示交互区域", False, 111, 11)
         if track:
             properties["mousetrack"] = bool_ctl("鼠标追踪", True, 108, 8)
 
@@ -468,10 +490,13 @@ def project_json(
     if spine:
         if voice:
             properties["voice"] = bool_ctl("语音", voice, 105, 5)
+            if subtitle:
+                properties["showsubtitle"] = bool_ctl("显示台词", subtitle, 110, 10)
         if intro:
             properties["playintro"] = bool_ctl("开场动画", intro, 106, 6)
         if interact:
             properties["interact"] = bool_ctl("互动", interact, 107, 7)
+            properties["showhitareas"] = bool_ctl("显示交互区域", False, 111, 11)
 
     return {
         "file": "index.html",

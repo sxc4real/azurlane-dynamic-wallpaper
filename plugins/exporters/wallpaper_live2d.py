@@ -49,6 +49,7 @@ class WallpaperLive2DExporter(ExporterPlugin):
         # WE 面板开关默认值：语音开、开场动画开、互动开、鼠标追踪开（用户在 WE 右侧面板可随时切换）。
         # 任一开关关闭 → 壁纸不引入对应功能与控件：语音关闭时也不复制语音文件。
         voice_on = bool(options.get("voice", True))
+        subtitle_on = bool(options.get("subtitle", True)) and voice_on
         intro_on = bool(options.get("intro", True))
         interact_on = bool(options.get("interact", True))
         track_on = bool(options.get("track", True))
@@ -63,15 +64,25 @@ class WallpaperLive2DExporter(ExporterPlugin):
                     voice_cfg = voice_mod.export_voice(ship_id, proj / "assets" / "voice", painting=painting)
             except Exception:  # noqa: BLE001
                 voice_cfg = None
+        # 官方 ship_l2d 交互配置（内嵌进壁纸 HTML，离线可用）
+        ship_l2d_cfg = {"skinId": None, "entries": []}
+        try:
+            from core import l2d_cfg as l2d_cfg_mod
+            ship_l2d_cfg = l2d_cfg_mod.ship_l2d_for(skin.get("painting", ""))
+        except Exception:  # noqa: BLE001
+            ship_l2d_cfg = {"skinId": None, "entries": []}
         html = render_template(
             "wallpaper_live2d.html",
             L2D_CONFIG_JSON=json.dumps(cfg, ensure_ascii=False),
             L2D_VOICE_JSON=json.dumps(voice_cfg, ensure_ascii=False) if voice_cfg else "null",
+            L2D_SHIP_CFG_JSON=json.dumps(ship_l2d_cfg, ensure_ascii=False),
+            L2D_TITLE_JSON=json.dumps(f"{skin['ship']} · {skin['name']}", ensure_ascii=False),
             BG_CSS=bg_css_for_skin(
                 skin, options.get("root"), options.get("bg", "monet"), options.get("bgColor")
             ),
             L2D_ANIM=options.get("animation", "") or "",
             VOICE="true" if voice_on else "false",
+            SUBTITLE="true" if subtitle_on else "false",
             INTRO="true" if intro_on else "false",
             INTERACT="true" if interact_on else "false",
             TRACK="true" if track_on else "false",
@@ -89,6 +100,7 @@ class WallpaperLive2DExporter(ExporterPlugin):
                     alignment=options.get("alignment", 0),
                     l2d=True,
                     voice=voice_on,
+                    subtitle=subtitle_on,
                     intro=intro_on,
                     interact=interact_on,
                     track=track_on,

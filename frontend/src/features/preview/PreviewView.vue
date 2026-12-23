@@ -79,6 +79,15 @@
                 </div>
               </div>
               <span class="zoom-hint">缩放 {{ scale }}%</span>
+              <transition name="stage-sub-fade">
+                <div
+                  v-if="subtitleEnabled && l2dSubtitle && (currentSkin.type === 'live2d' || currentSkin.type === 'spine')"
+                  class="stage-subtitle-bar"
+                >
+                  <span class="stage-subtitle-who">{{ ship.name }}</span>
+                  <span class="stage-subtitle-text">{{ l2dSubtitle }}</span>
+                </div>
+              </transition>
             </div>
           </div>
 
@@ -86,15 +95,35 @@
             <div class="panel-title">皮肤</div>
             <div class="skin-strip">
               <div
-                v-for="(skin, i) in ship.skins"
-                :key="skin.key"
+                v-for="item in skinBarItems"
+                :key="item.key"
                 class="skin-chip"
-                :class="{ active: i === currentIndex }"
-                @click="currentIndex = i"
+                :class="{ active: item.indices.includes(currentIndex), 'is-dual': item.isDual }"
+                @click="selectSkinBarItem(item)"
               >
-                {{ skin.name }}
+                {{ item.label }}
+                <span v-if="item.isDual" class="dual-badge">双形态</span>
               </div>
             </div>
+
+            <template v-if="currentDualForms.length >= 2">
+              <div class="panel-title">形态切换</div>
+              <div class="mode-toggle">
+                <span
+                  v-for="form in currentDualForms"
+                  :key="form.skin.key"
+                  class="mode-pill"
+                  :class="{ active: form.index === currentIndex }"
+                  :title="form.skin.status === 'downloaded' ? `${form.typeLabel} · ${form.skin.name}` : `${form.typeLabel} · 未下载`"
+                  @click="currentIndex = form.index"
+                >
+                  {{ form.typeLabel }}{{ form.skin.status !== 'downloaded' ? ' (未下载)' : '' }}
+                </span>
+              </div>
+              <div v-if="currentDualForms.every((f) => f.skin && f.skin.asset)" class="bar-dim" style="font-size: 11px; margin-top: 4px">
+                导出时将自动打包双形态，可在 WE 面板切换
+              </div>
+            </template>
 
             <div class="panel-title">背景样式</div>
             <n-select v-model:value="bgStyle" :options="bgOptions" />
@@ -124,6 +153,9 @@
               <span class="mode-pill" :class="{ active: voiceEnabled }" :title="voiceEnabled ? '关闭互动语音与台词' : '开启互动语音与台词'" @click="toggleVoice">
                 {{ voiceEnabled ? '🔊 语音' : '🔇 语音' }}
               </span>
+              <span class="mode-pill" :class="{ active: subtitleEnabled }" :title="subtitleEnabled ? '隐藏壁纸下方台词' : '显示壁纸下方台词'" @click="toggleSubtitle">
+                {{ subtitleEnabled ? '💬 台词' : '💬 台词关' }}
+              </span>
             </div>
             <div v-if="currentSkin.type === 'live2d' || currentSkin.type === 'spine'" class="l2d-subtitle-box" :class="{ empty: !l2dSubtitle }">
               {{ l2dSubtitle || '点击角色互动，台词显示在这里' }}
@@ -140,6 +172,11 @@
                 :title="introOn ? '关闭开场动画' : '开启开场动画'"
                 @click="introOn = !introOn"
               >{{ introOn ? '🎬 开场' : '🎬 开场关' }}</span>
+              <span
+                class="mode-pill"
+                title="重置参数与表情，回到初始待机动画"
+                @click="resetPreviewToIdle"
+              >↺ 一键重置</span>
             </div>
 
             <div class="panel-title">多骨架分层</div>
@@ -234,7 +271,9 @@ import {
   NDrawer, NDrawerContent, NAlert,
 } from 'naive-ui'
 import { bridge } from '../../bridge'
-import { voiceEnabled, toggleVoice } from '../../utils/voice'
+import { voiceEnabled, toggleVoice, subtitleEnabled, toggleSubtitle } from '../../utils/voice'
+import { buildSkinBarItems, getDualFormsAt } from '../../utils/dualForm'
+import { loadSkinLayout, saveSkinLayout } from '../../utils/skinLayout'
 import SpinePreview from '../../components/SpinePreview.vue'
 import Live2DPreview from '../../components/Live2DPreview.vue'
 
@@ -266,6 +305,12 @@ const interactionMode = ref(false)
 const l2dSubtitle = ref('')
 const showHitAreas = ref(false)
 const introOn = ref(true)
+function resetPreviewToIdle() {
+  l2dSubtitle.value = ''
+  if (previewEl.value && typeof previewEl.value.resetToIdle === 'function') {
+    previewEl.value.resetToIdle()
+  }
+}
 const stageWrapRef = ref(null)
 const stageRef = ref(null)
 const previewEl = ref(null)
@@ -299,12 +344,42 @@ const bgOptions = [
 ]
 
 const currentSkin = computed(() => ship.value?.skins[currentIndex.value] || null)
+const skinBarItems = computed(() => buildSkinBarItems(ship.value?.skins))
+const currentDualForms = computed(() => getDualFormsAt(skinBarItems.value, currentIndex.value))
+function selectSkinBarItem(item) {
+  if (!item) return
+  if (item.indices.includes(currentIndex.value)) return
+  currentIndex.value = item.defaultIndex
+}
 // 切换皮肤时清空右侧面板台词，避免残留上一个皮肤的语音文本
 //（watch 注册时会立即求值一次 getter，必须放在 currentSkin 定义之后）
+let restoringLayout = false
 watch(
   () => currentSkin.value && currentSkin.value.key,
-  () => { l2dSubtitle.value = '' },
+  (key) => {
+    l2dSubtitle.value = ''
+    restoringLayout = true
+    const saved = loadSkinLayout(key)
+    scale.value = saved.scale
+    offsetX.value = saved.offsetX
+    offsetY.value = saved.offsetY
+    alignment.value = saved.alignment
+    restoringLayout = false
+  },
+  { immediate: true },
 )
+watch([scale, offsetX, offsetY, alignment], () => {
+  if (restoringLayout) return
+  const key = currentSkin.value && currentSkin.value.key
+  if (key) {
+    saveSkinLayout(key, {
+      scale: scale.value,
+      offsetX: offsetX.value,
+      offsetY: offsetY.value,
+      alignment: alignment.value,
+    })
+  }
+})
 
 const bgCss = ref('')
 const bgColors = ref([])
@@ -420,6 +495,30 @@ function exportCover() {
 }
 
 function exportOptions() {
+  const forms = currentDualForms.value
+  const dualReady = forms.length >= 2 && forms.every((f) => f.skin && f.skin.asset)
+  const dualItem = dualReady
+    ? skinBarItems.value.find((it) => it.isDual && it.indices.includes(currentIndex.value))
+    : null
+  const dualForms = dualReady
+    ? forms.map((f) => {
+        const isCurrent = f.index === currentIndex.value
+        const saved = isCurrent
+          ? { scale: scale.value, offsetX: offsetX.value, offsetY: offsetY.value, alignment: alignment.value }
+          : loadSkinLayout(f.skin.key)
+        return {
+          type: f.skin.type,
+          ship: f.skin.ship,
+          bundle: f.skin.bundle,
+          name: f.skin.name,
+          painting: f.skin.painting,
+          scale: saved.scale,
+          offsetX: saved.offsetX,
+          offsetY: saved.offsetY,
+          alignment: saved.alignment,
+        }
+      })
+    : undefined
   return {
     bg: bgStyle.value,
     bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
@@ -430,11 +529,13 @@ function exportOptions() {
     animation: animation.value,
     // 预览页当前开关状态 → WE 侧默认值（一键应用保留，不会被编辑导入历史值覆盖）
     voice: voiceEnabled.value,
+    subtitle: subtitleEnabled.value,
     intro: introOn.value,
     interact: true,
     showHitAreas: showHitAreas.value,
     previewImage: exportCover(),
     previewColors: bgColors.value,
+    ...(dualForms ? { dualForms, dualBaseName: dualItem ? dualItem.label : undefined } : {}),
   }
 }
 
@@ -542,6 +643,52 @@ async function doApply() {
   border-radius: 999px;
 }
 
+.stage-subtitle-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 12;
+  max-width: min(76%, 760px);
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: rgba(12, 16, 28, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(252, 252, 255, 0.96);
+  text-align: center;
+  line-height: 1.55;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.stage-subtitle-who {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.88);
+  vertical-align: 1px;
+}
+
+.stage-sub-fade-enter-active,
+.stage-sub-fade-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.stage-sub-fade-enter-from,
+.stage-sub-fade-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 6px);
+}
+
 .control-panel {
   border-left: 1px solid var(--line);
   background: rgba(250, 248, 245, 0.9);
@@ -550,6 +697,29 @@ async function doApply() {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.skin-chip.is-dual {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dual-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+  background: rgba(201, 168, 76, 0.2);
+  color: #8f6b1e;
+  border: 1px solid rgba(201, 168, 76, 0.42);
+}
+
+.skin-chip.active .dual-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 /* 右侧控制面板台词文本框 */

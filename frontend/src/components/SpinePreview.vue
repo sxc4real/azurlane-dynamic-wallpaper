@@ -50,6 +50,8 @@ const debugOn = ref(true)
 
 const canvasRef = ref(null)
 
+let sp = window.spine
+let spMajor = 3
 let gl = null
 let renderer = null
 let layers = []
@@ -59,6 +61,121 @@ let disposed = false
 let paused = false // keep-alive 切走（onDeactivated）时暂停渲染循环
 let boundsCache = null
 let drag = null
+
+// 运行时版本检测与隔离加载：Spine 3.8 保持在 window.spine；
+// Spine 4.3 经 IIFE 作用域隔离返回到 window.__spine43，避免覆盖 window.spine。
+function detectSkelMajor(buf) {
+  const bytes = new Uint8Array(buf, 0, Math.min(64, buf.byteLength))
+  let ascii = ''
+  for (let i = 0; i < bytes.length; i++) {
+    ascii += bytes[i] >= 32 && bytes[i] <= 126 ? String.fromCharCode(bytes[i]) : ' '
+  }
+  const m = ascii.match(/(\d+)\.\d+(?:\.\d+)?/)
+  return m ? parseInt(m[1], 10) : 3
+}
+
+function loadSpine43() {
+  if (window.__spine43) return Promise.resolve(window.__spine43)
+  if (!window.__spine43Promise) {
+    window.__spine43Promise = fetch('/vendor/spine-webgl-4.3.js')
+      .then((res) => {
+        if (!res.ok) throw new Error(`spine-webgl-4.3.js load failed: ${res.status}`)
+        return res.text()
+      })
+      .then((code) => {
+        const runtime = new Function(`${code}\nreturn spine;`)()
+        if (!runtime || !runtime.SkeletonBinary) {
+          throw new Error('spine-webgl-4.3.js invalid runtime export')
+        }
+        window.__spine43 = runtime
+        return runtime
+      })
+      .catch((err) => {
+        window.__spine43Promise = null
+        throw err
+      })
+  }
+  return window.__spine43Promise
+}
+
+function isV4() {
+  return spMajor >= 4
+}
+
+function createGLTexture(img, pma) {
+  if (isV4()) return new sp.GLTexture(gl, img, !!pma)
+  // 3.8：碧蓝 3.8 贴图本身是预乘 alpha（RGB ≤ alpha），必须原样上传；
+  // 设 true 会被浏览器再乘一次 alpha 导致半透明区域变暗。
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+  return new sp.webgl.GLTexture(gl, img)
+}
+
+function createSceneRenderer(canvas) {
+  if (isV4()) return new sp.SceneRenderer(canvas, gl, false)
+  return new sp.webgl.SceneRenderer(canvas, gl, false)
+}
+
+function createAtlas(atlasText, images) {
+  if (isV4()) {
+    const atlas = new sp.TextureAtlas(atlasText)
+    for (const page of atlas.pages) {
+      const img = images[page.name] || images[Object.keys(images)[0]]
+      if (img) page.setTexture(createGLTexture(img, page.pma))
+    }
+    return atlas
+  }
+  const texMap = {}
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+  for (const p of Object.keys(images)) texMap[p] = new sp.webgl.GLTexture(gl, images[p])
+  return new sp.TextureAtlas(atlasText, (page) => texMap[page] || null)
+}
+
+function setupPoseSlots(skel) {
+  if (isV4()) skel.setupPoseSlots()
+  else skel.setSlotsToSetupPose()
+}
+
+function updateWorld(skel, dt = 0) {
+  if (isV4()) {
+    if (dt) skel.update(dt)
+    skel.updateWorldTransform(sp.Physics.update)
+  } else {
+    skel.updateWorldTransform()
+  }
+}
+
+function getSlotAttachment(slot) {
+  return isV4() ? slot.appliedPose.attachment : slot.getAttachment()
+}
+
+function getSlotColor(slot) {
+  return isV4() ? slot.appliedPose.color : slot.color
+}
+
+function getTrackEntry(state, trackIndex) {
+  return isV4() ? state.getTrack(trackIndex) : state.getCurrent(trackIndex)
+}
+
+function newFloatArray(len) {
+  return isV4() ? new Float32Array(len) : sp.Utils.newFloatArray(len)
+}
+
+function computeAttachmentVertices(skel, slot, att, isRegion, len) {
+  const verts = newFloatArray(len)
+  if (isV4()) {
+    if (isRegion) att.computeWorldVertices(slot, att.getOffsets(slot.appliedPose), verts, 0, 2)
+    else att.computeWorldVertices(skel, slot, 0, len, verts, 0, 2)
+  } else {
+    if (isRegion) att.computeWorldVertices(slot.bone, verts, 0, 2)
+    else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
+  }
+  return verts
+}
+
+function drawSkeletonLayer(skel) {
+  if (isV4()) renderer.drawSkeleton(skel)
+  else renderer.drawSkeleton(skel, true)
+}
 // 远程交互区域数据（nagami 数据集 models/{asset}.json 的 hitAreas，游戏 prefab 提取）
 let remoteHitAreas = []
 // ---- Spine 互动状态机 ----
@@ -100,9 +217,10 @@ function parseAtlasPages(text) {
   return [...text.matchAll(/^([^\r\n]+\.png)\s*$/gm)].map((m) => m[1])
 }
 
-async function loadLayer(cfg) {
+async function loadLayer(cfg, prefetchedSkelBuf) {
   const base = assetUrl(props.skin.asset.dir)
   const atlasText = await (await fetch(`${base}/${cfg.atlas}`)).text()
+  if (disposed) return null
   const pages = parseAtlasPages(atlasText)
   const images = {}
   await Promise.all(
@@ -118,26 +236,22 @@ async function loadLayer(cfg) {
       })
     }),
   )
-  const texMap = {}
-  // Azur Lane 贴图本身是预乘 alpha（RGB ≤ alpha），必须原样上传；
-  // 若设 true 会被浏览器再乘一次 alpha，半透明像素整体变暗（灰线/黑块/光效发黑）。
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
-  for (const p of pages) texMap[p] = new spine.webgl.GLTexture(gl, images[p])
-
-  const atlas = new spine.TextureAtlas(atlasText, (page) => texMap[page] || null)
-  const loader = new spine.AtlasAttachmentLoader(atlas)
-  const skelBuf = await (await fetch(`${base}/${cfg.skel}`)).arrayBuffer()
-  const data = new spine.SkeletonBinary(loader).readSkeletonData(new Uint8Array(skelBuf))
-  const skeleton = new spine.Skeleton(data)
+  if (disposed) return null
+  const atlas = createAtlas(atlasText, images)
+  const loader = new sp.AtlasAttachmentLoader(atlas)
+  const skelBuf = prefetchedSkelBuf || (await (await fetch(`${base}/${cfg.skel}`)).arrayBuffer())
+  if (disposed) return null
+  const data = new sp.SkeletonBinary(loader).readSkeletonData(new Uint8Array(skelBuf))
+  const skeleton = new sp.Skeleton(data)
   // 选 skin：优先 default，但有些碧蓝皮肤的 default skin 是简略版（如
   // 阿罗芒什·足尖弓矢 default 只有脚部，skin "1"/"2" 才是完整全身）。
   // 比较各 skin 的附件数量，选可见部件最多的，保证预览显示完整角色。
   skeleton.setSkin(bestSkin(data))
-  skeleton.setSlotsToSetupPose()
-  skeleton.updateWorldTransform()
-  const stateData = new spine.AnimationStateData(data)
+  setupPoseSlots(skeleton)
+  updateWorld(skeleton)
+  const stateData = new sp.AnimationStateData(data)
   stateData.defaultMix = 0.2
-  const state = new spine.AnimationState(stateData)
+  const state = new sp.AnimationState(stateData)
   return { skeleton, state, data, name: cfg.skel }
 }
 
@@ -149,14 +263,15 @@ function bestSkin(data) {
   let bestCount = -1
   for (const sk of skins) {
     let count = 0
-    const skel = new spine.Skeleton(data)
+    const skel = new sp.Skeleton(data)
     skel.setSkin(sk)
-    skel.setSlotsToSetupPose()
-    skel.updateWorldTransform()
+    setupPoseSlots(skel)
+    updateWorld(skel)
     for (const slot of skel.slots) {
-      const att = slot.getAttachment()
+      const att = getSlotAttachment(slot)
       if (!att) continue
-      if (slot.color && slot.color.a < 0.01) continue
+      const color = getSlotColor(slot)
+      if (color && color.a < 0.01) continue
       if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
       count++
     }
@@ -221,7 +336,7 @@ function playAnimation(name) {
       // 表情：叠加到 track 1，不覆盖 track 0 的动作；播放一次即可（只切附件）。
       // 关键：若 track 0 当前无动作（如导出的初始动画本身就是表情），
       // 必须先播默认动作到 track 0，否则表情叠加在空 track 上 = 静态。
-      const cur = l.state.getCurrent(0)
+      const cur = getTrackEntry(l.state, 0)
       if (!cur) {
         const def = pickAnim(l.data)
         if (def) l.state.setAnimation(0, def, true)
@@ -230,9 +345,9 @@ function playAnimation(name) {
       if (e) e.mixDuration = 0
     } else {
       // 常规动作：替换 track 0，循环播放；同时清掉 track 1 的表情残留
-      if (l.state.getCurrent(1)) {
+      if (getTrackEntry(l.state, 1)) {
         l.state.clearTrack(1)
-        l.skeleton.setSlotsToSetupPose()
+        setupPoseSlots(l.skeleton)
       }
       l.state.setAnimation(0, name, true)
     }
@@ -351,9 +466,9 @@ function playInteractAnim(name, loop) {
     if (!l.skeleton) continue
     if (!l.data.animations.some((a) => a.name === target)) continue
     // 仅在 track1 存在表情时才清空 track1 并复位插槽附件，避免无表情时误重置骨架引发 1 帧姿态卡顿
-    if (l.state.getCurrent(1)) {
+    if (getTrackEntry(l.state, 1)) {
       l.state.clearTrack(1)
-      l.skeleton.setSlotsToSetupPose()
+      setupPoseSlots(l.skeleton)
     }
     l.state.setAnimation(0, target, loop)
   }
@@ -524,19 +639,18 @@ function playVoiceRandomInteractive() {
 function layerBounds(l) {
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
   for (const slot of l.skeleton.slots) {
-    const att = slot.getAttachment()
+    const att = getSlotAttachment(slot)
     if (!att) continue
     // 透明插槽（动画初始不可见的部分）与 kkkkk 位置标记附件不参与取景，
     // 否则会把包围盒撑到巨大、角色被“挤”出视野（云龙-溶于重重夜色 的典型问题）
-    if (slot.color && slot.color.a < 0.01) continue
+    const color = getSlotColor(slot)
+    if (color && color.a < 0.01) continue
     if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
-    const isRegion = att instanceof spine.RegionAttachment
-    if (!isRegion && !(att instanceof spine.MeshAttachment) && !(att instanceof spine.BoundingBoxAttachment)) continue
+    const isRegion = att instanceof sp.RegionAttachment
+    if (!isRegion && !(att instanceof sp.MeshAttachment) && !(att instanceof sp.BoundingBoxAttachment)) continue
     const len = isRegion ? 8 : att.worldVerticesLength
     if (!len) continue
-    const verts = spine.Utils.newFloatArray(len)
-    if (isRegion) att.computeWorldVertices(slot.bone, verts, 0, 2)
-    else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
+    const verts = computeAttachmentVertices(l.skeleton, slot, att, isRegion, len)
     for (let j = 0; j < len; j += 2) {
       if (verts[j] < minX) minX = verts[j]
       if (verts[j] > maxX) maxX = verts[j]
@@ -555,18 +669,17 @@ function contentFrame() {
   for (const l of layers) {
     if (!l.skeleton) continue
     for (const slot of l.skeleton.slots) {
-      const att = slot.getAttachment()
+      const att = getSlotAttachment(slot)
       if (!att) continue
-      if (slot.color && slot.color.a < 0.01) continue
+      const color = getSlotColor(slot)
+      if (color && color.a < 0.01) continue
       if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
-      const isRegion = att instanceof spine.RegionAttachment
-      const isMesh = att instanceof spine.MeshAttachment
+      const isRegion = att instanceof sp.RegionAttachment
+      const isMesh = att instanceof sp.MeshAttachment
       if (!isRegion && !isMesh) continue
       const len = isRegion ? 8 : att.worldVerticesLength
       if (!len) continue
-      const verts = spine.Utils.newFloatArray(len)
-      if (isRegion) att.computeWorldVertices(slot.bone, verts, 0, 2)
-      else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
+      const verts = computeAttachmentVertices(l.skeleton, slot, att, isRegion, len)
       const b = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity }
       for (let j = 0; j < len; j += 2) {
         if (verts[j] < b.minX) b.minX = verts[j]
@@ -707,18 +820,17 @@ function denseAreaFrame() {
   for (const l of layers) {
     if (!l.skeleton) continue
     for (const slot of l.skeleton.slots) {
-      const att = slot.getAttachment()
+      const att = getSlotAttachment(slot)
       if (!att) continue
-      if (slot.color && slot.color.a < 0.01) continue
+      const color = getSlotColor(slot)
+      if (color && color.a < 0.01) continue
       if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
-      const isRegion = att instanceof spine.RegionAttachment
-      const isMesh = att instanceof spine.MeshAttachment
+      const isRegion = att instanceof sp.RegionAttachment
+      const isMesh = att instanceof sp.MeshAttachment
       if (!isRegion && !isMesh) continue
       const len = isRegion ? 8 : att.worldVerticesLength
       if (!len) continue
-      const verts = spine.Utils.newFloatArray(len)
-      if (isRegion) att.computeWorldVertices(slot.bone, verts, 0, 2)
-      else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
+      const verts = computeAttachmentVertices(l.skeleton, slot, att, isRegion, len)
       const b = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity }
       for (let j = 0; j < len; j += 2) {
         if (verts[j] < b.minX) b.minX = verts[j]
@@ -778,6 +890,49 @@ function denseAreaFrame() {
   const padX = fW * 0.12
   const padY = fH * 0.12
   return { minX: fminX - padX, maxX: fmaxX + padX, minY: fminY - padY, maxY: fmaxY + padY }
+}
+
+function refineSpineBoundsByAlpha() {
+  try {
+    const canvas = canvasRef.value
+    if (!canvas || !gl || !renderer || !layers.length) return
+    const b = computeBounds()
+    const bw = b.maxX - b.minX
+    const bh = b.maxY - b.minY
+    const cw = canvas.width || canvas.clientWidth
+    const ch = canvas.height || canvas.clientHeight
+    if (!bw || !bh || !cw || !ch || bw / bh < 1.25) return
+    const tmpCx = (b.minX + b.maxX) / 2
+    const tmpCy = (b.minY + b.maxY) / 2
+    const factors = [0.68, 0.45]
+    for (let fi = 0; fi < factors.length; fi++) {
+      const tmpZoom = Math.max(bw / (cw * factors[fi]), bh / (ch * factors[fi]))
+      renderer.camera.setViewport(cw, ch)
+      renderer.camera.zoom = tmpZoom
+      renderer.camera.position.x = tmpCx
+      renderer.camera.position.y = tmpCy
+      renderer.camera.position.z = 0
+      clearRenderFrame(true)
+      const rect = WL.scanOpaqueRect(gl, cw, ch, 200, 4, { minCoverage: 0.5 })
+      if (!rect) return
+      const clipped = rect.minX <= 1 || rect.maxX >= cw - 2 || rect.minY <= 1 || rect.maxY >= ch - 2
+      if (clipped) {
+        if (fi < factors.length - 1) continue
+        return
+      }
+      // 屏幕 Y 向下 -> Spine 世界 Y 向上
+      const nMinX = tmpCx + (rect.minX - cw / 2) * tmpZoom
+      const nMaxX = tmpCx + (rect.maxX - cw / 2) * tmpZoom
+      const nMaxY = tmpCy + (ch / 2 - rect.minY) * tmpZoom
+      const nMinY = tmpCy + (ch / 2 - rect.maxY) * tmpZoom
+      const nw = nMaxX - nMinX
+      const nh = nMaxY - nMinY
+      if (nw > bw * 0.45 && nh > bh * 0.45) {
+        boundsCache = { minX: nMinX, maxX: nMaxX, minY: nMinY, maxY: nMaxY }
+      }
+      return
+    }
+  } catch (e) { /* 像素精修失败保留几何包围盒 */ }
 }
 
 function applyLayout() {
@@ -889,6 +1044,106 @@ function boxToScreen(box, cw, ch) {
   }
 }
 
+// 离线/404 兜底：无 nagami.moe 官方 prefab hitAreas 时，按 Spine 插槽命名（拼音/英文）识别
+// touch_head / touch_special / touch_body 区域世界框（与 wallpaper_spine.html 同步）。
+// 仅在骨架存在对应触摸动画时生成对应框；返回顺序即命中优先级 [head, special, body]。
+const SLOT_SKIP_RE = /^(bj|zj|qj|bg|bei|chang|dianxian|diannao|diuannao|guang|hei|heimu|1hei|yy_|k$|wlk|bai|ss_hf|head_zhe|shui|niao|yun|wu|tx_|fx_|eff|lamp|chuan|water|desk|table|bed|room|wall|floor)/i
+const SLOT_HEAD_RE = /^(lian|head|tou|yan|zui|bq|fa|er|meimao|eye|mouth|brow|hair|face|shetou|maoer|liuhai)/i
+const SLOT_HEAD_EXCLUDE_RE = /^(fab|lianzhi)/i
+const SLOT_SPECIAL_RE = /^([zy]_x\d*$|xiong|chest|ru|bust|boob|pigu|tun)/i
+const SLOT_HEAD_CORE_RE = /^(lian_\d+|yan|zui)/i
+const SLOT_SPECIAL_CORE_RE = /^xiong(?:[lr]_?\d*|_\d+)?$/i
+const SLOT_BODY_CORE_RE = /^(shenti|dabi|xiaobi|xiuzi)/i
+
+function slotHitAreas() {
+  const names = animNames()
+  const wantHead = names.includes('touch_head')
+  const wantSpecial = names.includes('touch_special')
+  const wantBody = names.includes('touch_body')
+  if (!wantHead && !wantSpecial && !wantBody) return []
+  const initBox = () => ({ minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, ok: false })
+  const expand = (z, b) => {
+    if (b.minX < z.minX) z.minX = b.minX
+    if (b.maxX > z.maxX) z.maxX = b.maxX
+    if (b.minY < z.minY) z.minY = b.minY
+    if (b.maxY > z.maxY) z.maxY = b.maxY
+    z.ok = true
+  }
+  const headCore = initBox(), headAll = initBox()
+  const specCore = initBox(), specAll = initBox()
+  const bodyCore = initBox(), bodyAll = initBox()
+  const charAll = initBox()
+  for (const l of layers) {
+    if (!l.skeleton || isBgLayer(l)) continue
+    for (const slot of l.skeleton.slots) {
+      const slotName = (slot.data && slot.data.name) || ''
+      const att = getSlotAttachment(slot)
+      if (!att) continue
+      const color = getSlotColor(slot)
+      if (color && color.a < 0.01) continue
+      if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
+      if (SLOT_SKIP_RE.test(slotName)) continue
+      const isRegion = att instanceof sp.RegionAttachment
+      const isMesh = att instanceof sp.MeshAttachment
+      if (!isRegion && !isMesh) continue
+      const len = isRegion ? 8 : att.worldVerticesLength
+      if (!len) continue
+      const verts = computeAttachmentVertices(l.skeleton, slot, att, isRegion, len)
+      const b = initBox()
+      for (let j = 0; j < len; j += 2) {
+        const vx = verts[j], vy = verts[j + 1]
+        if (vx < b.minX) b.minX = vx
+        if (vx > b.maxX) b.maxX = vx
+        if (vy < b.minY) b.minY = vy
+        if (vy > b.maxY) b.maxY = vy
+      }
+      if (!Number.isFinite(b.minX) || b.maxX - b.minX < 1 || b.maxY - b.minY < 1) continue
+      expand(charAll, b)
+      const isHead = SLOT_HEAD_RE.test(slotName) && !SLOT_HEAD_EXCLUDE_RE.test(slotName)
+      const isSpecial = !isHead && SLOT_SPECIAL_RE.test(slotName)
+      if (isHead) {
+        expand(headAll, b)
+        if (SLOT_HEAD_CORE_RE.test(slotName)) expand(headCore, b)
+      } else if (isSpecial) {
+        expand(specAll, b)
+        if (SLOT_SPECIAL_CORE_RE.test(slotName)) expand(specCore, b)
+      } else {
+        expand(bodyAll, b)
+        if (SLOT_BODY_CORE_RE.test(slotName)) expand(bodyCore, b)
+      }
+    }
+  }
+  const out = []
+  const hz = headCore.ok ? headCore : headAll
+  if (wantHead && hz.ok) {
+    out.push({ name: 'touch_head', kind: 'touch_head', minX: hz.minX, maxX: hz.maxX, minY: hz.minY, maxY: hz.maxY })
+  }
+  const sz = specCore.ok ? specCore : specAll
+  if (wantSpecial) {
+    if (sz.ok) {
+      const pw = Math.min(Math.max((sz.maxX - sz.minX) * 0.05, 8), 24)
+      const ph = Math.min(Math.max((sz.maxY - sz.minY) * 0.05, 8), 24)
+      out.push({ name: 'touch_special', kind: 'touch_special', minX: sz.minX - pw, maxX: sz.maxX + pw, minY: sz.minY - ph, maxY: sz.maxY + ph })
+    } else if (hz.ok) {
+      const hx = (hz.minX + hz.maxX) * 0.5
+      const hh = hz.maxY - hz.minY
+      const cw = charAll.ok ? (charAll.maxX - charAll.minX) : hh * 4
+      const halfW = Math.max(hh * 1.1, cw * 0.16)
+      out.push({ name: 'touch_special', kind: 'touch_special', minX: hx - halfW, maxX: hx + halfW, minY: hz.minY - hh * 1.65, maxY: hz.minY + hh * 0.15 })
+    } else if (charAll.ok) {
+      const cx = (charAll.minX + charAll.maxX) * 0.5
+      const cw = charAll.maxX - charAll.minX
+      const ch = charAll.maxY - charAll.minY
+      out.push({ name: 'touch_special', kind: 'touch_special', minX: cx - cw * 0.24, maxX: cx + cw * 0.24, minY: charAll.minY + ch * 0.45, maxY: charAll.minY + ch * 0.72 })
+    }
+  }
+  const bz = bodyCore.ok ? bodyCore : bodyAll
+  if (wantBody && bz.ok) {
+    out.push({ name: 'touch_body', kind: 'touch_body', minX: bz.minX, maxX: bz.maxX, minY: bz.minY, maxY: bz.maxY })
+  }
+  return out
+}
+
 function updateInteractiveOverlay() {
   // 复刻 L2D：开启「显示交互区域」即显示全部 hitAreas 区域框，不要求互动模式。
   if (!props.showHitAreas) {
@@ -901,17 +1156,16 @@ function updateInteractiveOverlay() {
   if (!cw || !ch || !renderer) { hitAreas.value = []; return }
 
   const areas = []
-  const names = animNames()
+  const labelMap = {
+    touch_head: '摸头', touch_body: '摸身体', touch_special: '特殊',
+    touch_special_2: '特殊②', touch_special_normal: '特殊待机',
+    drag: '拖拽', drag_ex: '拖拽②', ex: '互动', login: '开场',
+    // 足尖弓矢等：拖拽区命名 random，换装区 skin_1/skin_2（L2D 也显示真实区域名）
+    random: '拖拽', skin_1: '换装①', skin_2: '换装②',
+  }
   let exprShown = false // 数字表情区只显示一个（脸上的），避免同皮肤出现多个表情框
   for (const h of remoteHitAreas) {
     const box = hitWorldBox(h)
-    const labelMap = {
-      touch_head: '摸头', touch_body: '摸身体', touch_special: '特殊',
-      touch_special_2: '特殊②', touch_special_normal: '特殊待机',
-      drag: '拖拽', drag_ex: '拖拽②', ex: '互动', login: '开场',
-      // 足尖弓矢等：拖拽区命名 random，换装区 skin_1/skin_2（L2D 也显示真实区域名）
-      random: '拖拽', skin_1: '换装①', skin_2: '换装②',
-    }
     if (/^\d+$/.test(h.name)) {
       if (exprShown) continue // 已有表情框，跳过其余数字区
       exprShown = true
@@ -922,7 +1176,13 @@ function updateInteractiveOverlay() {
     if (!label) label = h.name
     areas.push({ label, kind: h.name, ...boxToScreen(box, cw, ch) })
   }
-  // 数据集无该皮肤时兜底：整体一个"拖拽"框（用角色包围盒）
+  // 离线/404 兜底①：按插槽命名识别 touch_head / touch_special / touch_body
+  if (!areas.length) {
+    for (const box of slotHitAreas()) {
+      areas.push({ label: labelMap[box.name] || box.name, kind: box.name, ...boxToScreen(box, cw, ch) })
+    }
+  }
+  // 兜底②：无官方数据且无触摸插槽/动画时，整体一个"拖拽/点击"框
   if (!areas.length) {
     const main = layers.filter((l) => l.skeleton && !isBgLayer(l)).map(layerBounds).filter((b) => Number.isFinite(b.minX))
     if (main.length) {
@@ -986,7 +1246,7 @@ function applyCharacterFit() {
     l.skeleton.y = cy * (1 - s)
     l.skeleton.scaleX = s
     l.skeleton.scaleY = s
-    l.skeleton.updateWorldTransform()
+    updateWorld(l.skeleton)
   }
 }
 
@@ -996,7 +1256,7 @@ function render() {
   let _t = ''
   const _l0 = layers.find((l) => l.skeleton && l.state)
   if (_l0) {
-    const _e = _l0.state.getCurrent(0)
+    const _e = getTrackEntry(_l0.state, 0)
     if (_e && _e.animation) _t = `${_e.animation.name}@${_e.trackTime.toFixed(1)}s${_e.loop ? '(loop)' : ''}`
     else _t = 'no-anim'
   } else _t = 'no-skel'
@@ -1026,7 +1286,7 @@ function render() {
       try {
         l.state.update(delta)
         l.state.apply(l.skeleton)
-        l.skeleton.updateWorldTransform()
+        updateWorld(l.skeleton, delta)
       } catch (e) {
         console.warn('[spine-render] 层动画异常:', l.name, e)
       }
@@ -1054,7 +1314,7 @@ function clearRenderFrame(skipOverlay = false) {
   }
   for (const l of renderOrder()) {
     if (!l.skeleton) continue
-    renderer.drawSkeleton(l.skeleton, true)
+    drawSkeletonLayer(l.skeleton)
   }
   renderer.end()
 }
@@ -1070,9 +1330,8 @@ let bgTexCache = null
 function drawBg(img) {
   if (!renderer) return
   if (!bgTexCache || bgTexCache._img !== img) {
-    // 直通 alpha：原样上传（不预乘）
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
-    bgTexCache = new spine.webgl.GLTexture(gl, img)
+    // 3.8 直通 alpha 原样上传并手动切 SRC_ALPHA；4.3 传 pma=false 由 GLTexture 上传时自动预乘
+    bgTexCache = createGLTexture(img, false)
     bgTexCache._img = img
   }
   // 背景世界尺寸 = 角色取景框（bounds），对齐取景框中心。
@@ -1090,10 +1349,14 @@ function drawBg(img) {
   const h = ih * scale
   const cx = (bounds.minX + bounds.maxX) / 2
   const cy = (bounds.minY + bounds.maxY) / 2
-  // 直通 alpha 混合（透明区透出下层），画完恢复（角色 drawSkeleton 用自身混合）
-  renderer.batcher.setBlendMode(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
-  renderer.drawTexture(bgTexCache, cx - w / 2, cy - h / 2, w, h)
-  renderer.batcher.setBlendMode(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  if (isV4()) {
+    renderer.drawTexture(bgTexCache, cx - w / 2, cy - h / 2, w, h)
+  } else {
+    // 直通 alpha 混合（透明区透出下层），画完恢复（角色 drawSkeleton 用自身混合）
+    renderer.batcher.setBlendMode(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+    renderer.drawTexture(bgTexCache, cx - w / 2, cy - h / 2, w, h)
+    renderer.batcher.setBlendMode(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  }
 }
 
 watch(
@@ -1125,15 +1388,29 @@ function screenToWorld(px, py) {
     y: (ch / 2 - py) * z + cam.position.y,
   }
 }
+function spineHitPriority(name) {
+  if (name === 'touch_head') return 3
+  if (name === 'touch_special') return 2
+  if (name === 'touch_body') return 1
+  return 0
+}
 function hitAreaAt(wx, wy) {
-  // 无论 showHitAreas 开关是否打开，判定始终优先读取从远端/官方拉取的真实碰撞区域数据
-  const list = remoteHitAreas.length ? remoteHitAreas.map(hitWorldBox) : hitAreas.value.map(a => a.world).filter(Boolean)
+  // 无论 showHitAreas 开关是否打开，优先用远端/官方 hitAreas，否则用插槽名识别兜底
+  const list = remoteHitAreas.length ? remoteHitAreas.map(hitWorldBox) : slotHitAreas()
+  let best = null
+  let bestP = -1
   for (const w of list) {
     if (wx >= w.minX && wx <= w.maxX && wy >= w.minY && wy <= w.maxY) {
-      return { kind: w.name || w.kind, world: w }
+      const name = w.name || w.kind
+      const p = spineHitPriority(name)
+      if (!remoteHitAreas.length) {
+        if (p > bestP) { bestP = p; best = { kind: name, world: w } }
+      } else {
+        return { kind: name, world: w }
+      }
     }
   }
-  return null
+  return best
 }
 
 function onCanvasDown(e) {
@@ -1188,7 +1465,7 @@ function onCanvasDown(e) {
           for (const l of layers) {
             if (!l.skeleton) continue
             if (!l.data.animations.some((a) => a.name === kindName)) continue
-            const cur = l.state.getCurrent(0)
+            const cur = getTrackEntry(l.state, 0)
             if (!cur) { const d2 = pickAnim(l.data); if (d2) l.state.setAnimation(0, d2, true) }
             const d = l.state.setAnimation(1, kindName, false)
             if (d) d.mixDuration = 0
@@ -1298,7 +1575,7 @@ function cycleExpression() {
   for (const l of layers) {
     if (!l.skeleton) continue
     // 先确保 track0 有动作（表情叠加的前提）
-    const cur = l.state.getCurrent(0)
+    const cur = getTrackEntry(l.state, 0)
     if (!cur) {
       const def = pickAnim(l.data)
       if (def) l.state.setAnimation(0, def, true)
@@ -1308,7 +1585,7 @@ function cycleExpression() {
     // 显式还原插槽，否则上一表情对眼睛等附件的隐藏/替换会残留
     //（如黑之女神：表情1/2 设过的眼部附件残留到表情3，闭眼附件叠不上去 → 眼睛消失）。
     l.state.clearTrack(1)
-    l.skeleton.setSlotsToSetupPose()
+    setupPoseSlots(l.skeleton)
     // ASMR 双层皮肤两层动画集不同（asmr 层没有数字表情），按名 setAnimation
     // 遇到缺失动画会 throw "Animation not found"，必须层内存在性守卫
     if (exprIndex < exprs.length && l.data.animations.some((a) => a.name === exprs[exprIndex])) {
@@ -1375,16 +1652,34 @@ onMounted(async () => {
       canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true }) ||
       canvas.getContext('experimental-webgl', { alpha: true })
     if (!gl) throw new Error('WebGL not supported')
-    renderer = new spine.webgl.SceneRenderer(canvas, gl, false)
     const cfgs = props.skin.asset.layers || []
+    const base = assetUrl(props.skin.asset.dir)
+    const skelBufMap = new Map()
+    const firstSkel = cfgs.find((c) => !c.bg && c.skel)
+    let major = 3
+    if (firstSkel) {
+      const firstBuf = await (await fetch(`${base}/${firstSkel.skel}`)).arrayBuffer()
+      if (disposed) return
+      skelBufMap.set(firstSkel.skel, firstBuf)
+      major = detectSkelMajor(firstBuf)
+    }
+    if (major >= 4) {
+      sp = await loadSpine43()
+      if (disposed) return
+      spMajor = major
+    } else {
+      sp = window.spine
+      spMajor = 3
+    }
+    renderer = createSceneRenderer(canvas)
     const loaded = await Promise.all(
-      cfgs.map((c) => (c.bg ? loadBg(c) : loadLayer(c))),
+      cfgs.map((c) => (c.bg ? loadBg(c) : loadLayer(c, skelBufMap.get(c.skel)))),
     )
     // 卸载发生在材质加载期间：不能再用已卸载的 canvas / GL 上下文
     if (disposed) return
-    layers = loaded
+    layers = loaded.filter(Boolean)
     // 骨架层播放动画；背景图层无骨架，跳过
-    const skelLayers = loaded.filter((l) => l.skeleton)
+    const skelLayers = layers.filter((l) => l.skeleton)
     // 互动皮肤：开场播 login（一次）→ 播完自动切 normal 循环；无 login 则直接
     // normal 待机。上层页面切皮肤时 animation 默认为 'normal'，走开场逻辑；
     // 显式选了其他动画则直接播放。
@@ -1398,10 +1693,11 @@ onMounted(async () => {
       for (const l of skelLayers) {
         l.state.update(0)
         l.state.apply(l.skeleton)
-        l.skeleton.updateWorldTransform()
+        updateWorld(l.skeleton)
       }
       applyCharacterFit()
       computeBounds()
+      refineSpineBoundsByAlpha()
       // 2) 再切入 login 开场（不重算取景，沿用 normal 的框）；
       //    intro 关闭时跳过 login，保持 normal 待机
       if (hasAnim('login') && props.intro) {
@@ -1412,10 +1708,11 @@ onMounted(async () => {
       for (const l of skelLayers) {
         l.state.update(0)
         l.state.apply(l.skeleton)
-        l.skeleton.updateWorldTransform()
+        updateWorld(l.skeleton)
       }
       applyCharacterFit()
       computeBounds()
+      refineSpineBoundsByAlpha()
     }
     const anims = [...new Set(skelLayers.flatMap((l) => l.data.animations.map((a) => a.name)))]
     emit('animations', anims)
@@ -1464,6 +1761,29 @@ onBeforeUnmount(() => {
 })
 
 defineExpose({
+  resetToIdle: () => {
+    if (disposed || !layers.length) return
+    if (voiceAudio) {
+      voiceAudio.pause()
+      voiceAudio.close && voiceAudio.close()
+      voiceAudio = null
+    }
+    emit('subtitle', '')
+    interactState = 'normal'
+    currentIdle = 'normal'
+    exprIndex = -1
+    touchIndex = -1
+    _dragSeq = 0
+    layers.forEach((l) => {
+      if (!l.state || !l.skeleton) return
+      if (getTrackEntry(l.state, 1)) l.state.clearTrack(1)
+      setupPoseSlots(l.skeleton)
+    })
+    const names = layers[0]?.data?.animations?.map((a) => a.name) || []
+    const target = names.find((n) => /^idle$/i.test(n)) || names.find((n) => n === 'normal') || names[0] || ''
+    if (target) playAnimation(target)
+    updateHitAreas()
+  },
   capture: () => {
     try {
       return canvasRef.value ? canvasRef.value.toDataURL('image/png') : null

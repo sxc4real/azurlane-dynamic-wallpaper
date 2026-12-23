@@ -13,7 +13,7 @@
   "faction": "NieRAutomata",
   "rarity": "超稀有",
   "hull": "轻巡",
-  "no": "WIKI-2b"
+  "no": "1170002"
  },
  {
   "name": "33",
@@ -37,7 +37,7 @@
   "faction": "NieRAutomata",
   "rarity": "超稀有",
   "hull": "重巡",
-  "no": "WIKI-a2"
+  "no": "1170001"
  },
  {
   "name": "BLACK★ROCK SHOOTER",
@@ -62,6 +62,14 @@
   "rarity": "",
   "hull": "",
   "no": "900430"
+ },
+ {
+  "name": "Error十三世",
+  "en": "",
+  "faction": "",
+  "rarity": "",
+  "hull": "",
+  "no": "900551"
  },
  {
   "name": "FC-1",
@@ -149,7 +157,7 @@
   "faction": "铁血",
   "rarity": "海上传奇",
   "hull": "潜艇",
-  "no": "WIKI-u2501"
+  "no": "40815"
  },
  {
   "name": "U-31",
@@ -277,7 +285,7 @@
   "faction": "铁血",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-z14"
+  "no": "40114"
  },
  {
   "name": "Z15",
@@ -285,7 +293,7 @@
   "faction": "铁血",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-z15"
+  "no": "40115"
  },
  {
   "name": "Z16",
@@ -440,12 +448,28 @@
   "no": "40109"
  },
  {
+  "name": "gaoliang",
+  "en": "",
+  "faction": "",
+  "rarity": "",
+  "hull": "",
+  "no": "39908"
+ },
+ {
   "name": "ladyE",
   "en": "",
   "faction": "",
   "rarity": "",
   "hull": "",
   "no": "900486"
+ },
+ {
+  "name": "makesi",
+  "en": "",
+  "faction": "",
+  "rarity": "",
+  "hull": "",
+  "no": "49911"
  },
  {
   "name": "suweiaitongmeng",
@@ -592,6 +616,14 @@
   "no": "1030004"
  },
  {
+  "name": "乔治·莱格",
+  "en": "",
+  "faction": "自由鸢尾",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "80205"
+ },
+ {
   "name": "云仙",
   "en": "IJN Unzen",
   "faction": "重樱",
@@ -685,7 +717,7 @@
   "faction": "",
   "rarity": "",
   "hull": "",
-  "no": "90285"
+  "no": "900285"
  },
  {
   "name": "仲裁者·天帕岚斯·XIV",
@@ -693,7 +725,7 @@
   "faction": "",
   "rarity": "",
   "hull": "",
-  "no": "90286"
+  "no": "900286"
  },
  {
   "name": "仲裁者·恩普雷斯·III",
@@ -736,12 +768,20 @@
   "no": "900431"
  },
  {
+  "name": "仲裁者·英普拉·IV",
+  "en": "",
+  "faction": "",
+  "rarity": "",
+  "hull": "",
+  "no": "900546"
+ },
+ {
   "name": "仲裁者·赫米忒·IX",
   "en": "",
   "faction": "",
   "rarity": "",
   "hull": "",
-  "no": "90287"
+  "no": "900287"
  },
  {
   "name": "仲裁者·迪贝路·XV",
@@ -777,7 +817,7 @@
  },
  {
   "name": "伊14",
-  "en": "IJN I14",
+  "en": "",
   "faction": "重樱",
   "rarity": "超稀有",
   "hull": "潜母",
@@ -1104,6 +1144,14 @@
   "no": "90502"
  },
  {
+  "name": "克莱蒙梭·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "超稀有",
+  "hull": "战列",
+  "no": "900565"
+ },
+ {
   "name": "克雷文",
   "en": "USS Craven",
   "faction": "白鹰",
@@ -1261,7 +1309,7 @@
   "faction": "META",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-凯尔圣meta"
+  "no": "970114"
  },
  {
   "name": "凯旋",
@@ -1493,6 +1541,14 @@
   "faction": "皇家",
   "rarity": "精锐",
   "hull": "驱逐",
+  "no": "20140"
+ },
+ {
+  "name": "匆忙",
+  "en": "",
+  "faction": "皇家",
+  "rarity": "精锐",
+  "hull": "驱逐",
   "no": "WIKI-匆忙"
  },
  {
@@ -1569,11 +1625,11 @@
  },
  {
   "name": "华丽",
-  "en": "",
+  "en": "HMS Superb",
   "faction": "皇家",
   "rarity": "超稀有",
   "hull": "轻巡",
-  "no": "WIKI-华丽"
+  "no": "20237"
  },
  {
   "name": "华甲",
@@ -1694,6 +1750,14 @@
   "rarity": "超稀有",
   "hull": "超巡",
   "no": "1090006"
+ },
+ {
+  "name": "卡萨尔",
+  "en": "",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "90115"
  },
  {
   "name": "卡萨布兰卡",
@@ -1822,6 +1886,14 @@
   "rarity": "超稀有",
   "hull": "驱逐",
   "no": "80107"
+ },
+ {
+  "name": "可怖·META",
+  "en": "",
+  "faction": "META-???",
+  "rarity": "超稀有",
+  "hull": "驱逐",
+  "no": "970115"
  },
  {
   "name": "可畏",
@@ -1997,7 +2069,7 @@
   "faction": "白鹰",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-哈里森"
+  "no": "10157"
  },
  {
   "name": "响",
@@ -2301,7 +2373,7 @@
   "faction": "飓风",
   "rarity": "超稀有",
   "hull": "风帆M",
-  "no": "WIKI-塞利米耶号"
+  "no": "960019"
  },
  {
   "name": "塞德利茨",
@@ -2545,7 +2617,7 @@
  },
  {
   "name": "天津风",
-  "en": "IJN Amatsukaze",
+  "en": "",
   "faction": "重樱",
   "rarity": "超稀有",
   "hull": "驱逐",
@@ -2833,7 +2905,7 @@
  },
  {
   "name": "安土",
-  "en": "IJN Azuchi",
+  "en": "",
   "faction": "重樱",
   "rarity": "海上传奇",
   "hull": "战巡",
@@ -2966,6 +3038,22 @@
   "rarity": "超稀有",
   "hull": "潜艇",
   "no": "10806"
+ },
+ {
+  "name": "小{namecode:294}",
+  "en": "",
+  "faction": "",
+  "rarity": "",
+  "hull": "",
+  "no": "30321"
+ },
+ {
+  "name": "小{namecode:84}",
+  "en": "",
+  "faction": "",
+  "rarity": "",
+  "hull": "",
+  "no": "30517"
  },
  {
   "name": "小企业",
@@ -3317,7 +3405,7 @@
   "faction": "META-???",
   "rarity": "超稀有",
   "hull": "驱逐",
-  "no": "WIKI-布里斯托尔meta"
+  "no": "970112"
  },
  {
   "name": "布雷斯特",
@@ -3797,7 +3885,7 @@
   "faction": "皇家",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-敌对"
+  "no": "20119"
  },
  {
   "name": "敦刻尔克",
@@ -3969,11 +4057,11 @@
  },
  {
   "name": "无惧",
-  "en": "",
+  "en": "FFNF L'Intrépide",
   "faction": "自由鸢尾",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-无惧"
+  "no": "80106"
  },
  {
   "name": "无敌",
@@ -4149,7 +4237,7 @@
   "faction": "自由鸢尾",
   "rarity": "最高方案",
   "hull": "驱逐",
-  "no": "WIKI-暴风雨"
+  "no": "89905"
  },
  {
   "name": "曼彻斯特",
@@ -4213,7 +4301,7 @@
   "faction": "白鹰",
   "rarity": "超稀有",
   "hull": "航母",
-  "no": "WIKI-本宁顿"
+  "no": "10720"
  },
  {
   "name": "本森",
@@ -4365,7 +4453,7 @@
   "faction": "白鹰",
   "rarity": "超稀有",
   "hull": "驱逐",
-  "no": "WIKI-柯莱特"
+  "no": "10156"
  },
  {
   "name": "柯蕾",
@@ -4457,11 +4545,11 @@
  },
  {
   "name": "格里芬",
-  "en": "",
+  "en": "HMS Griffin",
   "faction": "皇家",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-格里芬"
+  "no": "20115"
  },
  {
   "name": "梅克伦堡",
@@ -4589,7 +4677,7 @@
   "faction": "飓风",
   "rarity": "超稀有",
   "hull": "风帆V",
-  "no": "WIKI-水星号"
+  "no": "960017"
  },
  {
   "name": "水星纪念",
@@ -4734,6 +4822,14 @@
   "rarity": "超稀有",
   "hull": "重巡",
   "no": "30320"
+ },
+ {
+  "name": "测试者",
+  "en": "",
+  "faction": "",
+  "rarity": "",
+  "hull": "",
+  "no": "900571"
  },
  {
   "name": "济安",
@@ -4949,7 +5045,7 @@
   "faction": "META-???",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-灵敏meta"
+  "no": "900549"
  },
  {
   "name": "热心",
@@ -5141,7 +5237,7 @@
   "faction": "北方联合",
   "rarity": "精锐",
   "hull": "战列",
-  "no": "WIKI-玛丽亚皇后"
+  "no": "70511"
  },
  {
   "name": "玛利亚",
@@ -5201,11 +5297,11 @@
  },
  {
   "name": "瑟堡",
-  "en": "",
+  "en": "FFNF Cherbourg",
   "faction": "自由鸢尾",
   "rarity": "超稀有",
   "hull": "超巡",
-  "no": "WIKI-瑟堡"
+  "no": "81801"
  },
  {
   "name": "瓦尔帕莱索",
@@ -5213,7 +5309,7 @@
   "faction": "晶环联盟",
   "rarity": "决战方案",
   "hull": "战列",
-  "no": "WIKI-瓦尔帕莱索"
+  "no": "129901"
  },
  {
   "name": "甘古特",
@@ -5536,6 +5632,14 @@
   "no": "900301"
  },
  {
+  "name": "空想",
+  "en": "",
+  "faction": "自由鸢尾",
+  "rarity": "海上传奇",
+  "hull": "驱逐",
+  "no": "80110"
+ },
+ {
   "name": "突击者",
   "en": "USS Ranger",
   "faction": "白鹰",
@@ -5677,7 +5781,7 @@
   "faction": "白鹰",
   "rarity": "精锐",
   "hull": "驱逐",
-  "no": "WIKI-约翰罗杰斯"
+  "no": "10158"
  },
  {
   "name": "纪伊",
@@ -5797,6 +5901,14 @@
   "faction": "白鹰",
   "rarity": "超稀有",
   "hull": "轻巡",
+  "no": "10236"
+ },
+ {
+  "name": "维克斯堡",
+  "en": "",
+  "faction": "白鹰",
+  "rarity": "超稀有",
+  "hull": "轻巡",
   "no": "WIKI-维克斯堡"
  },
  {
@@ -5888,6 +6000,14 @@
   "no": "49903"
  },
  {
+  "name": "美莉艾拉 天使空降队／美花莉",
+  "en": "",
+  "faction": "2.5DimensionalSeduction",
+  "rarity": "超稀有",
+  "hull": "轻巡",
+  "no": "1180002"
+ },
+ {
   "name": "群白之心",
   "en": "HDN White Heart",
   "faction": "海王星",
@@ -5949,7 +6069,7 @@
   "faction": "META-???",
   "rarity": "超稀有",
   "hull": "航母",
-  "no": "WIKI-胜利meta"
+  "no": "970709"
  },
  {
   "name": "胡德",
@@ -6200,6 +6320,14 @@
   "no": "1090004"
  },
  {
+  "name": "莉莉艾露 天使空降队／理理沙",
+  "en": "",
+  "faction": "2.5DimensionalSeduction",
+  "rarity": "超稀有",
+  "hull": "轻航",
+  "no": "1180001"
+ },
+ {
   "name": "莫加多尔",
   "en": "MNF Mogador",
   "faction": "维希教廷",
@@ -6229,7 +6357,7 @@
   "faction": "北方联合",
   "rarity": "超稀有",
   "hull": "轻巡",
-  "no": "WIKI-莫洛托夫"
+  "no": "70213"
  },
  {
   "name": "莫里",
@@ -6253,7 +6381,7 @@
   "faction": "铁血",
   "rarity": "超稀有",
   "hull": "重巡",
-  "no": "WIKI-莫里茨亲王"
+  "no": "40317"
  },
  {
   "name": "莱姆号",
@@ -6349,7 +6477,7 @@
   "faction": "META-???",
   "rarity": "超稀有",
   "hull": "航母",
-  "no": "WIKI-萨拉托加meta"
+  "no": "900550"
  },
  {
   "name": "萨福克",
@@ -6361,11 +6489,11 @@
  },
  {
   "name": "萨里",
-  "en": "",
+  "en": "HMS Surrey",
   "faction": "皇家",
   "rarity": "超稀有",
   "hull": "重巡",
-  "no": "WIKI-萨里"
+  "no": "20314"
  },
  {
   "name": "葛兹·冯·伯利欣根",
@@ -6373,7 +6501,7 @@
   "faction": "铁血",
   "rarity": "海上传奇",
   "hull": "战列",
-  "no": "WIKI-葛兹冯伯利欣根"
+  "no": "40507"
  },
  {
   "name": "葛城",
@@ -6417,7 +6545,7 @@
  },
  {
   "name": "虎",
-  "en": "HMS Tiger",
+  "en": "",
   "faction": "皇家",
   "rarity": "海上传奇",
   "hull": "轻巡",
@@ -6518,6 +6646,14 @@
   "rarity": "超稀有",
   "hull": "驱逐",
   "no": "10001"
+ },
+ {
+  "name": "诺曼底",
+  "en": "",
+  "faction": "自由鸢尾",
+  "rarity": "海上传奇",
+  "hull": "战列",
+  "no": "80504"
  },
  {
   "name": "诺瓦露",
@@ -6813,7 +6949,7 @@
   "faction": "皇家",
   "rarity": "最高方案",
   "hull": "战巡",
-  "no": "WIKI-邓肯"
+  "no": "29906"
  },
  {
   "name": "那不勒斯",
@@ -6965,7 +7101,7 @@
   "faction": "飓风",
   "rarity": "超稀有",
   "hull": "风帆S",
-  "no": "WIKI-铁角号"
+  "no": "960018"
  },
  {
   "name": "铃谷",
@@ -6981,7 +7117,7 @@
   "faction": "北方联合",
   "rarity": "超稀有",
   "hull": "战列",
-  "no": "WIKI-锡诺普"
+  "no": "70510"
  },
  {
   "name": "镇海",
@@ -7030,6 +7166,14 @@
   "rarity": "普通",
   "hull": "轻巡",
   "no": "30204"
+ },
+ {
+  "name": "长蛇号",
+  "en": "",
+  "faction": "飓风",
+  "rarity": "精锐",
+  "hull": "风帆V",
+  "no": "960020"
  },
  {
   "name": "长门",
@@ -7193,11 +7337,11 @@
  },
  {
   "name": "阿罗芒什",
-  "en": "",
+  "en": "FFNF Arromanches",
   "faction": "自由鸢尾",
   "rarity": "超稀有",
   "hull": "轻航",
-  "no": "WIKI-阿罗芒什"
+  "no": "80602"
  },
  {
   "name": "阿芙乐尔",
@@ -7325,7 +7469,7 @@
   "faction": "飓风",
   "rarity": "精锐",
   "hull": "风帆M",
-  "no": "WIKI-雷伊尔贝号"
+  "no": "960021"
  },
  {
   "name": "雷根斯堡",
@@ -7453,7 +7597,7 @@
   "faction": "",
   "rarity": "",
   "hull": "",
-  "no": "90284"
+  "no": "900284"
  },
  {
   "name": "风云",
@@ -7638,6 +7782,14 @@
   "rarity": "超稀有",
   "hull": "战列",
   "no": "30514"
+ },
+ {
+  "name": "骑士保罗",
+  "en": "",
+  "faction": "维希教廷",
+  "rarity": "精锐",
+  "hull": "驱逐",
+  "no": "90116"
  },
  {
   "name": "高梁",

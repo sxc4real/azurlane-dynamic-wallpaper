@@ -32,6 +32,10 @@
    "p": "xiaojie",
    "i": "xj"
   },
+  "Error十三世": {
+   "p": "shisanshi",
+   "i": "sss"
+  },
   "FC-1": {
    "p": "",
    "i": ""
@@ -220,7 +224,15 @@
    "p": "",
    "i": ""
   },
+  "gaoliang": {
+   "p": "",
+   "i": ""
+  },
   "ladyE": {
+   "p": "",
+   "i": ""
+  },
+  "makesi": {
    "p": "",
    "i": ""
   },
@@ -296,6 +308,10 @@
    "p": "wululu",
    "i": "wll"
   },
+  "乔治·莱格": {
+   "p": "qiaozhilaige",
+   "i": "qzlg"
+  },
   "云仙": {
    "p": "yunxian",
    "i": "yx"
@@ -367,6 +383,10 @@
   "仲裁者·沐恩·XVIII": {
    "p": "zhongcaizhemuen",
    "i": "zczme"
+  },
+  "仲裁者·英普拉·IV": {
+   "p": "zhongcaizheyingpula",
+   "i": "zczypl"
   },
   "仲裁者·赫米忒·IX": {
    "p": "zhongcaizhehemite",
@@ -549,6 +569,10 @@
    "i": "kllsbls"
   },
   "克莱蒙梭": {
+   "p": "kelaimengsuo",
+   "i": "klms"
+  },
+  "克莱蒙梭·META": {
    "p": "kelaimengsuo",
    "i": "klms"
   },
@@ -848,6 +872,10 @@
    "p": "kalayidiyasi",
    "i": "klydys"
   },
+  "卡萨尔": {
+   "p": "kasaer",
+   "i": "kse"
+  },
   "卡萨布兰卡": {
    "p": "kasabulanka",
    "i": "ksblk"
@@ -909,6 +937,10 @@
    "i": "gy"
   },
   "可怖": {
+   "p": "kebu",
+   "i": "kb"
+  },
+  "可怖·META": {
    "p": "kebu",
    "i": "kb"
   },
@@ -1483,6 +1515,14 @@
   "射水鱼": {
    "p": "sheshuiyu",
    "i": "ssy"
+  },
+  "小{namecode:294}": {
+   "p": "xiao",
+   "i": "x"
+  },
+  "小{namecode:84}": {
+   "p": "xiao",
+   "i": "x"
   },
   "小企业": {
    "p": "xiaoqiye",
@@ -2368,6 +2408,10 @@
    "p": "qianjian",
    "i": "qj"
   },
+  "测试者": {
+   "p": "ceshizhe",
+   "i": "csz"
+  },
   "济安": {
    "p": "jian",
    "i": "ja"
@@ -2768,6 +2812,10 @@
    "p": "suixiang",
    "i": "sx"
   },
+  "空想": {
+   "p": "kongxiang",
+   "i": "kx"
+  },
   "突击者": {
    "p": "tujizhe",
    "i": "tjz"
@@ -2944,6 +2992,10 @@
    "p": "meiyinci",
    "i": "myc"
   },
+  "美莉艾拉 天使空降队／美花莉": {
+   "p": "meiliailatianshikongjiangduimeihuali",
+   "i": "mlaltskjdmhl"
+  },
   "群白之心": {
    "p": "qunbaizhixin",
    "i": "qbzx"
@@ -3099,6 +3151,10 @@
   "莉拉·德西亚斯": {
    "p": "liladexiyasi",
    "i": "lldxys"
+  },
+  "莉莉艾露 天使空降队／理理沙": {
+   "p": "liliailutianshikongjiangduililisha",
+   "i": "llaltskjdlls"
   },
   "莫加多尔": {
    "p": "mojiaduoer",
@@ -3259,6 +3315,10 @@
   "试作型布里MKII": {
    "p": "shizuoxingbuli",
    "i": "szxbl"
+  },
+  "诺曼底": {
+   "p": "nuomandi",
+   "i": "nmd"
   },
   "诺瓦露": {
    "p": "nuowalu",
@@ -3515,6 +3575,10 @@
   "长良": {
    "p": "zhangliang",
    "i": "zl"
+  },
+  "长蛇号": {
+   "p": "zhangshehao",
+   "i": "zsh"
   },
   "长门": {
    "p": "changmen",
@@ -3820,6 +3884,10 @@
    "p": "junhe",
    "i": "jh"
   },
+  "骑士保罗": {
+   "p": "qishibaoluo",
+   "i": "qsbl"
+  },
   "高梁": {
    "p": "gaoliang",
    "i": "gl"
@@ -4002,6 +4070,10 @@
    "p": "xiaojie",
    "i": "xj"
   },
+  "Error十三世": {
+   "p": "shisanshi",
+   "i": "sss"
+  },
   "FC-1": {
    "p": "",
    "i": ""
@@ -4157,6 +4229,10 @@
   "CruiserushKnight": {
    "p": "",
    "i": ""
+  },
+  "小恶魔女仆的限定芭菲": {
+   "p": "xiaoemonvpudexiandingbafei",
+   "i": "xemnpdxdbf"
   },
   "U-556·META": {
    "p": "",
@@ -4486,7 +4562,15 @@
    "p": "tianmiyinpinxuanchuanzhong",
    "i": "tmypxcz"
   },
+  "gaoliang": {
+   "p": "",
+   "i": ""
+  },
   "ladyE": {
+   "p": "",
+   "i": ""
+  },
+  "makesi": {
    "p": "",
    "i": ""
   },
@@ -4670,6 +4754,14 @@
    "p": "wululuchuansongzhiwu",
    "i": "wllcszw"
   },
+  "乔治·莱格": {
+   "p": "qiaozhilaige",
+   "i": "qzlg"
+  },
+  "失控边缘": {
+   "p": "shikongbianyuan",
+   "i": "skby"
+  },
   "云仙": {
    "p": "yunxian",
    "i": "yx"
@@ -4797,6 +4889,10 @@
   "仲裁者·沐恩·XVIII": {
    "p": "zhongcaizhemuen",
    "i": "zczme"
+  },
+  "仲裁者·英普拉·IV": {
+   "p": "zhongcaizheyingpula",
+   "i": "zczypl"
   },
   "仲裁者·赫米忒·IX": {
    "p": "zhongcaizhehemite",
@@ -5370,6 +5466,10 @@
    "p": "jinrixufeng",
    "i": "jrxf"
   },
+  "克莱蒙梭·META": {
+   "p": "kelaimengsuo",
+   "i": "klms"
+  },
   "克雷文": {
    "p": "keleiwen",
    "i": "klw"
@@ -5778,6 +5878,10 @@
    "p": "yonggan",
    "i": "yg"
   },
+  "勇敢·改": {
+   "p": "yonggangai",
+   "i": "ygg"
+  },
   "勇气": {
    "p": "yongqi",
    "i": "yq"
@@ -6078,6 +6182,14 @@
    "p": "zuzhangdachu",
    "i": "zzdc"
   },
+  "卡萨尔": {
+   "p": "kasaer",
+   "i": "kse"
+  },
+  "今夜，大闹一场！": {
+   "p": "jinyedanaoyichang",
+   "i": "jydnyc"
+  },
   "卡萨布兰卡": {
    "p": "kasabulanka",
    "i": "ksblk"
@@ -6225,6 +6337,10 @@
   "静寂、微眠、安宁之白": {
    "p": "jingjiweimiananningzhibai",
    "i": "jjwmanzb"
+  },
+  "可怖·META": {
+   "p": "kebu",
+   "i": "kb"
   },
   "可畏": {
    "p": "kewei",
@@ -6658,6 +6774,10 @@
    "p": "denghuojiaqijianghegongxu",
    "i": "dhjqjhgx"
   },
+  "演出“魔法”练习中": {
+   "p": "yanchumofalianxizhong",
+   "i": "ycmflxz"
+  },
   "圣女贞德-王国军圣女": {
    "p": "shengnvzhendewangguojunshengnv",
    "i": "snzdwgjsn"
@@ -6689,6 +6809,10 @@
   "邮轮上的诱人午后": {
    "p": "youlunshangdeyourenwuhou",
    "i": "ylsdyrwh"
+  },
+  "圣路易斯·改": {
+   "p": "shengluyisigai",
+   "i": "slysg"
   },
   "圣马丁号": {
    "p": "shengmadinghao",
@@ -6750,9 +6874,9 @@
    "p": "aisaikesi",
    "i": "asks"
   },
-  "aisaikesi_10": {
-   "p": "",
-   "i": ""
+  "泳池里的默契训练": {
+   "p": "yongchilidemoqixunlian",
+   "i": "ycldmqxl"
   },
   "66号公路之旅": {
    "p": "haogongluzhilv",
@@ -7394,9 +7518,9 @@
    "p": "",
    "i": ""
   },
-  "VowMode": {
-   "p": "",
-   "i": ""
+  "Vow mode（誓言模式）": {
+   "p": "shiyanmoshi",
+   "i": "syms"
   },
   "奈美子": {
    "p": "naimeizi",
@@ -7850,6 +7974,14 @@
    "p": "tututediao",
    "i": "tttd"
   },
+  "小{namecode:294}": {
+   "p": "xiao",
+   "i": "x"
+  },
+  "小{namecode:84}": {
+   "p": "xiao",
+   "i": "x"
+  },
   "小企业": {
    "p": "xiaoqiye",
    "i": "xqy"
@@ -8086,6 +8218,10 @@
    "p": "baituyidongyebudong",
    "i": "btydybd"
   },
+  "恋天使的呼唤": {
+   "p": "liantianshidehuhuan",
+   "i": "ltsdhh"
+  },
   "川内": {
    "p": "chuannei",
    "i": "cn"
@@ -8265,6 +8401,10 @@
   "阳光下的温泉街": {
    "p": "yangguangxiadewenquanjie",
    "i": "ygxdwqj"
+  },
+  "希佩尔海军上将.改": {
+   "p": "xipeierhaijunshangjianggai",
+   "i": "xpehjsjg"
   },
   "希佩尔海军上将(μ兵装)": {
    "p": "xipeierhaijunshangjiangbingzhuang",
@@ -9574,7 +9714,7 @@
    "p": "biaoqiang",
    "i": "bq"
   },
-  "biaoqiang_10": {
+  "PINKLOVE★Heart Lancer": {
    "p": "",
    "i": ""
   },
@@ -10049,6 +10189,10 @@
   "绽放于至深之夜": {
    "p": "zhanfangyuzhishenzhiye",
    "i": "zfyzszy"
+  },
+  "测试者": {
+   "p": "ceshizhe",
+   "i": "csz"
   },
   "济安": {
    "p": "jian",
@@ -11146,6 +11290,14 @@
    "p": "jiaoshibiandeshengxiatianshi",
    "i": "jsbdsxts"
   },
+  "空想": {
+   "p": "kongxiang",
+   "i": "kx"
+  },
+  "怦然心动！": {
+   "p": "pengranxindong",
+   "i": "prxd"
+  },
   "突击者": {
    "p": "tujizhe",
    "i": "tjz"
@@ -11329,6 +11481,10 @@
   "交错的温柔时光": {
    "p": "jiaocuodewenroushiguang",
    "i": "jcdwrsg"
+  },
+  "绮梦安然": {
+   "p": "qimenganran",
+   "i": "qmar"
   },
   "约克城·META": {
    "p": "yuekecheng",
@@ -11625,6 +11781,14 @@
   "静雅之所的安逸": {
    "p": "jingyazhisuodeanyi",
    "i": "jyzsday"
+  },
+  "美莉艾拉 天使空降队／美花莉": {
+   "p": "meiliailatianshikongjiangduimeihuali",
+   "i": "mlaltskjdmhl"
+  },
+  "献给幸运的你": {
+   "p": "xiangeixingyundeni",
+   "i": "xgxydn"
   },
   "群白之心": {
    "p": "qunbaizhixin",
@@ -12062,6 +12226,14 @@
    "p": "yuexiadexiehou",
    "i": "yxdxh"
   },
+  "莉莉艾露 天使空降队／理理沙": {
+   "p": "liliailutianshikongjiangduililisha",
+   "i": "llaltskjdlls"
+  },
+  "身心皆奉": {
+   "p": "shenxinjiefeng",
+   "i": "sxjf"
+  },
   "莫加多尔": {
    "p": "mojiaduoer",
    "i": "mjde"
@@ -12074,13 +12246,9 @@
    "p": "xiuzhendehulitianshi",
    "i": "xzdhlts"
   },
-  "共坠的渴慕（L2D）": {
+  "共坠的渴慕": {
    "p": "gongzhuidekemu",
    "i": "gzdkm"
-  },
-  "共坠的渴慕（动态）": {
-   "p": "gongzhuidekemudongtai",
-   "i": "gzdkmdt"
   },
   "莫妮卡": {
    "p": "monika",
@@ -12474,6 +12642,14 @@
    "p": "shizuoxingxianjinbingzhuangsheyingyong",
    "i": "szxxjbzsyy"
   },
+  "诺曼底": {
+   "p": "nuomandi",
+   "i": "nmd"
+  },
+  "今夜，由谁征服？": {
+   "p": "jinyeyoushuizhengfu",
+   "i": "jyyszf"
+  },
   "诺瓦露": {
    "p": "nuowalu",
    "i": "nwl"
@@ -12649,6 +12825,10 @@
   "至福的侍奉": {
    "p": "zhifudeshifeng",
    "i": "zfdsf"
+  },
+  "贝尔法斯特·改": {
+   "p": "beierfasitegai",
+   "i": "befstg"
   },
   "克拉达的誓约": {
    "p": "keladadeshiyue",
@@ -13038,13 +13218,9 @@
    "p": "gubaozhongdekongbushunv",
    "i": "gbzdkbsn"
   },
-  "jinluhao_3": {
-   "p": "",
-   "i": ""
-  },
-  "jinluhao_4": {
-   "p": "",
-   "i": ""
+  "微笑的白色魅影": {
+   "p": "weixiaodebaisemeiying",
+   "i": "wxdbsmy"
   },
   "铁角号": {
    "p": "tiejiaohao",
@@ -13174,6 +13350,14 @@
    "p": "youxianchunri",
    "i": "yxcr"
   },
+  "长蛇号": {
+   "p": "zhangshehao",
+   "i": "zsh"
+  },
+  "纯白的捕食者": {
+   "p": "chunbaidebushizhe",
+   "i": "cbdbsz"
+  },
   "长门": {
    "p": "changmen",
    "i": "cm"
@@ -13266,13 +13450,13 @@
    "p": "hongtaohuanghoudeshenpan",
    "i": "hthhdsp"
   },
-  "阿尔及利亚-王国军方旗骑士": {
-   "p": "aerjiliyawangguojunfangqiqishi",
-   "i": "aejlywgjfqqs"
-  },
   "严厉女仆不严厉": {
    "p": "yanlinvpubuyanli",
    "i": "ylnpbyl"
+  },
+  "阿尔及利亚-王国军方旗骑士": {
+   "p": "aerjiliyawangguojunfangqiqishi",
+   "i": "aejlywgjfqqs"
   },
   "阿尔及利亚·META": {
    "p": "aerjiliya",
@@ -13305,6 +13489,10 @@
   "晨光里的事故": {
    "p": "chenguanglideshigu",
    "i": "cgldsg"
+  },
+  "生涩的游戏时光": {
+   "p": "shengsedeyouxishiguang",
+   "i": "ssdyxsg"
   },
   "阿尔汉格尔斯克": {
    "p": "aerhangeersike",
@@ -13850,10 +14038,6 @@
    "p": "meihuodetediaoyinpin",
    "i": "mhdtdyp"
   },
-  "马克斯·殷麦曼": {
-   "p": "makesiyinmaiman",
-   "i": "mksymm"
-  },
   "马可·波罗": {
    "p": "makeboluo",
    "i": "mkbl"
@@ -13974,9 +14158,13 @@
    "p": "baihuaqingyun",
    "i": "bhqy"
   },
-  "高梁": {
-   "p": "gaoliang",
-   "i": "gl"
+  "骑士保罗": {
+   "p": "qishibaoluo",
+   "i": "qsbl"
+  },
+  "吧台下，避难中——": {
+   "p": "bataixiabinanzhong",
+   "i": "btxbnz"
   },
   "高雄": {
    "p": "gaoxiong",
@@ -14182,9 +14370,13 @@
    "p": "daiduo",
    "i": "dd"
   },
-  "多愁的BlsqueDoll": {
+  "多愁的BIsqueDoll": {
    "p": "duochoude",
    "i": "dcd"
+  },
+  "白羽的祈祷": {
+   "p": "baiyudeqidao",
+   "i": "bydqd"
   },
   "黛朵(μ兵装)": {
    "p": "daiduobingzhuang",

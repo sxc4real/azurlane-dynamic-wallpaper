@@ -11,6 +11,7 @@ from pathlib import Path
 from core.registry import ExporterPlugin
 from core.wallpaper import (
     SPINE_RUNTIME,
+    SPINE_RUNTIME_43,
     WALLPAPER_LAYOUT,
     bg_css_for_skin,
     export_defaults,
@@ -21,6 +22,11 @@ from core.wallpaper import (
     project_json,
     render_template,
 )
+
+
+def _detect_spine_major(skel: bytes) -> int:
+    m = re.search(rb"(\d+)\.\d+(?:\.\d+)?", skel[:64])
+    return int(m.group(1)) if m else 3
 
 
 class WallpaperSpineExporter(ExporterPlugin):
@@ -34,12 +40,12 @@ class WallpaperSpineExporter(ExporterPlugin):
         assets.mkdir(parents=True, exist_ok=True)
 
         src_dir = Path(options["root"]) / "resources" / skin["asset"]["dir"]
-        shutil.copy2(SPINE_RUNTIME, proj / "spine-webgl-3.8.js")
         shutil.copy2(WALLPAPER_LAYOUT, proj / "wallpaper-layout.js")
 
         layers = []
         bg_images = []
         has_login = False
+        spine_major = 3
         for layer in skin["asset"]["layers"]:
             if "skel" not in layer:
                 # 独立背景图图层（*BG.png，无骨架，如海咲-夜空盛放之花）：
@@ -49,6 +55,7 @@ class WallpaperSpineExporter(ExporterPlugin):
                     bg_images.append("assets/" + layer["bg"])
                 continue
             skel = (src_dir / layer["skel"]).read_bytes()
+            spine_major = max(spine_major, _detect_spine_major(skel))
             # 自动检测 login 动画：直接在 skel 二进制里搜动画名字符串
             # （比运行时解析轻量；碧蓝 skel 动画名以可读 ASCII 存储）
             if b"login" in skel:
@@ -66,8 +73,17 @@ class WallpaperSpineExporter(ExporterPlugin):
                 "textures": textures,
             })
 
+        if spine_major >= 4:
+            runtime_src = SPINE_RUNTIME_43
+            runtime_file = "spine-webgl-4.3.js"
+        else:
+            runtime_src = SPINE_RUNTIME
+            runtime_file = "spine-webgl-3.8.js"
+        shutil.copy2(runtime_src, proj / runtime_file)
+
         # 互动语音：开关开启且本地有该船语音时复制进壁纸并注入运行时配置
         voice_on = bool(options.get("voice", True))
+        subtitle_on = bool(options.get("subtitle", True)) and voice_on
         voice_cfg = None
         if voice_on:
             try:
@@ -124,14 +140,18 @@ class WallpaperSpineExporter(ExporterPlugin):
 
         html = render_template(
             "wallpaper_spine.html",
+            SPINE_RUNTIME_FILE=runtime_file,
+            SPINE_MAJOR=str(spine_major),
             LAYERS_JSON=json.dumps(layers, ensure_ascii=False),
             BG_IMAGES_JSON=json.dumps(bg_images, ensure_ascii=False),
             TITLE=f"{skin['ship']} · {skin['name']}",
+            TITLE_JSON=json.dumps(f"{skin['ship']} · {skin['name']}", ensure_ascii=False),
             BG_CSS=bg_css_for_skin(
                 skin, options.get("root"), options.get("bg", "monet"), options.get("bgColor")
             ),
             VOICE_JSON=json.dumps(voice_cfg, ensure_ascii=False) if voice_cfg else "null",
             VOICE="true" if voice_on else "false",
+            SUBTITLE="true" if subtitle_on else "false",
             INTRO="true" if intro_on else "false",
             INTERACT="true" if interact_on else "false",
             HIT_AREAS_JSON=json.dumps(hit_areas, ensure_ascii=False),
@@ -152,6 +172,7 @@ class WallpaperSpineExporter(ExporterPlugin):
                     animation=options.get("animation") or "",
                     spine=True,
                     voice=voice_on,
+                    subtitle=subtitle_on,
                     intro=intro_on,
                     interact=bool(options.get("interact", True)),
                 ),

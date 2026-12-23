@@ -178,6 +178,18 @@
         </div>
       </n-card>
 
+      <n-card v-if="isDevMode" title="开发调试" size="small" class="wc-card">
+        <p class="dim">
+          通过独立重启脚本关闭当前开发栈并重新拉起 start_dev.bat，彻底脱离当前进程树。
+        </p>
+        <div class="row">
+          <n-button size="small" type="warning" secondary :loading="restarting" @click="doRestartServices">
+            ↻ 一键重启软件
+          </n-button>
+          <span v-if="restartStage" class="dim">{{ restartStage }}</span>
+        </div>
+      </n-card>
+
       <n-card title="已下载资源" size="small" class="wc-card span-2">
         <div class="row" style="margin-bottom: 10px">
           <n-button size="small" type="primary" :loading="loading" @click="refresh">
@@ -337,11 +349,37 @@ const voiceBackfilling = ref(false)
 const voiceCleaning = ref(false)
 const cleanBundlesOnExit = ref(false)
 const cleaningBundles = ref(false)
+const isDevMode = import.meta.env.DEV
+const restarting = ref(false)
+const restartStage = ref('')
 const pluginGroups = [
   { title: '资源来源', items: [{ id: 'cdn', name: '官方 CDN' }, { id: 'local', name: '本地导入' }] },
   { title: '提取器', items: [{ id: 'spine', name: 'Spine 提取' }, { id: 'live2d', name: 'Live2D 提取' }, { id: 'static', name: '静态立绘提取' }] },
   { title: '导出器', items: [{ id: 'we-spine', name: 'Spine 壁纸导出' }, { id: 'we-l2d', name: 'Live2D 壁纸导出' }] },
 ]
+
+async function doRestartServices() {
+  if (restarting.value) return
+  restarting.value = true
+  restartStage.value = '正在唤起独立重启脚本…'
+  try {
+    const res = await bridge.restartServices()
+    if (!res || !res.ok) {
+      const errMsg = (res && res.error) || '重启请求失败'
+      const hint = /404/.test(errMsg) ? '（当前后端为旧进程，请先手动重开一次 start_dev.bat）' : ''
+      message.error(errMsg + hint)
+      restartStage.value = ''
+      restarting.value = false
+      return
+    }
+    restartStage.value = '重启脚本已启动，当前窗口即将关闭并重新打开…'
+    message.success('正在通过 start_dev.bat 重启，请稍候…')
+  } catch (e) {
+    message.error('重启失败：' + (e.message || e))
+    restartStage.value = ''
+    restarting.value = false
+  }
+}
 
 function typeLabel(t) {
   if (t === 'spine') return 'Spine'

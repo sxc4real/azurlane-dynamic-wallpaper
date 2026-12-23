@@ -32,8 +32,11 @@ const API_ACTIONS = {
   getConfig: { path: '/api/config', method: 'GET' },
   setConfig: { path: '/api/config', method: 'POST' },
   voiceStatus: { path: '/api/voice/status', method: 'GET' },
+  l2dConfig: { path: '/api/l2d/config', method: 'GET' },
   voiceBackfill: { path: '/api/voice/backfill', method: 'POST' },
   voiceClean: { path: '/api/voice/clean', method: 'POST' },
+  health: { path: '/api/health', method: 'GET' },
+  restartServices: { path: '/api/system/restart', method: 'POST' },
 }
 
 // pywebview 侧的方法名（Python snake_case）
@@ -87,11 +90,11 @@ function bodyFor(name, args) {
 
 async function callBackend(name, args) {
   const cfg = API_ACTIONS[name]
-  const opts = { method: cfg.method, headers: { 'Content-Type': 'application/json' } }
+  const opts = { method: cfg.method, headers: { 'Content-Type': 'application/json' }, cache: 'no-store' }
   let url = `${API_BASE}${cfg.path}`
   if (cfg.method === 'POST') {
     opts.body = JSON.stringify(bodyFor(name, args))
-  } else if (name === 'voiceStatus') {
+  } else if (name === 'voiceStatus' || name === 'l2dConfig') {
     url += `?painting=${encodeURIComponent((args[0] || ''))}`
   }
   const resp = await fetch(url, opts)
@@ -161,6 +164,7 @@ export const bridge = {
   exportImageData: (ship, bundle, name, dataUrl, index) => call('exportImageData', ship, bundle, name, dataUrl, index),
   listDownloaded: () => call('listDownloaded'),
   voiceStatus: (painting) => call('voiceStatus', painting),
+  l2dConfig: (painting) => call('l2dConfig', painting),
   voiceBackfill: () => call('voiceBackfill'),
   voiceClean: (all = false) => call('voiceClean', all),
   deleteSkin: (ship, bundle, name) => call('deleteSkin', ship, bundle, name),
@@ -175,4 +179,6 @@ export const bridge = {
   syncWiki: () => call('syncWiki'),
   getConfig: () => call('getConfig'),
   setConfig: (cfg) => call('setConfig', cfg),
+  health: () => call('health'),
+  restartServices: () => call('restartServices'),
 }

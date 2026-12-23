@@ -3,8 +3,14 @@
 import { ref } from 'vue'
 
 export const voiceEnabled = ref(localStorage.getItem('azl_voice_play') !== '0')
+export const subtitleEnabled = ref(localStorage.getItem('azl_subtitle_show') !== '0')
 
 export function toggleVoice() {
   voiceEnabled.value = !voiceEnabled.value
   localStorage.setItem('azl_voice_play', voiceEnabled.value ? '1' : '0')
+}
+
+export function toggleSubtitle() {
+  subtitleEnabled.value = !subtitleEnabled.value
+  localStorage.setItem('azl_subtitle_show', subtitleEnabled.value ? '1' : '0')
 }

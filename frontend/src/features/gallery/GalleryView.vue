@@ -160,6 +160,15 @@
               <span class="stage-info-name">{{ selectedShip.name }}</span>
               <span class="stage-info-skin">{{ currentSkin.name }}</span>
             </div>
+            <transition name="stage-sub-fade">
+              <div
+                v-if="subtitleEnabled && l2dSubtitle && currentSkin && (currentSkin.type === 'live2d' || currentSkin.type === 'spine')"
+                class="stage-subtitle-bar"
+              >
+                <span class="stage-subtitle-who">{{ selectedShip ? selectedShip.name : '' }}</span>
+                <span class="stage-subtitle-text">{{ l2dSubtitle }}</span>
+              </div>
+            </transition>
             <div v-if="currentSkin && (currentSkin.type === 'live2d' || currentSkin.type === 'spine')" class="l2d-panel-a" :class="{ collapsed: l2dPanelCollapsed }">
               <div class="l2d-panel-a-head">
                 <span class="l2d-panel-a-title"><span class="l2d-panel-a-dot"></span>互动控制</span>
@@ -168,6 +177,25 @@
                 </button>
               </div>
               <div v-if="!l2dPanelCollapsed" class="l2d-panel-a-body">
+                <div v-if="currentDualForms.length >= 2" class="l2d-dual-block">
+                  <div class="l2d-dual-label">形态切换</div>
+                  <div class="l2d-dual-seg">
+                    <button
+                      v-for="form in currentDualForms"
+                      :key="form.skin.key"
+                      class="l2d-dual-item"
+                      :class="{ active: form.index === currentSkinIndex }"
+                      :title="form.skin.status === 'downloaded' ? `${form.typeLabel} · ${form.skin.name}` : `${form.typeLabel} · 未下载`"
+                      @click="currentSkinIndex = form.index"
+                    >
+                      {{ form.typeLabel }}
+                      <span v-if="form.skin.status !== 'downloaded'" class="l2d-dual-miss">·未下载</span>
+                    </button>
+                  </div>
+                  <div v-if="currentDualForms.every((f) => f.skin && f.skin.asset)" class="l2d-dual-hint">
+                    导出时将自动打包双形态，可在 WE 面板切换
+                  </div>
+                </div>
                 <div class="l2d-seg" :class="{ 'on-interact': interactionMode }">
                   <div class="l2d-seg-thumb"></div>
                   <button class="l2d-seg-item" :class="{ active: !interactionMode }" @click="interactionMode = false">
@@ -191,6 +219,13 @@
                   </span>
                   <div class="l2d-switch-txt">互动语音<small>点击角色时播放台词</small></div>
                   <span class="l2d-switch" :class="{ on: voiceEnabled }" :title="voiceEnabled ? '关闭互动语音与台词' : '开启互动语音与台词'" @click="toggleVoice"></span>
+                </div>
+                <div class="l2d-switch-row">
+                  <span class="l2d-switch-ico" :class="{ on: subtitleEnabled }">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+                  </span>
+                  <div class="l2d-switch-txt">显示台词<small>在壁纸下方显示字幕（导出壁纸同步）</small></div>
+                  <span class="l2d-switch" :class="{ on: subtitleEnabled }" :title="subtitleEnabled ? '隐藏壁纸下方台词' : '显示壁纸下方台词'" @click="toggleSubtitle"></span>
                 </div>
                 <div v-if="currentSkin.type === 'live2d' || currentSkin.type === 'spine'" class="l2d-switch-row">
                   <span class="l2d-switch-ico" :class="{ on: showHitAreas }">
@@ -217,6 +252,10 @@
                   </div>
                   <span class="l2d-switch" :class="{ on: introOn }" :title="introOn ? '关闭开场动画' : '开启开场动画'" @click="introOn = !introOn"></span>
                 </div>
+                <button type="button" class="l2d-reset-btn" title="重置参数与表情，回到初始待机动画" @click="resetPreviewToIdle">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  一键重置
+                </button>
                 <div class="l2d-subtitle-a" :class="{ empty: !l2dSubtitle }">
                   <span v-if="l2dSubtitle" class="l2d-subtitle-a-who">{{ selectedShip ? selectedShip.name : '' }} · {{ currentSkin ? currentSkin.name : '' }}</span>
                   {{ l2dSubtitle || '点击角色互动，台词显示在这里' }}
@@ -234,13 +273,14 @@
         <div class="skin-bar">
           <div class="skin-strip">
             <div
-              v-for="(skin, i) in (selectedShip ? selectedShip.skins : [])"
-              :key="skin.key"
+              v-for="item in skinBarItems"
+              :key="item.key"
               class="skin-chip"
-              :class="{ active: i === currentSkinIndex }"
-              @click="currentSkinIndex = i"
+              :class="{ active: item.indices.includes(currentSkinIndex), 'is-dual': item.isDual }"
+              @click="selectSkinBarItem(item)"
             >
-              {{ skin.name }}
+              {{ item.label }}
+              <span v-if="item.isDual" class="dual-badge">双形态</span>
             </div>
             <span v-if="selectedShip && !selectedShip.skins.length" class="bar-dim">无皮肤</span>
           </div>
@@ -484,7 +524,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { NButton, NInput, NModal, NSelect, NSlider, NAlert } from 'naive-ui'
 import { assetUrl, bridge, metadataUrl, sseUrl } from '../../bridge'
 import { playChime, warmAudio } from '../../utils/sound'
-import { voiceEnabled, toggleVoice } from '../../utils/voice'
+import { voiceEnabled, toggleVoice, subtitleEnabled, toggleSubtitle } from '../../utils/voice'
+import { buildSkinBarItems, getDualFormsAt } from '../../utils/dualForm'
+import { loadSkinLayout, saveSkinLayout } from '../../utils/skinLayout'
 import SpinePreview from '../../components/SpinePreview.vue'
 import Live2DPreview from '../../components/Live2DPreview.vue'
 import StaticPreview from '../../components/StaticPreview.vue'
@@ -659,6 +701,12 @@ function applyWePreset() {
 const interactionMode = ref(false)
 const l2dSubtitle = ref('')
 const l2dPanelCollapsed = ref(false)
+function resetPreviewToIdle() {
+  l2dSubtitle.value = ''
+  if (previewEl.value && typeof previewEl.value.resetToIdle === 'function') {
+    previewEl.value.resetToIdle()
+  }
+}
 const showHitAreas = ref(false)
 // 支持拖拽互动（drag/drag_ex/ex 动画）的 spine 皮肤清单：
 // 由骨架动画扫描得出，这些皮肤互动模式下拖拽会触发 drag 反应动画；
@@ -780,13 +828,43 @@ watch(searchInput, (v) => {
 watch(() => filters.type, () => clearSelection())
 
 const selectedShip = computed(() => ships.value.find((s) => s.id === selectedId.value) || null)
+const skinBarItems = computed(() => buildSkinBarItems(selectedShip.value?.skins))
+const currentDualForms = computed(() => getDualFormsAt(skinBarItems.value, currentSkinIndex.value))
 const currentSkin = computed(() => selectedShip.value?.skins[currentSkinIndex.value] || null)
+function selectSkinBarItem(item) {
+  if (!item) return
+  if (item.indices.includes(currentSkinIndex.value)) return
+  currentSkinIndex.value = item.defaultIndex
+}
 // 切换皮肤时清空右侧面板台词，避免残留上一个皮肤的语音文本
 //（watch 注册时会立即求值一次 getter，必须放在 currentSkin 定义之后）
+let restoringLayout = false
 watch(
   () => currentSkin.value && currentSkin.value.key,
-  () => { l2dSubtitle.value = '' },
+  (key) => {
+    l2dSubtitle.value = ''
+    restoringLayout = true
+    const saved = loadSkinLayout(key)
+    scale.value = saved.scale
+    offsetX.value = saved.offsetX
+    offsetY.value = saved.offsetY
+    alignment.value = saved.alignment
+    restoringLayout = false
+  },
+  { immediate: true },
 )
+watch([scale, offsetX, offsetY, alignment], () => {
+  if (restoringLayout) return
+  const key = currentSkin.value && currentSkin.value.key
+  if (key) {
+    saveSkinLayout(key, {
+      scale: scale.value,
+      offsetX: offsetX.value,
+      offsetY: offsetY.value,
+      alignment: alignment.value,
+    })
+  }
+})
 
 const bgCss = ref('')
 const bgColors = ref([])
@@ -1251,6 +1329,30 @@ function exportCover() {
 }
 
 function exportOptions() {
+  const forms = currentDualForms.value
+  const dualReady = forms.length >= 2 && forms.every((f) => f.skin && f.skin.asset)
+  const dualItem = dualReady
+    ? skinBarItems.value.find((it) => it.isDual && it.indices.includes(currentSkinIndex.value))
+    : null
+  const dualForms = dualReady
+    ? forms.map((f) => {
+        const isCurrent = f.index === currentSkinIndex.value
+        const saved = isCurrent
+          ? { scale: scale.value, offsetX: offsetX.value, offsetY: offsetY.value, alignment: alignment.value }
+          : loadSkinLayout(f.skin.key)
+        return {
+          type: f.skin.type,
+          ship: f.skin.ship,
+          bundle: f.skin.bundle,
+          name: f.skin.name,
+          painting: f.skin.painting,
+          scale: saved.scale,
+          offsetX: saved.offsetX,
+          offsetY: saved.offsetY,
+          alignment: saved.alignment,
+        }
+      })
+    : undefined
   return {
     bg: bgStyle.value,
     bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
@@ -1262,9 +1364,11 @@ function exportOptions() {
     intro: introOn.value,
     track: mouseTrackOn.value,
     voice: voiceEnabled.value,
+    subtitle: subtitleEnabled.value,
     showHitAreas: showHitAreas.value,
     previewImage: exportCover(),
     previewColors: bgColors.value,
+    ...(dualForms ? { dualForms, dualBaseName: dualItem ? dualItem.label : undefined } : {}),
   }
 }
 
@@ -1787,8 +1891,7 @@ onBeforeUnmount(() => {
 .l2d-panel-a {
   position: absolute;
   right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 16px;
   z-index: 6;
   width: 252px;
   background: linear-gradient(165deg, rgba(24, 34, 58, 0.78), rgba(10, 14, 24, 0.66));
@@ -1802,8 +1905,15 @@ onBeforeUnmount(() => {
 }
 
 .l2d-panel-a.collapsed {
-  width: 46px;
-  padding: 10px 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 13px;
+  opacity: 0.72;
+}
+
+.l2d-panel-a.collapsed:hover {
+  opacity: 1;
 }
 
 .l2d-panel-a-head {
@@ -1853,13 +1963,129 @@ onBeforeUnmount(() => {
   color: #fff;
 }
 
+.l2d-panel-a.collapsed .l2d-panel-a-title {
+  display: none;
+}
+
 .l2d-panel-a.collapsed .l2d-panel-a-head {
+  width: 100%;
+  height: 100%;
   margin-bottom: 0;
   justify-content: center;
 }
 
+.l2d-panel-a.collapsed .l2d-panel-a-collapse {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.l2d-reset-btn {
+  margin-top: 7px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(240, 235, 227, 0.9);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.l2d-reset-btn:hover {
+  background: rgba(201, 168, 76, 0.22);
+  border-color: rgba(201, 168, 76, 0.5);
+  color: #fff;
+}
+
 .l2d-panel-a.collapsed .l2d-panel-a-body {
   display: none;
+}
+
+/* 分段控件：双形态切换 */
+.l2d-dual-block {
+  margin-bottom: 8px;
+}
+
+.l2d-dual-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.58);
+  margin: 0 2px 4px;
+}
+
+.l2d-dual-seg {
+  display: flex;
+  gap: 3px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.l2d-dual-item {
+  flex: 1;
+  border: none;
+  border-radius: 9px;
+  padding: 6px 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.l2d-dual-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.l2d-dual-item.active {
+  color: #fff;
+  background: linear-gradient(120deg, rgba(201, 168, 76, 0.9), rgba(74, 111, 165, 0.85));
+  box-shadow: 0 3px 12px rgba(201, 168, 76, 0.35);
+}
+
+.l2d-dual-miss {
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.l2d-dual-hint {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.skin-chip.is-dual {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dual-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+  background: rgba(201, 168, 76, 0.2);
+  color: #8f6b1e;
+  border: 1px solid rgba(201, 168, 76, 0.42);
+}
+
+.skin-chip.active .dual-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 /* 分段控件：拖拽 / 互动 */
@@ -2044,7 +2270,7 @@ onBeforeUnmount(() => {
 
 .stage-fullscreen-btn {
   position: absolute;
-  top: 14px;
+  bottom: 12px;
   right: 16px;
   z-index: 5;
   width: 34px;
@@ -2311,13 +2537,59 @@ onBeforeUnmount(() => {
 
 .zoom-hint {
   position: absolute;
-  right: 16px;
-  bottom: 14px;
+  right: 58px;
+  bottom: 16px;
   color: rgba(255, 255, 255, 0.55);
   font-size: 12px;
   background: rgba(0, 0, 0, 0.35);
   padding: 3px 10px;
   border-radius: 999px;
+}
+
+.stage-subtitle-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 12;
+  max-width: min(76%, 760px);
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: rgba(12, 16, 28, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(252, 252, 255, 0.96);
+  text-align: center;
+  line-height: 1.55;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.stage-subtitle-who {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.88);
+  vertical-align: 1px;
+}
+
+.stage-sub-fade-enter-active,
+.stage-sub-fade-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.stage-sub-fade-enter-from,
+.stage-sub-fade-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 6px);
 }
 
 .preview-placeholder {

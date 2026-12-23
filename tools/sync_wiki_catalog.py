@@ -540,10 +540,15 @@ def attribute_new_ships(
         if not w:
             continue
         rows = w["skins"]
-        if rows and len(paints) != len(rows) + 1:
-            continue  # 数量对不上，避免错配
         outfit_paints = [p for p in paints if p != base]
-        if rows and len(outfit_paints) != len(rows):
+        dual_form = (
+            len(rows) == 1
+            and len(outfit_paints) == 2
+            and {skin_type(p) for p in outfit_paints} == {"live2d", "spine"}
+        )
+        if rows and not dual_form and len(paints) != len(rows) + 1:
+            continue  # 数量对不上，避免错配
+        if rows and not dual_form and len(outfit_paints) != len(rows):
             continue
         # 通过校验：写入新船 + 皮肤
         name = w["name"]
@@ -554,14 +559,18 @@ def attribute_new_ships(
         })
         for p in paints:
             idx = outfit_paints.index(p) if p in outfit_paints else -1
-            if idx >= 0 and idx < len(rows):
+            ptype = skin_type(p)
+            if dual_form and idx >= 0:
+                suffix = "（L2D）" if ptype == "live2d" else "（动态）"
+                sname = rows[0]["name"] + suffix
+            elif idx >= 0 and idx < len(rows):
                 sname = rows[idx]["name"]
             else:
                 sname = name
             bundle = p[len(base):]
             new_skins.append({
                 "ship": name, "name": sname, "bundle": bundle,
-                "painting": p, "type": skin_type(p),
+                "painting": p, "type": ptype,
             })
         report.append({"name": name, "paintings": paints, "skins": len(rows)})
         unmatched.discard(next((k for k in unmatched if wmap[k] is w), ""))

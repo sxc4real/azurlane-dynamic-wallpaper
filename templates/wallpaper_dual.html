@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{TITLE}}</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #050510; }
+  #bg-layer { position: fixed; inset: 0; z-index: 0; }
+  #canvas { display: block; width: 100vw; height: 100vh; background: transparent; position: relative; z-index: 1; }
+  #canvas.spine-mode { opacity: 0; transition: opacity .8s; }
+  #canvas.spine-mode.ready { opacity: 1; }
+  #subtitle-bar {
+    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 20;
+    max-width: min(76vw, 820px); padding: 10px 22px; border-radius: 14px;
+    background: rgba(12, 16, 28, 0.66); border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: rgba(252, 252, 255, 0.96); text-align: center; line-height: 1.55;
+    font-size: 15px; letter-spacing: 0.3px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #subtitle-bar.hidden { opacity: 0; transform: translate(-50%, 6px); }
+  #subtitle-who {
+    display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14); font-size: 12px; letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.88); vertical-align: 1px;
+  }
+  #hit-overlay {
+    position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden;
+  }
+  .hit-box {
+    position: absolute; border: 1.5px dashed rgba(255, 255, 255, 0.85); color: #fff;
+    font-size: 12px; line-height: 18px; padding: 0 5px; border-radius: 4px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); box-sizing: border-box;
+    background: rgba(90, 140, 255, 0.22);
+  }
+  .hit-head, .hit-touch_head { background: rgba(255, 90, 90, 0.24); border-color: rgba(255, 120, 120, 0.9); }
+  .hit-body, .hit-touch_body { background: rgba(90, 140, 255, 0.22); border-color: rgba(140, 180, 255, 0.9); }
+  .hit-special, .hit-touch_special, .hit-touch_special_2, .hit-touch_special_normal { background: rgba(90, 220, 140, 0.22); border-color: rgba(140, 255, 180, 0.9); }
+  .hit-drag, .hit-drag_ex, .hit-random { background: rgba(190, 120, 255, 0.25); border-color: rgba(210, 160, 255, 0.9); }
+  .hit-idle { background: rgba(255, 170, 80, 0.25); border-color: rgba(255, 200, 120, 0.9); }
+  .hit-idle-reset { background: rgba(50, 220, 175, 0.24); border-color: rgba(90, 255, 210, 0.95); }
+  .hit-click { background: rgba(70, 210, 235, 0.24); border-color: rgba(120, 230, 250, 0.9); }
+</style>
+<script>
+// 双形态单页壁纸（零 iframe，彻底规避 WE CEF 对 file:// 子框架的拦截与黑屏）：
+// 每次只按当前形态加载一个运行时（Live2D 或 Spine），切换时写入 localStorage 并 location.reload()，
+// 100% 释放上一个引擎的 WebGL/纹理/音频，URL 始终保持在顶层 index.html。
+var DUAL_DEFAULT_FORM = {{DEFAULT_FORM_JSON}};
+var DUAL_FORM_KEY = {{FORM_STORAGE_KEY_JSON}};
+var DUAL_L2D_BG_CSS = {{L2D_BG_CSS_JSON}};
+var DUAL_SPINE_BG_CSS = {{SPINE_BG_CSS_JSON}};
+var DUAL_SPINE_RUNTIME = {{SPINE_RUNTIME_FILE_JSON}};
+var DUAL_L2D_PAYLOAD = {{L2D_PAYLOAD_JSON}};
+
+function _dualNormForm(v) {
+  var s = String(v || "").toLowerCase();
+  return (s === "live2d" || s === "spine") ? s : "";
+}
+
+var _dualSavedForm = "";
+try {
+  var _qp = /[?&]form=(live2d|spine)\b/i.exec(location.search || "");
+  if (_qp) _dualSavedForm = _qp[1].toLowerCase();
+} catch (e) {}
+if (!_dualSavedForm) {
+  try { _dualSavedForm = _dualNormForm(localStorage.getItem(DUAL_FORM_KEY)); } catch (e) {}
+}
+var ACTIVE_FORM = _dualSavedForm || _dualNormForm(DUAL_DEFAULT_FORM) || "live2d";
+
+// 在引擎脚本注册 wallpaperPropertyListener 前安装透明代理，
+// 截获 formmode 变更并把其余属性无损转发给当前引擎。
+(function () {
+  var inner = null;
+  var pendingProps = null;
+  var pendingPaused = null;
+  var reloading = false;
+  var firstPush = true;
+
+  var wrapper = {
+    applyUserProperties: function (properties) {
+      if (reloading || !properties) return;
+      var wasFirst = firstPush;
+      firstPush = false;
+      var hasForm = Object.prototype.hasOwnProperty.call(properties, "formmode");
+      if (hasForm) {
+        var nextForm = _dualNormForm(properties.formmode && properties.formmode.value);
+        if (nextForm && nextForm !== ACTIVE_FORM) {
+          reloading = true;
+          try { localStorage.setItem(DUAL_FORM_KEY, nextForm); } catch (e) {}
+          location.reload();
+          return;
+        }
+      }
+      var rest = {};
+      var count = 0;
+      for (var k in properties) {
+        if (!Object.prototype.hasOwnProperty.call(properties, k) || k === "formmode") continue;
+        rest[k] = properties[k];
+        count++;
+      }
+      if (!count) return;
+      if (inner && typeof inner.applyUserProperties === "function") {
+        inner.applyUserProperties(rest);
+      } else if (wasFirst || pendingProps) {
+        pendingProps = Object.assign({}, pendingProps || {}, rest);
+      }
+    },
+    setPaused: function (paused) {
+      pendingPaused = !!paused;
+      if (inner && typeof inner.setPaused === "function") inner.setPaused(pendingPaused);
+    }
+  };
+
+  Object.defineProperty(window, "wallpaperPropertyListener", {
+    configurable: true,
+    enumerable: true,
+    get: function () { return wrapper; },
+    set: function (val) {
+      inner = val && typeof val === "object" ? val : null;
+      if (inner && pendingProps && typeof inner.applyUserProperties === "function") {
+        var p = pendingProps;
+        pendingProps = null;
+        inner.applyUserProperties(p);
+      }
+      if (inner && pendingPaused !== null && typeof inner.setPaused === "function") {
+        inner.setPaused(pendingPaused);
+      }
+    }
+  });
+
+  window.__dualActiveForm = ACTIVE_FORM;
+  window.__dualSwitchForm = function (nextForm) {
+    if (reloading) return;
+    var nf = _dualNormForm(nextForm);
+    if (!nf || nf === ACTIVE_FORM) return;
+    reloading = true;
+    try { localStorage.setItem(DUAL_FORM_KEY, nf); } catch (e) {}
+    location.reload();
+  };
+  window.__dualState = function () {
+    return {
+      activeForm: ACTIVE_FORM,
+      defaultForm: DUAL_DEFAULT_FORM,
+      hasInnerListener: !!inner,
+    };
+  };
+})();
+</script>
+</head>
+<body>
+<div id="bg-layer"></div>
+<canvas id="canvas"></canvas>
+<div id="hit-overlay"></div>
+<div id="subtitle-bar" class="hidden"><span id="subtitle-who"></span><span id="subtitle-text"></span></div>
+<script>
+(function () {
+  var bg = document.getElementById("bg-layer");
+  var canvas = document.getElementById("canvas");
+  if (ACTIVE_FORM === "spine") {
+    if (bg) bg.style.cssText += ";" + DUAL_SPINE_BG_CSS;
+    if (canvas) canvas.classList.add("spine-mode");
+    document.write('<script src="spine/' + DUAL_SPINE_RUNTIME + '"><\/script>');
+    document.write('<script src="spine/wallpaper-layout.js"><\/script>');
+    document.write('<script src="spine/spine-boot.js"><\/script>');
+  } else {
+    if (bg) bg.style.cssText += ";" + DUAL_L2D_BG_CSS;
+    window.__L2D_CONFIG = DUAL_L2D_PAYLOAD.config;
+    window.__L2D_VOICE = DUAL_L2D_PAYLOAD.voice;
+    window.__L2D_SHIP_CFG = DUAL_L2D_PAYLOAD.shipCfg;
+    window.__L2D_TITLE = DUAL_L2D_PAYLOAD.title;
+    window.__L2D_INIT = DUAL_L2D_PAYLOAD.init;
+    document.write('<script src="live2d/live2dcubismcore.min.js"><\/script>');
+    document.write('<script src="live2d/wallpaper-layout.js"><\/script>');
+    document.write('<script src="live2d/live2d-app.js"><\/script>');
+  }
+})();
+</script>
+</body>
+</html>

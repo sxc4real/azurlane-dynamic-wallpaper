@@ -22561,9 +22561,9 @@ void main(void)\r
         innerHTML: text,
         style: style.toCSS(resolution)
       }), this._styleElement.textContent = style.toGlobalCSS(), document.body.appendChild(this._svgRoot);
-      const contentBounds = this._domElement.getBoundingClientRect();
+      const contentBounds2 = this._domElement.getBoundingClientRect();
       this._svgRoot.remove();
-      const { width, height } = contentBounds;
+      const { width, height } = contentBounds2;
       (width > this.maxWidth || height > this.maxHeight) && console.warn("[HTMLText] Large expanse of text, increase HTMLText.maxWidth or HTMLText.maxHeight property.");
       const contentWidth = Math.min(this.maxWidth, Math.ceil(width)), contentHeight = Math.min(this.maxHeight, Math.ceil(height));
       return this._svgRoot.setAttribute("width", contentWidth.toString()), this._svgRoot.setAttribute("height", contentHeight.toString()), text !== this._text && (this._domElement.innerHTML = this._text), style !== this._style && (Object.assign(this._domElement, { style: (_a2 = this._style) == null ? void 0 : _a2.toCSS(resolution) }), this._styleElement.textContent = (_b = this._style) == null ? void 0 : _b.toGlobalCSS()), {
@@ -33258,6 +33258,7 @@ void main(void)\r
   let app = null;
   let initW = 0;
   let initH = 0;
+  let contentBounds = null;
   let scale = 100;
   let ox = 0;
   let oy = 0;
@@ -33267,12 +33268,49 @@ void main(void)\r
   let forceLoop = null;
   let resumeOnFinish = false;
   let voiceOn = true;
+  let subtitleOn = true;
   let introOn = true;
   let interactOn = true;
   let mouseTrackOn = true;
+  let showHitAreas = false;
+  let lastHitKey = "";
+  let shipL2dEntries = [];
   let fpsLimit = 60;
   let layoutControl = null;
   let interaction = null;
+  let hudPanel = null;
+  let initialIdleLabel = "";
+  function updateHitOverlay() {
+    const layer = document.getElementById("hit-overlay");
+    if (!layer) return;
+    if (!showHitAreas || !model) {
+      if (lastHitKey !== "") {
+        layer.innerHTML = "";
+        lastHitKey = "";
+      }
+      return;
+    }
+    let rects = [];
+    try {
+      rects = WL.l2dHitAreaRects(model, shipL2dEntries) || [];
+    } catch (e2) {
+      rects = [];
+    }
+    const key = rects.map((r2) => `${r2.label}|${Math.round(r2.rect.x)},${Math.round(r2.rect.y)},${Math.round(r2.rect.w)},${Math.round(r2.rect.h)}`).join(";");
+    if (key === lastHitKey) return;
+    lastHitKey = key;
+    layer.innerHTML = "";
+    for (const r2 of rects) {
+      const el = document.createElement("div");
+      el.className = "hit-box hit-" + r2.kind;
+      el.style.left = r2.rect.x + "px";
+      el.style.top = r2.rect.y + "px";
+      el.style.width = r2.rect.w + "px";
+      el.style.height = r2.rect.h + "px";
+      el.textContent = r2.label;
+      layer.appendChild(el);
+    }
+  }
   function applyLayout() {
     if (!model || !initW || !initH) return;
     const a2 = WL.anchor(alignment);
@@ -33281,14 +33319,44 @@ void main(void)\r
       offsetX: ox,
       offsetY: oy,
       alignX: a2.x,
-      alignY: a2.y
+      alignY: a2.y,
+      content: contentBounds
     });
     model.scale.set(out.sx);
     model.position.set(out.x, out.y);
+    updateHitOverlay();
   }
   function onMouseMove(e2) {
     if (!mouseTrackOn || (layoutControl == null ? void 0 : layoutControl.state.adjustSize) || !model) return;
     model.focus(e2.clientX, e2.clientY);
+  }
+  function stopVoiceAndSubtitle() {
+    if (voiceAudio) {
+      voiceAudio.pause();
+      voiceAudio = null;
+    }
+    hideSubtitle();
+    if (hudPanel) hudPanel.setSubtitle("");
+  }
+  function resetToIdle() {
+    stopVoiceAndSubtitle();
+    if (interaction && typeof interaction.resetParams === "function") interaction.resetParams();
+    if (model) WL.resetL2DParams(model, false);
+    const target = initialIdleLabel || (labelsHas("idle") ? "idle" : labelsHas("home") ? "home" : lastMotionLabel);
+    if (target) {
+      lastMotionLabel = target;
+      playMotionByLabel(target, true, true, false);
+    }
+    if (showHitAreas) {
+      lastHitKey = "";
+      updateHitOverlay();
+    }
+  }
+  function onWheelZoom(e2) {
+    if (!layoutControl || !layoutControl.state.adjustSize) return;
+    e2.preventDefault();
+    const factor = Math.pow(1.1, -e2.deltaY / 100);
+    layoutControl.setLayout({ scale: Math.round(WL.clampScale(scale * factor)) });
   }
   function syncInputMode() {
     var _a2, _b;
@@ -33300,6 +33368,9 @@ void main(void)\r
       } catch (e2) {
       }
     }
+    const cv = document.getElementById("canvas");
+    if (cv) cv.style.cursor = adjusting ? "grab" : "default";
+    if (hudPanel) hudPanel.sync({ adjustSize: adjusting, interact: interactOn });
   }
   function setMouseTrack(on) {
     mouseTrackOn = on;
@@ -33311,7 +33382,7 @@ void main(void)\r
     if (app) app.ticker.maxFPS = fpsLimit;
   }
   async function start() {
-    var _a2;
+    var _a2, _b;
     const cfg = window.__L2D_CONFIG;
     const init2 = window.__L2D_INIT || {};
     scale = WL.clampScale(init2.scale != null ? init2.scale : 100);
@@ -33336,6 +33407,7 @@ void main(void)\r
           voiceAudio.pause();
           voiceAudio = null;
         }
+        hideSubtitle();
         syncInputMode();
       }
     });
@@ -33345,6 +33417,7 @@ void main(void)\r
     alignment = layoutControl.state.alignment;
     const wantAnim = init2.anim || "";
     voiceOn = init2.voice !== false;
+    subtitleOn = init2.subtitle !== false;
     introOn = init2.intro !== false;
     interactOn = init2.interact !== false;
     mouseTrackOn = init2.track !== false;
@@ -33372,8 +33445,9 @@ void main(void)\r
     if (motionManager) {
       motionManager.groups.idle = "__none__";
       motionManager.on("motionStart", (group, index2) => {
-        var _a3, _b;
-        const m2 = (_b = (_a3 = motionManager.motionGroups) == null ? void 0 : _a3[group]) == null ? void 0 : _b[index2];
+        var _a3, _b2;
+        const m2 = (_b2 = (_a3 = motionManager.motionGroups) == null ? void 0 : _a3[group]) == null ? void 0 : _b2[index2];
+        if (m2) WL.normalizeL2DMotion(m2);
         const autoLoop = !!(m2 && m2._motionData && m2._motionData.loop);
         const loop = forceLoop !== null ? forceLoop : autoLoop;
         if (m2 && typeof m2.setIsLoop === "function") {
@@ -33387,13 +33461,58 @@ void main(void)\r
       motionManager.on("motionFinish", () => {
         if (resumeOnFinish) {
           resumeOnFinish = false;
-          if (lastMotionLabel) playMotionByLabel(lastMotionLabel);
+          if (lastMotionLabel) playMotionByLabel(lastMotionLabel, false, null, true);
         }
       });
     }
-    WL.setupL2DHitAreas(model);
+    app.ticker.add(() => {
+      if (showHitAreas && model) updateHitOverlay();
+    });
+    const _shipEntries = Array.isArray((_b = window.__L2D_SHIP_CFG) == null ? void 0 : _b.entries) ? window.__L2D_SHIP_CFG.entries : [];
+    shipL2dEntries = _shipEntries;
+    WL.setupL2DHitAreas(model, shipL2dEntries);
     initW = model.width;
     initH = model.height;
+    contentBounds = WL.measureL2DContent(model);
+    try {
+      const bw = Math.max(1, contentBounds ? contentBounds.width : initW);
+      const bh = Math.max(1, contentBounds ? contentBounds.height : initH);
+      if (bw / bh >= 1.25) {
+        const cw = window.innerWidth;
+        const ch = window.innerHeight;
+        const tmpCx = contentBounds ? contentBounds.centerX : 0;
+        const tmpCy = contentBounds ? contentBounds.centerY : 0;
+        const gl = app.renderer && app.renderer.gl;
+        const factors = [0.65, 0.42];
+        for (let fi = 0; fi < factors.length && gl; fi++) {
+          const tmpSx = Math.min(cw / bw, ch / bh) * factors[fi];
+          model.scale.set(tmpSx);
+          model.position.set(cw / 2 - tmpCx * tmpSx, ch / 2 + tmpCy * tmpSx);
+          app.render();
+          const glW = gl.drawingBufferWidth, glH = gl.drawingBufferHeight;
+          const rect = WL.scanOpaqueRect(gl, glW, glH, 200, 4, { minCoverage: 0.5 });
+          if (!rect) break;
+          const clipped = rect.minX <= 1 || rect.maxX >= glW - 2 || rect.minY <= 1 || rect.maxY >= glH - 2;
+          if (clipped) {
+            if (fi < factors.length - 1) continue;
+            break;
+          }
+          const dprX = glW / Math.max(1, cw);
+          const dprY = glH / Math.max(1, ch);
+          const sMinX = rect.minX / dprX, sMaxX = rect.maxX / dprX;
+          const sMinY = rect.minY / dprY, sMaxY = rect.maxY / dprY;
+          const nw = (sMaxX - sMinX) / tmpSx;
+          const nh = (sMaxY - sMinY) / tmpSx;
+          const ncx = ((sMinX + sMaxX) / 2 - model.position.x) / tmpSx;
+          const ncy = -((sMinY + sMaxY) / 2 - model.position.y) / tmpSx;
+          if (nw > bw * 0.45 && nh > bh * 0.45) {
+            contentBounds = { width: nw, height: nh, centerX: ncx, centerY: ncy };
+          }
+          break;
+        }
+      }
+    } catch (e2) {
+    }
     applyLayout();
     window.addEventListener("mousemove", onMouseMove);
     try {
@@ -33408,6 +33527,7 @@ void main(void)\r
       const hasLogin = labels.includes("login");
       const hasIdle = labels.includes("idle");
       lastMotionLabel = wantAnim && labels.includes(wantAnim) ? wantAnim : hasIdle ? "idle" : labels[0] || "";
+      initialIdleLabel = lastMotionLabel;
       if (hasLogin && introOn) {
         playMotionByLabel("login", false, false);
         playVoice("login");
@@ -33433,7 +33553,7 @@ void main(void)\r
       }
       return has("idle") ? "idle" : label;
     }
-    function labelsHas(label) {
+    function labelsHas2(label) {
       if (!meta) return false;
       const groups = Object.keys(meta.Motions || {});
       for (const g2 of groups) {
@@ -33444,17 +33564,35 @@ void main(void)\r
       return false;
     }
     interaction = WL.l2dInteraction(model, document.getElementById("canvas"), {
-      // 导出壁纸只保留摸头/摸身体/特殊三部位点按；拖拽（touch_drag*）与待机区
-      // （touch_idle*）不再触发任何互动动作
-      dragEnabled: false,
+      shipL2d: shipL2dEntries,
+      // 无 ship_l2d 规则的导出壁纸仅保留三部位点按；有官方规则时按 ship_l2d 驱动点击/拖拽/参数切换
+      dragEnabled: shipL2dEntries.length > 0,
+      getCurrentIdle: () => lastMotionLabel,
+      // 还原游戏本体：仅固定部位（头/身/特殊）触发语音，TouchIdle 切换不重复播 main 台词
+      playScene: (action, idleIdx) => {
+        const sceneLabel = idleIdx > 0 ? "idle" + idleIdx : "idle";
+        const hasScene = labelsHas2(sceneLabel);
+        const finalTarget = hasScene ? sceneLabel : lastMotionLabel;
+        const keepParams = idleIdx > 0;
+        if (action && /^touch_(head|body|special)$/i.test(action)) {
+          playVoice(action);
+        }
+        if (action && action !== sceneLabel && labelsHas2(action)) {
+          lastMotionLabel = finalTarget;
+          playMotionByLabel(action, false, false, true);
+        } else if (hasScene) {
+          playMotionByLabel(sceneLabel, true, true, keepParams);
+        } else if (action) {
+          playMotionByLabel(action, false, false, true);
+        }
+      },
       // touch_* 只播不记录，拖拽结束恢复的还是拖拽前的动作
       play: (label, fromDrag) => {
         const isDrag = /^touch_drag/i.test(label || "");
         if (!fromDrag && /^touch_idle/i.test(label || "")) {
           const finalTarget = idleRegionLabel(label);
           lastMotionLabel = finalTarget;
-          const hasReaction = labelsHas(label);
-          playVoiceRandomMain();
+          const hasReaction = labelsHas2(label);
           if (hasReaction && finalTarget !== label) {
             playMotionByLabel(label, false, false);
           } else {
@@ -33479,10 +33617,96 @@ void main(void)\r
       revert: () => playMotionByLabel(lastMotionLabel)
     });
     syncInputMode();
+    const cvEl = document.getElementById("canvas");
+    if (cvEl) cvEl.addEventListener("wheel", onWheelZoom, { passive: false });
+    if (typeof WL.createHudPanel === "function") {
+      hudPanel = WL.createHudPanel({
+        storageKey: window.__L2D_INIT && window.__L2D_INIT.storageKey || "",
+        defaultCollapsed: true,
+        dualForm: window.__dualActiveForm || "",
+        onFormChange: typeof window.__dualSwitchForm === "function" ? window.__dualSwitchForm : null,
+        adjustSize: !!(layoutControl && layoutControl.state.adjustSize),
+        interact: interactOn,
+        hasVoice: !!VOICE_CFG,
+        voice: voiceOn,
+        subtitle: subtitleOn,
+        showHitAreas,
+        hasTrack: true,
+        mouseTrack: mouseTrackOn,
+        hasIntro: labelsHas2("login"),
+        intro: introOn,
+        subtitleWho: window.__L2D_TITLE || SUBTITLE_WHO,
+        onReset: resetToIdle,
+        onChange: (key, val) => {
+          if (key === "adjustSize") {
+            if (layoutControl) layoutControl.setAdjustSize(!!val);
+          } else if (key === "interact") {
+            interactOn = !!val;
+            syncInputMode();
+          } else if (key === "voice") {
+            voiceOn = !!val;
+            if (!voiceOn) stopVoiceAndSubtitle();
+          } else if (key === "subtitle") {
+            subtitleOn = !!val;
+            if (!subtitleOn) hideSubtitle();
+          } else if (key === "showHitAreas") {
+            showHitAreas = !!val;
+            lastHitKey = "";
+            updateHitOverlay();
+          } else if (key === "mouseTrack") {
+            setMouseTrack(!!val);
+          } else if (key === "intro") {
+            introOn = !!val;
+          }
+        }
+      });
+    }
   }
   const VOICE_CFG = window.__L2D_VOICE || null;
+  const VOICE_WORDS = VOICE_CFG && VOICE_CFG.words && typeof VOICE_CFG.words === "object" ? VOICE_CFG.words : {};
+  const SUBTITLE_WHO = String(window.__L2D_TITLE || "").split(" · ")[0] || "";
+  const WORDS_KEY = { touch_head: "headtouch", touch_1: "touch", touch_2: "touch2", login: "login", home: "home" };
+  const WORDS_FALLBACK = {
+    headtouch: ["headtouch", "touch", "touch2"],
+    touch: ["touch", "touch2", "headtouch"],
+    touch2: ["touch2", "touch", "headtouch"],
+    login: ["login"],
+    home: ["home"]
+  };
   let voiceAudio = null;
-  function playVoiceCue(cue) {
+  let subtitleTimer = 0;
+  function showSubtitle(text) {
+    if (hudPanel) hudPanel.setSubtitle(voiceOn ? text || "" : "");
+    const bar = document.getElementById("subtitle-bar");
+    const whoEl = document.getElementById("subtitle-who");
+    const txtEl = document.getElementById("subtitle-text");
+    if (!bar || !txtEl) return;
+    clearTimeout(subtitleTimer);
+    subtitleTimer = 0;
+    if (!subtitleOn || !voiceOn || !text) {
+      bar.classList.add("hidden");
+      return;
+    }
+    if (whoEl) {
+      whoEl.textContent = SUBTITLE_WHO;
+      whoEl.style.display = SUBTITLE_WHO ? "inline-block" : "none";
+    }
+    txtEl.textContent = text;
+    bar.classList.remove("hidden");
+  }
+  function hideSubtitle() {
+    clearTimeout(subtitleTimer);
+    subtitleTimer = 0;
+    const bar = document.getElementById("subtitle-bar");
+    if (bar) bar.classList.add("hidden");
+  }
+  function scheduleHideSubtitle(audioRef, delayMs = 1200) {
+    clearTimeout(subtitleTimer);
+    subtitleTimer = setTimeout(() => {
+      if (voiceAudio === audioRef || !voiceAudio) hideSubtitle();
+    }, delayMs);
+  }
+  function playVoiceCue(cue, text) {
     if (!VOICE_CFG || !cue || !voiceOn) return;
     try {
       if (voiceAudio) {
@@ -33491,9 +33715,17 @@ void main(void)\r
       }
       const a2 = new Audio(VOICE_CFG.dir + "/" + cue + ".wav");
       a2.volume = 0.9;
+      a2.addEventListener("ended", () => {
+        if (voiceAudio === a2) scheduleHideSubtitle(a2, 1200);
+      });
       a2.play().catch(() => {
+        if (voiceAudio === a2) {
+          voiceAudio = null;
+          hideSubtitle();
+        }
       });
       voiceAudio = a2;
+      showSubtitle(text || "");
     } catch (e2) {
     }
   }
@@ -33507,19 +33739,27 @@ void main(void)\r
   function playVoice(label) {
     if (!VOICE_CFG || !VOICE_CFG.pick) return;
     const base = label || "";
+    let cue = null;
+    let cueBase = "";
     for (const b2 of VOICE_FALLBACK[base] || [base]) {
       if (VOICE_CFG.pick[b2]) {
-        playVoiceCue(VOICE_CFG.pick[b2]);
-        return;
+        cue = VOICE_CFG.pick[b2];
+        cueBase = b2;
+        break;
       }
     }
-  }
-  function playVoiceRandomMain() {
-    if (VOICE_CFG && VOICE_CFG.mains && VOICE_CFG.mains.length) {
-      playVoiceCue(VOICE_CFG.mains[Math.floor(Math.random() * VOICE_CFG.mains.length)]);
+    if (!cue) return;
+    const wantKey = WORDS_KEY[cueBase] || WORDS_KEY[base];
+    let text = "";
+    for (const k2 of WORDS_FALLBACK[wantKey] || [wantKey]) {
+      if (VOICE_WORDS[k2]) {
+        text = VOICE_WORDS[k2];
+        break;
+      }
     }
+    playVoiceCue(cue, text);
   }
-  function playMotionByLabel(label, record = true, forceLoopArg) {
+  function playMotionByLabel(label, record = true, forceLoopArg, preserveParams = false) {
     var _a2, _b;
     if (!label || !meta || !model) return false;
     const groups = Object.keys(meta.Motions || {});
@@ -33537,8 +33777,8 @@ void main(void)\r
       if (idx >= 0) {
         try {
           const im = model.internalModel;
-          if ((im == null ? void 0 : im.parameters) && !/^touch/i.test(label || "")) {
-            im.parameters.values.set(im.parameters.defaultValues);
+          if (!/^touch/i.test(label || "")) {
+            WL.resetL2DParams(model, preserveParams);
           }
           resumeOnFinish = false;
           forceLoop = forceLoopArg !== void 0 ? forceLoopArg : null;
@@ -33573,16 +33813,30 @@ void main(void)\r
         if (layoutControl) layoutControl.applyUserProperties(properties);
         if (properties.voice) {
           voiceOn = !!properties.voice.value;
-          if (!voiceOn && voiceAudio) {
-            voiceAudio.pause();
-            voiceAudio = null;
-          }
+          if (!voiceOn) stopVoiceAndSubtitle();
+          if (hudPanel) hudPanel.sync({ voice: voiceOn });
         }
-        if (properties.playintro) introOn = !!properties.playintro.value;
-        if (properties.mousetrack) setMouseTrack(!!properties.mousetrack.value);
+        if (properties.showsubtitle) {
+          subtitleOn = !!properties.showsubtitle.value;
+          if (!subtitleOn) hideSubtitle();
+          if (hudPanel) hudPanel.sync({ subtitle: subtitleOn });
+        }
+        if (properties.playintro) {
+          introOn = !!properties.playintro.value;
+          if (hudPanel) hudPanel.sync({ intro: introOn });
+        }
+        if (properties.mousetrack) {
+          setMouseTrack(!!properties.mousetrack.value);
+          if (hudPanel) hudPanel.sync({ mouseTrack: mouseTrackOn });
+        }
         if (properties.interact) {
           interactOn = !!properties.interact.value;
           syncInputMode();
+        }
+        if (properties.showhitareas) {
+          showHitAreas = properties.showhitareas.value === true || properties.showhitareas.value === 1;
+          updateHitOverlay();
+          if (hudPanel) hudPanel.sync({ showHitAreas });
         }
         if (model) applyLayout();
       } catch (e2) {
