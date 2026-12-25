@@ -10,6 +10,8 @@ aerbien_4_res
 aerhangeersike_3
 aerhangeersike_3_res
 aersasi
+aersasi_5
+aersasi_5_res
 aersasi_hx
 aersasi_res
 aidang_6
@@ -59,6 +61,8 @@ banerwei_2_res
 banerwei_4
 banerwei_4_res
 banrenma_hx_res
+baofengyu_2
+baofengyu_2_res
 bawu_2
 bawu_2_hx
 bawu_2_res
@@ -105,6 +109,12 @@ dashan_2
 dashan_2_res
 deleike
 deleike_res
+dengken_2
+dengken_2_asmr
+dengken_2_asmr_hx
+dengken_2_hx
+dengken_2_hx_res
+dengken_2_res
 digaiteluyin_2
 digaiteluyin_2_hx
 digaiteluyin_2_res
@@ -114,6 +124,8 @@ duyisibao_2
 duyisibao_2_res
 fage_2
 fage_2_res
+fage_3
+fage_3_res
 feiteliedadi
 feiteliedadi_5
 feiteliedadi_5_res
@@ -135,6 +147,8 @@ fuluoxiluofu_3
 fuluoxiluofu_3_res
 gangyishawa_2
 gangyishawa_2_res
+gaoliang_2
+gaoliang_2_res
 gaoxiong_6
 gaoxiong_6_res
 geliqiya_3

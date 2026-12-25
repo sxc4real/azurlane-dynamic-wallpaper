@@ -6,6 +6,7 @@ aerbien_3
 aerbien_5
 aersasi_2
 aersasi_3
+aersasi_4
 aidang_2
 aierdeliqi_4
 aierdeliqi_5
@@ -157,6 +158,7 @@ lupuleixite_2
 luyijiushi_2
 luyijiushi_4
 lvzuofu_2
+makesi_2
 maliluosi_3_doa
 masaina_2
 meikelunbao_2
@@ -221,6 +223,7 @@ tianlangxing_3
 tianlangxing_5
 tierbici_2
 u2501_2
+waerpalaisuo_3
 weineituo_2
 weixi_2
 weiyan_2

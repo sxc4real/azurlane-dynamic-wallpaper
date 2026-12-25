@@ -101,40 +101,76 @@ class WallpaperSpineExporter(ExporterPlugin):
         interact_on = bool(options.get("interact", True))
 
         # 交互区域数据：从参考数据集（游戏 prefab 提取的碰撞框）拉取，
-        # 内嵌进壁纸（离线可用）；失败则空（壁纸隐藏交互区域开关无效果但不报错）。
-        # 注意：必须直连（禁用系统代理）——本机代理会拦截该数据站返回 403。
+        # 加本地磁盘缓存 + 短期负缓存 + 3s 短超时，避免每次导出白等 10~20 秒超时。
         hit_areas = []
         interact_rules = []
         try:
+            import time as _time
+            import urllib.error as _uerr
             import urllib.parse as _up
             import urllib.request as _req
 
             painting = skin.get("painting", "")
+            cache_dir = Path(options["root"]) / "resources" / "metadata" / "nagami_cache"
+            cache_dir.mkdir(parents=True, exist_ok=True)
             # 无代理 opener：系统代理（127.0.0.1:xxxx）会拦截数据站返回 403
             opener = _req.build_opener(_req.ProxyHandler({}))
             opener.addheaders = [("User-Agent", "Mozilla/5.0")]
 
-            def _get_json(url: str):
-                with opener.open(url, timeout=10) as resp:
-                    return json.load(resp)
+            def _get_json_cached(cache_name: str, url: str, ttl_ok: int = 86400 * 7, ttl_miss: int = 21600):
+                cf = cache_dir / cache_name
+                now = _time.time()
+                if cf.is_file():
+                    try:
+                        wrapped = json.loads(cf.read_text(encoding="utf-8"))
+                        age = now - float(wrapped.get("_ts", 0))
+                        if wrapped.get("_miss"):
+                            if age < ttl_miss:
+                                return None
+                        elif age < ttl_ok:
+                            return wrapped.get("data")
+                    except Exception:  # noqa: BLE001
+                        pass
+                try:
+                    with opener.open(url, timeout=3) as resp:
+                        data = json.load(resp)
+                    cf.write_text(json.dumps({"_ts": now, "data": data}, ensure_ascii=False), encoding="utf-8")
+                    return data
+                except (_uerr.HTTPError, _uerr.URLError, TimeoutError, OSError, ValueError):
+                    try:
+                        cf.write_text(json.dumps({"_ts": now, "_miss": True}), encoding="utf-8")
+                    except Exception:  # noqa: BLE001
+                        pass
+                    return None
 
-            model_data = _get_json(f"https://data.nagami.moe/spine/models/{_up.quote(painting)}.json")
-            if isinstance(model_data.get("hitAreas"), list):
+            safe_p = re.sub(r"[^a-zA-Z0-9._-]", "_", painting)
+            model_data = _get_json_cached(
+                f"model_{safe_p}.json",
+                f"https://data.nagami.moe/spine/models/{_up.quote(painting)}.json",
+            )
+            if isinstance(model_data, dict) and isinstance(model_data.get("hitAreas"), list):
                 hit_areas = model_data["hitAreas"]
 
-            # 官方点击互动规则（config_client）：asset → id → skins/{id}.json。
-            # 规则语义：当前待机(idle)下点击(hit) → 播 action → 切 change_idle 循环
-            #（如 携心夜烛 touch_special 播完进 touch_special_normal 特殊待机）。
-            try:
-                idx = _get_json("https://data.nagami.moe/spine/index.json")
-                skin_id = next((s.get("id") for s in idx.get("skins", []) if s.get("asset") == painting), None)
-                if skin_id:
-                    skin_cfg = _get_json(f"https://data.nagami.moe/spine/skins/{_up.quote(str(skin_id))}.json")
-                    cc = ((skin_cfg.get("interaction") or {}).get("drag_data") or {}).get("config_client")
-                    if isinstance(cc, list):
-                        interact_rules = [r for r in cc if isinstance(r, dict)]
-            except Exception as e:  # noqa: BLE001
-                print(f"[spine] 互动规则拉取失败（降级为轮换互动）: {e}")
+            # 仅当存在对应模型数据时再查官方点击互动规则（config_client）
+            if isinstance(model_data, dict):
+                idx = _get_json_cached(
+                    "index.json",
+                    "https://data.nagami.moe/spine/index.json",
+                    ttl_ok=86400,
+                    ttl_miss=3600,
+                )
+                if isinstance(idx, dict):
+                    skin_id = next((s.get("id") for s in idx.get("skins", []) if s.get("asset") == painting), None)
+                    if skin_id:
+                        safe_id = re.sub(r"[^a-zA-Z0-9._-]", "_", str(skin_id))
+                        skin_cfg = _get_json_cached(
+                            f"skin_{safe_id}.json",
+                            f"https://data.nagami.moe/spine/skins/{_up.quote(str(skin_id))}.json",
+                        )
+                        if isinstance(skin_cfg, dict):
+                            cc = ((skin_cfg.get("interaction") or {}).get("drag_data") or {}).get("config_client")
+                            if isinstance(cc, list):
+                                interact_rules = [r for r in cc if isinstance(r, dict)]
         except Exception as e:  # noqa: BLE001
             print(f"[spine] 交互区域数据拉取失败（降级为无区域）: {e}")
 

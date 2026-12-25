@@ -461,10 +461,42 @@ def run_tool(name: str, args: list[str] | None = None, timeout: int = 600) -> tu
 
 
 def finish_metadata_update() -> None:
-    """同步完成后重建本地索引并刷新内存元数据/资源库。"""
+    """同步完成后重建本地索引、更新排序表与缺失台词，并刷新内存元数据/资源库。"""
     run_tool("build_local_index", timeout=120)
+    try:
+        run_tool("build_release_order", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        run_tool("fetch_voice_words", ["--sync-missing"], timeout=180)
+    except Exception:  # noqa: BLE001
+        pass
     metadata.reload()
     refresh_library()
+
+
+def get_metadata_status() -> dict:
+    """图鉴与更新面板汇总状态（供设置页首屏回显）。"""
+    md = ROOT / "resources" / "metadata"
+    ro = _read_json(md / "release_order.json", {})
+    ur = _read_json(md / "update_report.json", {})
+    ws = _read_json(md / "wiki_sync_report.json", {})
+    wc = _read_json(md / "wiki_catalog.json", {})
+    dl = downloaded_with_painting()
+    return {
+        "ok": True,
+        "ships_total": len(metadata.ships()),
+        "skins_total": len(metadata.skins()),
+        "downloaded_total": len(dl),
+        "order_covered": int(ro.get("skins_covered") or 0),
+        "order_shop_count": int(ro.get("skins_shop_count") or 0),
+        "max_shop_id": int(ro.get("max_shop_id") or 0),
+        "cdn_updated_at": (ur.get("ts") or "")[:16].replace("T", " "),
+        "wiki_synced_at": (ws.get("synced_at") or "")[:16].replace("T", " "),
+        "wiki_fetched_at": (wc.get("fetched_at") or "")[:16].replace("T", " "),
+        "update_report": ur if ur else None,
+        "wiki_report": ws if ws else None,
+    }
 
 
 def _run_update_step(report: dict, key: str, tool: str, args: list[str], stage: str) -> None:
@@ -1414,6 +1446,8 @@ class Handler(BaseHTTPRequestHandler):
                 })
             elif self.path.startswith("/api/library/downloaded"):
                 self._send(200, {"ok": True, "skins": downloaded_with_painting()})
+            elif self.path.startswith("/api/metadata/status"):
+                self._send(200, get_metadata_status())
             elif self.path.startswith("/api/voice/status"):
                 self._send(200, voice_status(self._query("painting", "")))
             elif self.path.startswith("/api/l2d/config"):

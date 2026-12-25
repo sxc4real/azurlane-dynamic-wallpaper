@@ -42,10 +42,8 @@ function updateHitOverlay() {
   const layer = document.getElementById('hit-overlay')
   if (!layer) return
   if (!showHitAreas || !model) {
-    if (lastHitKey !== '') {
-      layer.innerHTML = ''
-      lastHitKey = ''
-    }
+    if (layer.firstChild) layer.innerHTML = ''
+    lastHitKey = ''
     return
   }
   let rects = []
@@ -458,7 +456,6 @@ interaction = WL.l2dInteraction(model, document.getElementById('canvas'), {
           if (!subtitleOn) hideSubtitle()
         } else if (key === 'showHitAreas') {
           showHitAreas = !!val
-          lastHitKey = ''
           updateHitOverlay()
         } else if (key === 'mouseTrack') {
           setMouseTrack(!!val)

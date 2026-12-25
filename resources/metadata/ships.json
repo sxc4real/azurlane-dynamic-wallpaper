@@ -448,11 +448,11 @@
   "no": "40109"
  },
  {
-  "name": "gaoliang",
-  "en": "",
-  "faction": "",
-  "rarity": "",
-  "hull": "",
+  "name": "高梁",
+  "en": "Takahashi",
+  "faction": "重樱",
+  "rarity": "最高方案",
+  "hull": "轻巡",
   "no": "39908"
  },
  {
@@ -464,11 +464,11 @@
   "no": "900486"
  },
  {
-  "name": "makesi",
-  "en": "",
-  "faction": "",
-  "rarity": "",
-  "hull": "",
+  "name": "马克斯·殷麦曼",
+  "en": "KMS Max Immelmann",
+  "faction": "铁血",
+  "rarity": "决战方案",
+  "hull": "航母",
   "no": "49911"
  },
  {
@@ -7688,14 +7688,6 @@
   "no": "1060012"
  },
  {
-  "name": "马克斯·殷麦曼",
-  "en": "",
-  "faction": "铁血",
-  "rarity": "决战方案",
-  "hull": "航母",
-  "no": "WIKI-马克斯殷麦曼"
- },
- {
   "name": "马可·波罗",
   "en": "RN Marco Polo",
   "faction": "撒丁帝国",
@@ -7790,14 +7782,6 @@
   "rarity": "精锐",
   "hull": "驱逐",
   "no": "90116"
- },
- {
-  "name": "高梁",
-  "en": "",
-  "faction": "重樱",
-  "rarity": "最高方案",
-  "hull": "轻巡",
-  "no": "WIKI-高梁"
  },
  {
   "name": "高雄",

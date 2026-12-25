@@ -224,17 +224,17 @@
    "p": "",
    "i": ""
   },
-  "gaoliang": {
-   "p": "",
-   "i": ""
+  "高梁": {
+   "p": "gaoliang",
+   "i": "gl"
   },
   "ladyE": {
    "p": "",
    "i": ""
   },
-  "makesi": {
-   "p": "",
-   "i": ""
+  "马克斯·殷麦曼": {
+   "p": "makesiyinmaiman",
+   "i": "mksymm"
   },
   "suweiaitongmeng": {
    "p": "",
@@ -3836,10 +3836,6 @@
    "p": "xiangdi",
    "i": "xd"
   },
-  "马克斯·殷麦曼": {
-   "p": "makesiyinmaiman",
-   "i": "mksymm"
-  },
   "马可·波罗": {
    "p": "makeboluo",
    "i": "mkbl"
@@ -3887,10 +3883,6 @@
   "骑士保罗": {
    "p": "qishibaoluo",
    "i": "qsbl"
-  },
-  "高梁": {
-   "p": "gaoliang",
-   "i": "gl"
   },
   "高雄": {
    "p": "gaoxiong",
@@ -4562,17 +4554,25 @@
    "p": "tianmiyinpinxuanchuanzhong",
    "i": "tmypxcz"
   },
-  "gaoliang": {
-   "p": "",
-   "i": ""
+  "高梁": {
+   "p": "gaoliang",
+   "i": "gl"
+  },
+  "新巢，对饮，不眠夜": {
+   "p": "xinchaoduiyinbumianye",
+   "i": "xcdybmy"
   },
   "ladyE": {
    "p": "",
    "i": ""
   },
-  "makesi": {
-   "p": "",
-   "i": ""
+  "马克斯·殷麦曼": {
+   "p": "makesiyinmaiman",
+   "i": "mksymm"
+  },
+  "宝藏与守护之龙": {
+   "p": "baozangyushouhuzhilong",
+   "i": "bzyshzl"
   },
   "suweiaitongmeng": {
    "p": "",
@@ -6882,7 +6882,7 @@
    "p": "haogongluzhilv",
    "i": "hglzl"
   },
-  "Craft Fairytail": {
+  "Craftfairytail": {
    "p": "",
    "i": ""
   },
@@ -9450,6 +9450,10 @@
    "p": "baofengyu",
    "i": "bfy"
   },
+  "兔女郎的秘密空间": {
+   "p": "tunvlangdemimikongjian",
+   "i": "tnldmmkj"
+  },
   "曼彻斯特": {
    "p": "manchesite",
    "i": "mcst"
@@ -9742,7 +9746,7 @@
    "p": "zhentoudazhan",
    "i": "ztdz"
   },
-  "成就达成？！": {
+  "成就达成？": {
    "p": "chengjiudacheng",
    "i": "cjdc"
   },
@@ -10121,6 +10125,10 @@
   "纯白热潮": {
    "p": "chunbairechao",
    "i": "cbrc"
+  },
+  "专属特派服务": {
+   "p": "zhuanshutepaifuwu",
+   "i": "zstpfw"
   },
   "泛用型布里": {
    "p": "fanyongxingbuli",
@@ -10849,6 +10857,10 @@
   "瓦尔帕莱索": {
    "p": "waerpalaisuo",
    "i": "wepls"
+  },
+  "独享偏爱": {
+   "p": "duxiangpianai",
+   "i": "dxpa"
   },
   "甘古特": {
    "p": "gangute",
@@ -13058,6 +13070,10 @@
    "p": "dengken",
    "i": "dk"
   },
+  "寻觅秘密的兔女郎": {
+   "p": "xunmimimidetunvlang",
+   "i": "xmmmdtnl"
+  },
   "那不勒斯": {
    "p": "nabulesi",
    "i": "nbls"
@@ -13517,6 +13533,10 @@
   "圣宵之鬼的微醺": {
    "p": "shengxiaozhiguideweixun",
    "i": "sxzgdwx"
+  },
+  "受缚的幻梦": {
+   "p": "shoufudehuanmeng",
+   "i": "sfdhm"
   },
   "阿尔贝托·迪·朱塞诺": {
    "p": "aerbeituodizhusainuo",

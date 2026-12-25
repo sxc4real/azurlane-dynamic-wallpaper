@@ -33284,10 +33284,8 @@ void main(void)\r
     const layer = document.getElementById("hit-overlay");
     if (!layer) return;
     if (!showHitAreas || !model) {
-      if (lastHitKey !== "") {
-        layer.innerHTML = "";
-        lastHitKey = "";
-      }
+      if (layer.firstChild) layer.innerHTML = "";
+      lastHitKey = "";
       return;
     }
     let rects = [];
@@ -33651,7 +33649,6 @@ void main(void)\r
             if (!subtitleOn) hideSubtitle();
           } else if (key === "showHitAreas") {
             showHitAreas = !!val;
-            lastHitKey = "";
             updateHitOverlay();
           } else if (key === "mouseTrack") {
             setMouseTrack(!!val);

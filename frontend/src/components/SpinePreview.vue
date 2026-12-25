@@ -1369,6 +1369,11 @@ watch(
   (v) => v && playAnimation(v),
 )
 
+watch(
+  () => props.showHitAreas,
+  () => updateInteractiveOverlay(),
+)
+
 function onCanvasWheel(e) {
   e.preventDefault()
   const factor = Math.pow(1.1, -e.deltaY / 100)
@@ -1782,7 +1787,7 @@ defineExpose({
     const names = layers[0]?.data?.animations?.map((a) => a.name) || []
     const target = names.find((n) => /^idle$/i.test(n)) || names.find((n) => n === 'normal') || names[0] || ''
     if (target) playAnimation(target)
-    updateHitAreas()
+    updateInteractiveOverlay()
   },
   capture: () => {
     try {

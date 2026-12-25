@@ -1318,10 +1318,8 @@ function updateHitOverlay() {
   var layer = document.getElementById("hit-overlay");
   if (!layer) return;
   if (!showHitAreas || !renderer || !skeletons.length) {
-    if (_lastHitKey !== "") {
-      layer.innerHTML = "";
-      _lastHitKey = "";
-    }
+    if (layer.firstChild) layer.innerHTML = "";
+    _lastHitKey = "";
     return;
   }
   var cw = canvas.clientWidth || 1, ch = canvas.clientHeight || 1;
@@ -1551,7 +1549,6 @@ function initInteract() {
           if (!subtitleRuntimeOn) hideSubtitle();
         } else if (key === "showHitAreas") {
           showHitAreas = !!val;
-          _lastHitKey = "";
           updateHitOverlay();
         } else if (key === "intro") {
           INTRO_ON = !!val;

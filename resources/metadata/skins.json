@@ -1099,12 +1099,23 @@
   "theme": "嘉年华"
  },
  {
-  "ship": "gaoliang",
-  "name": "gaoliang",
+  "ship": "高梁",
+  "name": "高梁",
   "bundle": "",
   "painting": "gaoliang",
   "type": "static",
   "theme": ""
+ },
+ {
+  "ship": "高梁",
+  "name": "新巢，对饮，不眠夜",
+  "bundle": "_2",
+  "painting": "gaoliang_2",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "gaoliang_2"
+  ]
  },
  {
   "ship": "ladyE",
@@ -1115,11 +1126,19 @@
   "theme": ""
  },
  {
-  "ship": "makesi",
-  "name": "makesi",
+  "ship": "马克斯·殷麦曼",
+  "name": "马克斯·殷麦曼",
   "bundle": "",
   "painting": "makesi",
   "type": "spine",
+  "theme": ""
+ },
+ {
+  "ship": "马克斯·殷麦曼",
+  "name": "宝藏与守护之龙",
+  "bundle": "_2",
+  "painting": "makesi_2",
+  "type": "live2d",
   "theme": ""
  },
  {
@@ -5908,11 +5927,11 @@
  },
  {
   "ship": "埃塞克斯",
-  "name": "Craft Fairytail",
+  "name": "Craftfairytail",
   "bundle": "_4",
   "painting": "aisaikesi_4",
   "type": "live2d",
-  "theme": ""
+  "theme": "宴会礼服"
  },
  {
   "ship": "埃塞克斯",
@@ -11196,6 +11215,17 @@
   "theme": ""
  },
  {
+  "ship": "暴风雨",
+  "name": "兔女郎的秘密空间",
+  "bundle": "_2",
+  "painting": "baofengyu_2",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "baofengyu_2"
+  ]
+ },
+ {
   "ship": "曼彻斯特",
   "name": "曼彻斯特",
   "bundle": "",
@@ -11783,11 +11813,11 @@
  },
  {
   "ship": "标枪",
-  "name": "成就达成？！",
+  "name": "成就达成？",
   "bundle": "_8",
   "painting": "biaoqiang_8",
   "type": "static",
-  "theme": ""
+  "theme": "奇幻冒险"
  },
  {
   "ship": "标枪",
@@ -12551,6 +12581,17 @@
   "theme": "西部风情",
   "parts": [
    "fage_2"
+  ]
+ },
+ {
+  "ship": "法戈",
+  "name": "专属特派服务",
+  "bundle": "_3",
+  "painting": "fage_3",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "fage_3"
   ]
  },
  {
@@ -14040,6 +14081,14 @@
   "theme": ""
  },
  {
+  "ship": "瓦尔帕莱索",
+  "name": "独享偏爱",
+  "bundle": "_3",
+  "painting": "waerpalaisuo_3",
+  "type": "live2d",
+  "theme": ""
+ },
+ {
   "ship": "甘古特",
   "name": "甘古特",
   "bundle": "",
@@ -15172,7 +15221,7 @@
   "bundle": "_2",
   "painting": "yueke_2",
   "type": "static",
-  "theme": ""
+  "theme": "校园生活"
  },
  {
   "ship": "约克",
@@ -18621,6 +18670,17 @@
   "theme": ""
  },
  {
+  "ship": "邓肯",
+  "name": "寻觅秘密的兔女郎",
+  "bundle": "_2",
+  "painting": "dengken_2",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "dengken_2"
+  ]
+ },
+ {
   "ship": "那不勒斯",
   "name": "那不勒斯",
   "bundle": "",
@@ -19584,6 +19644,25 @@
   "painting": "aersasi_3",
   "type": "live2d",
   "theme": "忍者之城"
+ },
+ {
+  "ship": "阿尔萨斯",
+  "name": "受缚的幻梦",
+  "bundle": "_4",
+  "painting": "aersasi_4",
+  "type": "live2d",
+  "theme": ""
+ },
+ {
+  "ship": "阿尔萨斯",
+  "name": "受缚的幻梦",
+  "bundle": "_5",
+  "painting": "aersasi_5",
+  "type": "spine",
+  "theme": "",
+  "parts": [
+   "aersasi_5"
+  ]
  },
  {
   "ship": "阿尔贝托·迪·朱塞诺",

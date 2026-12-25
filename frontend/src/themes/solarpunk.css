@@ -637,12 +637,14 @@ body.theme-solarpunk .n-button[disabled] {
   color: #6b7280 !important;
   box-shadow: none !important;
 }
+body.theme-solarpunk .n-button--secondary,
 body.theme-solarpunk .n-button--secondary-type {
   background-image: linear-gradient(180deg, #ffffff, rgba(240, 253, 244, 0.9)) !important;
   border: 1.5px solid rgba(34, 197, 94, 0.4) !important;
   color: #15803d !important;
   box-shadow: 0 4px 16px rgba(74, 222, 128, 0.18) !important;
 }
+body.theme-solarpunk .n-button--secondary:hover,
 body.theme-solarpunk .n-button--secondary-type:hover {
   border-color: rgba(34, 197, 94, 0.7) !important;
   color: #14532d !important;
