@@ -4,7 +4,7 @@
 
 ## 基本功能
 
-- **图鉴管理**：已随库预置基础图鉴与角色头像，支持在设置中同步官方 CDN 清单与 BWIKI 角色/换装中文名，支持拼音与首字母检索。
+- **图鉴管理**：已随库预置基础图鉴、角色头像与 `resources/metadata/official/` 官方配置表（含 `ship_skin_template.json`、`ship_data_statistics.json`、`ship_data_group.json`、`ship_l2d.json`），克隆后开箱即用，无需先执行「更新元数据」；支持在设置中增量同步官方 CDN 清单与 BWIKI 角色/换装中文名，支持拼音与首字母检索。
 - **三类立绘提取**：支持 Spine 动态立绘（含多骨架分层合并）、Live2D Cubism 3/4 皮肤（动作、物理与视线追踪）、静态拼合立绘以及 CriWare 语音包下载解包。
 - **预览与互动**：支持 Spine / Live2D 双引擎渲染、20%~800% 缩放与自由平移、触摸部位互动与拖拽反应链、台词字幕与原声语音播放。
 - **壁纸样式**：内置四套界面主题，支持根据立绘主色调自动提取并生成多种背景样式。
@@ -32,6 +32,8 @@ start_dev.bat
 ```
 
 - 关闭应用窗口后启动器会自动清理后端与 Vite 进程；也可执行 `start_dev.bat --stop` 手动关闭。
+- 仓库已预置 `resources/metadata/`（含 `skins.json`、`ships.json` 等）与 `resources/metadata/official/` 底表，**首次启动无需先点「更新元数据」**，直接即可浏览、下载、预览与导出。
+- 目前默认连接 **国服（CN）CDN**，角色/换装名、台词与图鉴同步均来自国服表与 Bilibili Wiki（简体中文），暂未提供 TW/JP/EN 区服切换；工具无需登录游戏账号，非国服玩家也可直接使用，但部分皮肤可能存在进度、译名或国服立绘和谐差异。
 - 语音解码需要自备 [vgmstream](https://github.com/vgmstream/vgmstream) 放入 `tools/vgmstream/`；完整 Live2D 转换与静态碎片合成依赖可选放入 `references/`。
 - 打包桌面版可执行 `python scripts/build_pack.py`（产物位于 `dist/azurlane-wallpaper/`，内置后端 8770 / 静态前端 5174）。
 

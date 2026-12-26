@@ -20,6 +20,12 @@ resources/metadata/*
 !resources/metadata/voice_ships.json
 !resources/metadata/voice_skin_map.json
 !resources/metadata/wiki_extra_ships.json
+!resources/metadata/official/
+resources/metadata/official/*
+!resources/metadata/official/ship_data_group.json
+!resources/metadata/official/ship_data_statistics.json
+!resources/metadata/official/ship_l2d.json
+!resources/metadata/official/ship_skin_template.json
 logs/
 dist/
 build/

@@ -52,6 +52,18 @@ def clean_name(name):
 
 
 def main():
+    required = [
+        OFF / "ship_skin_template.json",
+        OFF / "ship_data_statistics.json",
+    ]
+    missing = [p for p in required if not p.exists()]
+    if missing:
+        print("缺少官方配置表，无法重建元数据：")
+        for p in missing:
+            print(f"  - {p}")
+        print("请先拉取最新仓库（已预置 resources/metadata/official/），或从 AzurLaneData 的 CN/ShareCfg 与 CN/sharecfgdata 补齐上述文件。")
+        return 1
+
     skins_raw = json.loads((OFF / "ship_skin_template.json").read_text(encoding="utf-8"))
     stat = json.loads((OFF / "ship_data_statistics.json").read_text(encoding="utf-8"))
     spine = load_list("spinepainting_list.txt")

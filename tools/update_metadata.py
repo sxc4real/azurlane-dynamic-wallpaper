@@ -145,6 +145,17 @@ def main() -> int:
     ap.add_argument("--ship", default="", help="只处理指定舰船")
     args = ap.parse_args()
 
+    required = [MD / "skins.json"]
+    if args.apply:
+        required.append(OFF_SKIN)
+    missing = [p for p in required if not p.exists()]
+    if missing:
+        print("缺少元数据输入文件，无法执行更新：")
+        for p in missing:
+            print(f"  - {p}")
+        print("请先拉取最新仓库（已预置 resources/metadata/ 与 resources/metadata/official/）。")
+        return 1
+
     skins = json.loads((MD / "skins.json").read_text(encoding="utf-8"))
     local_paintings = {s["painting"] for s in skins}
     local_paintings_low = {p.lower() for p in local_paintings}

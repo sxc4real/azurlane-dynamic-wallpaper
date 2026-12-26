@@ -397,8 +397,14 @@ def skin_type(painting: str) -> str:
     return "static"
 
 
-_SPINE = {line.strip() for line in (MD / "spinepainting_list.txt").read_text(encoding="utf-8-sig").splitlines() if line.strip()}
-_LIVE2D = {line.strip() for line in (MD / "live2d_list.txt").read_text(encoding="utf-8-sig").splitlines() if line.strip()}
+def _load_list_safe(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    return {line.strip() for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()}
+
+
+_SPINE = _load_list_safe(MD / "spinepainting_list.txt")
+_LIVE2D = _load_list_safe(MD / "live2d_list.txt")
 
 
 def painting_pinyin(name: str) -> str:
@@ -1098,6 +1104,27 @@ def main() -> int:
     ap.add_argument("--offline", action="store_true", help="不联网，用本地 wiki_catalog.json")
     ap.add_argument("--dry-run", action="store_true", help="只打印报告不写文件")
     args = ap.parse_args()
+
+    required = [
+        MD / "ships.json",
+        MD / "skins.json",
+        MD / "spinepainting_list.txt",
+        MD / "live2d_list.txt",
+        OFF / "ship_skin_template.json",
+        OFF / "ship_data_statistics.json",
+    ]
+    missing = [p for p in required if not p.exists()]
+    if missing:
+        print("缺少元数据输入文件，无法同步图鉴：")
+        for p in missing:
+            print(f"  - {p}")
+        print("请先拉取最新仓库（已预置 resources/metadata/ 与 resources/metadata/official/）。")
+        return 1
+
+    # 允许外部脚本先刷新列表文件后再进程内调用 main()
+    global _SPINE, _LIVE2D
+    _SPINE = _load_list_safe(MD / "spinepainting_list.txt")
+    _LIVE2D = _load_list_safe(MD / "live2d_list.txt")
 
     if args.offline:
         if not CATALOG.exists():
