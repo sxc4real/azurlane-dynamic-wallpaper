@@ -127,9 +127,10 @@ def verify() -> bool:
 
     r = api("/api/export", {"ship": "2B", "bundle": "_2", "options": opts})
     proj = Path(r.get("project", ""))
+    has_spine_rt = (proj / "spine-webgl-3.8.js").exists() or (proj / "spine-webgl-4.3.js").exists()
     ok = check(
         "Spine 导出",
-        bool(r.get("ok")) and (proj / "spine-webgl-3.8.js").exists() and list((proj / "assets").glob("*.png")),
+        bool(r.get("ok")) and has_spine_rt and list((proj / "assets").glob("*.png")),
         str(proj),
     ) and ok
 
